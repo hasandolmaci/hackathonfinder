@@ -33,7 +33,8 @@ def test_cerebralvalley_itemlist():
     assert chatgpt.kind == "hackathon" and chatgpt.location == "San Francisco, US" and chatgpt.format == "in-person"
     assert chatgpt.url == "https://cerebralvalley.ai/e/openai-built-for-chatgpt-sf-hackathon"
     assert all("utm_" not in e.url for e in events)
-    assert all(e.kind in ("hackathon", "unknown") for e in events)
+    assert all(e.kind == "hackathon" and cerebralvalley.HACK.search(e.title) for e in events)
+    assert not any("Harvard" in e.title or "Meetup" in e.title for e in events)
     assert cerebralvalley.parse(html.replace("2026-12-", "2000-12-")) == []
 
 

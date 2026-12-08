@@ -1,7 +1,8 @@
 """Cerebral Valley: the schema.org ItemList its public event pages ship (no API; /api/ is disallowed).
 
 The directory lists AI events from many hosts (its own /e/ pages, Luma, AWS, university calendars).
-Only items typed Hackathon, or named like one, are kept; Luma duplicates merge in dedupe.
+Only items named like a hackathon are kept: CV also types workshops, meetups and pitch calls as
+"Hackathon", so its @type alone is not trusted. Luma duplicates merge in dedupe.
 """
 import json
 import re
@@ -13,7 +14,7 @@ SOURCE = {"id": "cerebralvalley", "name": "Cerebral Valley", "url": "https://cer
           "method": "api", "default_kind": "hackathon"}
 PAGES = [SOURCE["url"]] + [f"{SOURCE['url']}/{city}" for city in
          ("san-francisco", "new-york", "boston", "seattle", "london", "paris", "remote")]
-HACK = re.compile(r"\b(hack(athon|night|day)?s?|buildathon|build[- ]day|game jam)\b", re.I)
+HACK = re.compile(r"\bhack(?!ers?\b)|buildathon|\bbuild[- ]day\b|\bgame jam\b", re.I)  # not "hacker(s)"
 
 
 def _payload(html):
@@ -37,12 +38,9 @@ def items(html):
 def parse(html, base=SOURCE["url"]):
     events = {}
     for raw in items(html):
-        typed, named = "Hackathon" in json.dumps(raw.get("@type")), bool(HACK.search(raw.get("name") or ""))
-        if not (typed or named):
+        if not HACK.search(raw.get("name") or ""):
             continue
-        # CV tags some workshops and pitch calls as Hackathon too: trust the type only when the name agrees,
-        # otherwise leave the kind to classify.py.
-        event = schema_event(raw, "cerebralvalley", base, "hackathon" if named else "unknown", tags=("ai",))
+        event = schema_event(raw, "cerebralvalley", base, "hackathon", tags=("ai",))
         if event is not None:
             event.url = event.url.split("?utm_")[0]
             if event.location in ("Other", "Remote"):  # CV placeholders, not places
