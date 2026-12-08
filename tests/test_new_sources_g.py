@@ -76,3 +76,14 @@ def test_manual_submissions():
     assert events[0].classified_by == "manual" and events[0].signals.get("prize_amount") == 5000
     assert events[1].kind == "unknown"
     assert manual.collect() == []  # the committed file starts empty
+
+
+def test_unknown_rows_show_the_listing_site():
+    from hackfinder.store import listed_source
+    hosts = {"unstop": "unstop", "devpost": "devpost", "zindi": "zindi"}
+    assert listed_source("https://unstop.com/hackathons/x-1", hosts) == "unstop"
+    assert listed_source("https://secure.devpost.com/x", hosts) == "devpost"
+    assert listed_source("https://zindi.africa/competitions/x", hosts) == "zindi"
+    assert listed_source("https://lkygbpc.agorize.com/en/challenges/x", hosts) == "agorize.com"
+    assert listed_source("https://www.hack.example.co.uk/", hosts) == "example.co.uk"
+    assert listed_source("", hosts) == "unknown"

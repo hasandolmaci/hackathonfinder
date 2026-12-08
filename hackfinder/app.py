@@ -75,7 +75,8 @@ def _cached(key: tuple, compute):
 
 def _source_rows() -> list[dict]:
     with db.connect() as conn:
-        rows = conn.fetchall("SELECT * FROM sources ORDER BY id")
+        # "unknown" is a one-time import, not a crawler; its events are shown under the site they are listed on.
+        rows = conn.fetchall("SELECT * FROM sources WHERE id <> 'unknown' ORDER BY id")
         counts = {r["source"]: int(r["n"]) for r in conn.fetchall(
             "SELECT source, COUNT(*) AS n FROM event_sources WHERE active = TRUE GROUP BY source")}
     result = []

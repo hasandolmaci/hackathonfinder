@@ -6,6 +6,8 @@ mark_misses(), so they cannot hide anything.
 """
 from __future__ import annotations
 
+from urllib.parse import urlsplit
+
 from datetime import datetime, timedelta, timezone
 import hashlib
 import re
@@ -148,6 +150,33 @@ def _source_metas() -> dict[str, dict]:
         return {}
 
 
+def _base(host: str) -> str:
+    """Site label used to match hosts: "secure.devpost.com" -> "devpost", "zindi.africa" -> "zindi"."""
+    parts = host.lower().removeprefix("www.").split(".")
+    return parts[-3] if len(parts) > 2 and parts[-2] in ("co", "com", "org", "ac") else parts[-2] if len(parts) > 1 else host
+
+
+def listed_source(url: str, hosts: dict[str, str]) -> str:
+    """The site an event is listed on, for rows whose origin is not a collector ("unknown"):
+    a collector id when its site hosts the URL, otherwise the bare domain."""
+    host = urlsplit(url).netloc.lower().split(":")[0].removeprefix("www.")
+    if not host:
+        return "unknown"
+    parts = host.split(".")
+    keep = 3 if len(parts) > 2 and parts[-2] in ("co", "com", "org", "ac") else 2
+    return hosts.get(_base(host)) or ".".join(parts[-keep:])
+
+
+def _collector_hosts() -> dict[str, str]:
+    from .collectors import COLLECTOR_IDS
+    hosts = {}
+    for cid, meta in _source_metas().items():
+        base = _base(urlsplit(meta.get("url") or "").netloc)
+        if base and (base not in hosts or base == cid):
+            hosts[base] = cid
+    return {**{cid: cid for cid in COLLECTOR_IDS if cid.isalpha()}, **hosts}
+
+
 def reclassify(row: dict, metas: dict[str, dict]) -> Event:
     """Re-run classify() on a source row's raw event so new rules apply without re-crawling."""
     from .classify import classify
@@ -185,12 +214,17 @@ def remerge(conn: db.Connection, now: datetime | None = None, reclassify_rows: b
     recent = iso(now - timedelta(days=180))
     cohort = [e for r, e in zip(rows, events_by_row) if r["last_seen"] >= recent]
     context = Context([e for e in cohort if not _past(e, cutoff)], history, rates)
-    merged = {}
+    merged, hosts = {}, None
     for event in dedupe(current):
         event = event.model_copy(update={"prize_usd": prize_usd(event, rates)})
         key = event_key(event)
         first, last = seen.get((event.source, ident(event)), (stamp, stamp))
         first = min(x for x in (existing.get(key), first_by_key.get(key), first) if x)
+        if event.source == "unknown" or "unknown" in event.also_on:
+            hosts = hosts if hosts is not None else _collector_hosts()
+            source = listed_source(event.url, hosts) if event.source == "unknown" else event.source
+            event = event.model_copy(update={"source": source,
+                                             "also_on": [s for s in event.also_on if s not in ("unknown", source)]})
         merged[key] = (key, db.dumps(event.model_dump(mode="json")), event.source, event.kind, event.format,
                        event.title, _search_text(event), iso(event.start), iso(event.end),
                        iso(event.registration_deadline), event.prize_usd, event.participants,
