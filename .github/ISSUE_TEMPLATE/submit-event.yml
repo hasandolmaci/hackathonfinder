@@ -1,0 +1,64 @@
+name: Submit an event
+description: Suggest a hackathon, game jam, CTF or coding competition that Hackfinder is missing.
+title: "Event: "
+labels: ["event-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Every submission is checked by hand before it appears on the site.
+        Only public events with an official page are listed. Please do not include personal contact details.
+  - type: input
+    id: url
+    attributes:
+      label: Official event page
+      description: The organizer's own page or registration page.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Event name
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options: [Hackathon, Game jam, CTF, Coding competition, Ideathon]
+    validations:
+      required: true
+  - type: input
+    id: start
+    attributes:
+      label: Start date
+      placeholder: "2027-03-14"
+    validations:
+      required: true
+  - type: input
+    id: end
+    attributes:
+      label: End date
+      placeholder: "2027-03-16"
+  - type: dropdown
+    id: format
+    attributes:
+      label: Format
+      options: [In-person, Online, Hybrid]
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: City and country (leave empty if online)
+      placeholder: Eindhoven, Netherlands
+  - type: input
+    id: organizer
+    attributes:
+      label: Organizer
+  - type: input
+    id: prize
+    attributes:
+      label: Prize (optional)
+      placeholder: "$10,000"

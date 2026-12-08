@@ -1,0 +1,4 @@
+{
+ "comment": "Hand-checked events from the 'Submit an event' issue form (.github/ISSUE_TEMPLATE/submit-event.yml). Add one object per approved submission: url, title, kind, start (YYYY-MM-DD or ISO time), optional end, format (online|in-person|hybrid), optional location, country, organizer, prize, tags. Past events are skipped automatically, so entries can stay until cleanup.",
+ "events": []
+}

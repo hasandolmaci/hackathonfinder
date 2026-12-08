@@ -61,6 +61,8 @@ COLLECTOR_IDS = [
     "aanmelder", "argentinahackathons", "austriahackathons", "brainport", "canadahackathons", "colombiahackathons", "eurodefense", "eventornado", "francehackathons", "germanhackathons", "hackathonhongkong", "hackathonparty", "hackathonsaustralia", "hackathonsingapore", "hackatum", "indiahackathons", "indonesiahackathons", "italyhackathons", "japanhackathons", "koreahackathons", "mexicohackathons", "nzhackathons", "pakistanhackathons", "spainhackathons", "starthack", "startupamsterdam", "swedenhackathons", "taiwanhackathons", "techeurope", "thailandhackathons", "tudelft", "turkeyhackathons", "ukhackathons", "ushackathons", "vietnamhackathons", "vu", "yesdelft", "zukunftgesundheit",
     # added 2026-11-23 (group C): more platforms and single-organizer sites
     "aitinkerers", "builderbase", "circuitfeed", "colosseum", "dubhacks", "govtechnl", "hackbarna", "hackculture", "hackindia", "hackmeridian", "hackmty", "hackonvibe", "hackrice", "hackspain", "hackuk", "indehub", "loops", "makefun", "raptors", "shenicest", "stormhacks", "superteam", "sye", "twohero", "whereuelevate",
+    # added 2026-12-08: gaps found comparing with HackathonRadar, plus hand-checked submissions
+    "akindo", "angelhack", "cerebralvalley", "manual",
 ]
 
 

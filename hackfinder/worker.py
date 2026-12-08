@@ -38,7 +38,8 @@ PASSES = {
     "quick": ["devpost", "devfolio", "unstop", "hackclub", "ctftime", "mlh", "taikai", "hackerearth", "luma",
               "allhackathons", "zindi", "devnovate", "hack2skill", "hackquest", "commudle", "hackjunction", "netherlandshackathons",
               "aanmelder", "brainport", "eurodefense", "eventornado", "hackathonparty", "hackatum", "starthack", "startupamsterdam", "techeurope", "tudelft", "vu", "yesdelft", "zukunftgesundheit",
-              "builderbase", "circuitfeed", "colosseum", "govtechnl", "hackculture", "hackindia", "hackuk", "loops", "makefun", "superteam", "twohero", "whereuelevate"],
+              "builderbase", "circuitfeed", "colosseum", "govtechnl", "hackculture", "hackindia", "hackuk", "loops", "makefun", "superteam", "twohero", "whereuelevate",
+              "akindo", "angelhack", "cerebralvalley", "manual"],
     "browser": ["ethglobal", "kaggle", "itchio", "hackathoncom", "lablab",
                 "dorahacks", "encodeclub", "wemakedevs", "aitinkerers"],
     "full": None,  # every collector (minus LOCAL_ONLY when running in GitHub Actions)
