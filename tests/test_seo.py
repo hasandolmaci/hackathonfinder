@@ -6,7 +6,17 @@ def test_rows_escape_and_fill_gaps():
     html = seo.rows([{"url": "https://e.org/?a=1&b=2", "title": "<b>Jam</b>", "kind": "game_jam", "format": "online",
                       "start": "2027-02-11T09:00:00Z", "score": None}])
     assert "&lt;b&gt;Jam&lt;/b&gt;" in html and "a=1&amp;b=2" in html
-    assert "Feb 11, 2027" in html and "Worldwide" in html and "Game jam" in html
+    assert "Feb 11" in html and "Online" in html and "--" in html
+    # same six columns and id as the interactive queue in list.js
+    assert html.count("<td") == 6 and seo.short_id({"url": "https://e.org/?a=1&b=2"}) in html
+
+
+def test_short_id_matches_list_js():
+    # JS: h=(h*31+c.charCodeAt(0))>>>0 over the URL; 'HF-'+String(h%10000).padStart(4,'0')
+    h = 0
+    for c in "https://x.io/":
+        h = (h * 31 + ord(c)) % 2**32
+    assert seo.short_id({"url": "https://x.io/"}) == f"HF-{h % 10000:04d}"
 
 
 def test_pagination_links():

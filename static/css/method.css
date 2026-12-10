@@ -1,0 +1,59 @@
+/* Score methodology: hatched hero with weight cards and the weights written as code. */
+.method{background:repeating-linear-gradient(135deg,transparent 0 14px,#60f40008 14px 15px),#050705;color:var(--q-text)}
+.m-page{max-width:1180px;margin:0 auto;padding:34px 28px 60px;outline:0}
+.m-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:start}
+.m-eyebrow{margin:0 0 14px;font:600 11px var(--mono);letter-spacing:2.4px;color:var(--green)}
+.m-copy h1{margin:0 0 14px;font-size:clamp(40px,5.2vw,54px);line-height:1.02;font-weight:800;letter-spacing:-2px}
+.m-copy h1 span{display:block;color:var(--green)}
+.m-intro{margin:0 0 24px;max-width:46ch;font-size:15px;line-height:1.55;color:#bcc4b8}
+.m-cards{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0}
+.m-cards li{padding:14px 13px;border:1px solid var(--q-line-2);border-radius:10px;background:#070b07e6}
+.m-cards b{display:block;font:700 16px var(--mono);color:var(--green)}
+.m-cards span{font-size:13.5px;color:#e6ebe3}
+.m-code{margin:12px 0 0;border:1px solid #23401a;border-radius:14px;background:#060a06f2;box-shadow:0 30px 80px -40px #60f40055;overflow:hidden}
+.m-code-bar{display:flex;align-items:center;gap:14px;padding:11px 14px;border-bottom:1px solid var(--q-line)}
+.m-lights{display:flex;gap:6px}
+.m-lights i{width:9px;height:9px;border-radius:50%;background:#2c4f1f}
+.m-code-bar figcaption{font-size:11px;letter-spacing:.4px;color:#c4cbc0}
+.m-kinds{display:flex;flex-wrap:wrap;gap:4px;padding:8px 12px;border-bottom:1px solid var(--q-line)}
+.m-kinds button{padding:3px 8px;font:10.5px var(--mono);border-radius:999px;background:transparent;border:1px solid transparent;color:var(--q-muted)}
+.m-kinds button:hover{border-color:var(--q-line-2);color:#fff}
+.m-kinds button[aria-pressed=true]{border-color:#3fae00;color:var(--green-hi,#b4ff7a);background:#0b1a08}
+.m-pre{margin:0;padding:18px 16px 20px;overflow-x:auto;font:12.5px/1.75 var(--mono);color:#e6ebe3;counter-reset:ln}
+.m-pre .ln{display:block;white-space:pre}
+.m-pre .ln::before{counter-increment:ln;content:counter(ln);display:inline-block;width:2.2em;margin-right:12px;text-align:right;color:#4c5a48}
+.m-pre .k{color:var(--green)}
+.m-pre .s{color:#e6ebe3}
+.m-pre .n{color:#e3cf8f}
+.m-pre .c{color:#7d887a}
+.m-strip{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin:46px 0 34px;padding:0;border-top:1px solid var(--q-line);border-bottom:1px solid var(--q-line)}
+.m-strip li{padding:14px;text-align:center;font:600 13px var(--mono);color:#7d887a}
+.m-strip li+li{border-left:1px solid var(--q-line)}
+.m-body{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.method .content-card{margin:0;padding:24px 26px;border:1px solid var(--q-line-2);border-radius:12px;background:#070b07eb;box-shadow:none}
+.method .content-card h2{margin:6px 0 12px;font-size:20px;letter-spacing:-.3px}
+.method .content-card h3{margin:16px 0 6px}
+.method .content-card p,.method .content-card li{color:#bcc4b8;line-height:1.6}
+.method .content-card .mono{font-size:10.5px;letter-spacing:1.6px;color:var(--green)}
+.method .table-wrap{border:1px solid var(--q-line);border-radius:8px;background:transparent}
+.method .method-table th{background:#0a110a;color:var(--q-muted)}
+.method .method-table td{color:#e6ebe3;border-bottom-color:var(--q-line)}
+.method #method-status:empty{display:none}
+.method #method-status{color:var(--q-muted);font-size:13px}
+.m-foot{border-top:1px solid var(--q-line)}
+@media(max-width:960px){.m-hero{grid-template-columns:1fr;gap:28px}.m-code{margin:0}}
+@media(max-width:760px){
+  .method .q-top{gap:10px;padding:0 14px}
+  .method .q-top .brand{font-size:18px}
+  .method .q-tabs{gap:5px}
+  .method .q-tabs a{padding:5px 10px;font-size:12px}
+  .method .q-pill{display:none}
+  .m-page{padding:26px 16px 44px}
+  .m-cards{grid-template-columns:1fr}
+  .m-strip{grid-template-columns:repeat(3,1fr)}
+  .m-strip li:nth-child(4){border-left:0}
+  .m-strip li:nth-child(n+4){border-top:1px solid var(--q-line)}
+  .m-pre{font-size:11.5px}
+  .method .content-card{padding:20px 18px}
+}
+.method #method-content{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}

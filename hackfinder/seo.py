@@ -6,7 +6,7 @@ Set HF_SITE_URL (e.g. https://hackfinder.eu) so canonical URLs point at the real
 """
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 from html import escape
 import json
 import os
@@ -90,18 +90,42 @@ KINDS = {"hackathon": "Hackathon", "game_jam": "Game jam", "ctf": "CTF", "coding
          "ideathon": "Ideathon"}
 
 
+def _day(value: str | None) -> str:
+    """Short UTC date like list.js shows ("Dec 05"), or TBA."""
+    try:
+        d = datetime.fromisoformat((value or "").replace("Z", "+00:00"))
+    except ValueError:
+        return "TBA"
+    if d.tzinfo:
+        d = d.astimezone(timezone.utc)
+    return f"{d:%b} {d.day:02d}"
+
+
+def short_id(e: dict) -> str:
+    """The same HF-0000 id list.js shows: a 31-hash of the URL over UTF-16 code units."""
+    h = 0
+    for ch in e.get("url") or e.get("title") or "":
+        code = ord(ch)
+        if code > 0xFFFF:
+            code = 0xD800 + ((code - 0x10000) >> 10)  # JS charCodeAt(0) of a surrogate pair
+        h = (h * 31 + code) & 0xFFFFFFFF
+    return f"HF-{h % 10000:04d}"
+
+
 def rows(events: list[dict]) -> str:
-    """Plain table rows with the same columns as the interactive table; list.js replaces them once it has loaded."""
+    """Plain table rows with the same columns as the interactive queue; list.js replaces them once it has loaded."""
     out = []
     for e in events:
-        location = e.get("location") or ("Worldwide" if e.get("format") == "online" else "—")
+        place = e.get("location") or ("Online" if e.get("format") == "online" else "TBA")
         score = e.get("score")
+        score_text = "--" if score is None else f'{"~" if e.get("score_confidence") == "low" else ""}{score}'
+        start = _day(e.get("start"))
         out.append(
-            f'<tr data-ssr><td></td><td><a class="event-title" href="{escape(e["url"])}" rel="noopener">{escape(e["title"])}</a></td>'
-            f'<td>{score if score is not None else "—"}</td><td>{escape(KINDS.get(e.get("kind"), e.get("kind") or ""))}</td>'
-            f'<td><span class="format-chip {escape(e.get("format") or "")}">{escape(FORMATS.get(e.get("format"), "Unknown"))}</span></td>'
-            f'<td>{escape(_date(e.get("start")))}</td><td>{escape(location)}</td><td>{_number(e.get("participants"))}</td>'
-            f'<td class="prize">{escape(e.get("prize") or "—")}</td></tr>')
+            f'<tr data-ssr><td class="c-st"><i class="q-dot" aria-hidden="true"></i></td><td class="c-id">{short_id(e)}</td>'
+            f'<td class="c-ev"><a class="q-ev" href="{escape(e["url"])}" rel="noopener">{escape(e["title"])}</a>'
+            f'<span class="q-sub">{escape(start)} · {escape(place)}</span></td>'
+            f'<td class="c-dt">{escape(start)}</td><td class="c-pl">{escape(place)}</td>'
+            f'<td class="c-sc{" hi" if isinstance(score, int) and score >= 70 else ""}">{escape(score_text)}</td></tr>')
     return "".join(out)
 
 

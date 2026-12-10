@@ -432,9 +432,9 @@ def _directory(request: Request, slug: str | None, page: int) -> HTMLResponse:
     canonical = base + path + (f"?page={page}" if page > 1 else "")
     html = seo.with_head(_page("hackathons"), seo.head(title, text, canonical, ld + preset,
                                                        noindex=bool(slug) and total < seo.MIN_EVENTS))
-    h1 = escape(heading) if slug else "Ready, set, build"
-    html = html.replace('<h1>Ready, set, build<span class="brand-dot">.</span></h1><p class="muted">Good opportunities. Zero noise. Your next project starts here.</p>',
-                        f'<h1>{h1}<span class="brand-dot">.</span></h1><p class="muted">{escape(text)}</p>')
+    h1 = escape(heading) if slug else "Hackathon queue"
+    html = html.replace('<h1>Hackathon queue</h1><p class="q-intro">Upcoming hackathons, game jams and CTFs from every source, scored with open rules.</p>',
+                        f'<h1>{h1}</h1><p class="q-intro">{escape(text)}</p>')
     html = html.replace('<tbody id="events-body"></tbody>', f'<tbody id="events-body">{seo.rows(events)}</tbody>')
     html = html.replace('<strong id="result-count">—</strong>', f'<strong id="result-count">{total:,}</strong>')
     html = html.replace('<footer class="pagination">', seo.pages_nav(path, page, total) + '<footer class="pagination">', 1)
