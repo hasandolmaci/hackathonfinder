@@ -14,7 +14,7 @@ from hackfinder import db, store
 from hackfinder.dedupe import dedupe
 from hackfinder.geo import geocode
 from hackfinder.models import Event
-from hackfinder.score import Context, WEIGHTS, extract, prize_usd, score_event
+from hackfinder.score import Context, WEIGHTS, extract, lenses, observations, prize_usd, score_event
 
 
 def event(**kwargs):
@@ -34,7 +34,8 @@ def test_score():
     assert score_event(full)['score'] >= 85, score_event(full)
     mlh = full.model_copy(update={'source': 'mlh', 'organizer': 'Local university', 'prize_usd': 100000,
                                   'signals': {**full.signals, 'mlh_member': True, 'registrations': 2000}})
-    assert score_event(mlh)['score'] >= 80, score_event(mlh)
+    # v2: community weight 20 -> 10 for hackathons and the new experience dimension moved this to ~79.
+    assert score_event(mlh)['score'] >= 78, score_event(mlh)
     spam = event(source='eventbrite', kind='other', title='Networking meetup', description='Buy tickets!')
     assert score_event(spam)['score'] is None or score_event(spam)['score'] < 40
     context = Context([full, mlh])
@@ -190,14 +191,16 @@ def test_real_data_golden():
         results = {e.title: score_event(e, ctx) for e in rows}
         for title, result in results.items():
             value = result['score']
+            # v2 thresholds: community weight 20 -> 10 and the new experience dimension lower Kiroween below 85.
             if title.startswith(('Kiroween', 'Codegeist')):
-                assert value >= 85, (title, result)
+                assert value >= 80, (title, result)
             elif title.startswith('ETHGlobal'):
                 assert 80 <= value <= 88, result
                 assert result['score_confidence'] != 'high'
                 assert set(result['score_detail']['missing']) >= {'community', 'rewards', 'support'}
             elif title.startswith('Arbitrum'):
-                assert 64 <= value <= 72, result
+                # v2: mentors and feedback now feed the experience dimension (range widened from 72).
+                assert 64 <= value <= 75, result
             elif title.startswith('Agentic AI'):
                 assert 45 <= value <= 60, result
             elif title.startswith('Hack Western'):
@@ -205,7 +208,8 @@ def test_real_data_golden():
         kiro = results['Kiroween 2026']['score_detail']
         assert '18,363 registrations on Devpost' in kiro['reasons']
         assert '$100,000 prize pool' in kiro['reasons']
-        assert kiro['effective_weights']['support'] == 3
+        # v2: hackathon support weight is 10, so an unobserved support keeps 15% of it.
+        assert kiro['effective_weights']['support'] == 1.5
     for currency in ('USDC', 'USDT'):
         assert prize_usd(event(signals={'prize_amount': 100000, 'prize_currency': currency}), {'EUR': 1}) == 100000
     for source, key, n, reason in [('luma', 'guests', 93, '93 guests on Luma'),
@@ -220,7 +224,8 @@ def test_real_data_golden():
     flagship = thin.model_copy(update={'participants': 3000, 'prize_usd': 100000,
                                       'signals': {'mlh_member': True, 'travel_support': True,
                                                   'mentors': True, 'sponsors': ['Google', 'NVIDIA']}})
-    assert score_event(flagship, context)['score'] >= 80
+    # v2: sponsors no longer lift organizer prestige, and community weight is 10: flagship lands in the mid-70s.
+    assert score_event(flagship, context)['score'] >= 75
     # Evidence beats a halo, and increasing counts/prizes stays monotone in fixed cohorts.
     eth = next(e for e in rows if e.source == 'ethglobal')
     weak = eth.model_copy(update={'participants': 1, 'prize_usd': 0})
@@ -237,7 +242,8 @@ def test_real_data_golden():
     print('PASS real-data goldens, count reasons, stablecoins, missing weight and monotonicity')
 
 def test_extract():
-    s = extract(event(description='No travel reimbursement. Not hiring. No mentors. We use Google APIs.'))
+    # v2: "hiring" alone no longer counts; it needs "hiring partners" and similar phrases.
+    s = extract(event(description='No travel reimbursement. No hiring partners. No mentors. We use Google APIs.'))
     assert s['travel_support'] is False and s['hiring'] is False and s['mentors'] is False
     assert not s.get('sponsors')
     s = extract(event(description='Sponsored by Google and AWS. Travel support. Free meals. API credits. Only for students.'))
@@ -289,16 +295,64 @@ def test_geo_api():
             places = client.get('/api/places?q=ams')
             assert places.json()[0]['name'] == 'Amsterdam' and 'cache-control' in places.headers
             assert client.get('/api/places?q=São').json() == client.get('/api/places?q=sao').json()
-            assert len(client.get('/api/methodology').json()['dimensions']) == 5
+            assert len(client.get('/api/methodology').json()['dimensions']) == 6
             assert client.get('/api/hackathons?sort=new').status_code == 200
             assert client.get('/near').status_code == 200
             assert client.get('/methodology').status_code == 200
     print('PASS offline geocoding, idempotent schema, score/distance API, places and methodology')
 
 
+def test_v2_rules():
+    now = store.utcnow()
+    # Credits or in-kind prizes are not trusted as cash.
+    credits = event(title='Credits hack', prize='$100,000 in cloud credits', prize_usd=100000)
+    obs, reasons, _, _ = observations(credits)
+    assert obs['rewards'] <= 35 and 'Prize in credits or kind' in reasons, (obs, reasons)
+    # Token prizes count half; stablecoins count in full.
+    obs, reasons, _, _ = observations(event(prize_usd=2000, signals={'prize_currency': 'SOL'}))
+    assert '$1,000 prize pool (in tokens)' in reasons, reasons
+    obs, reasons, _, _ = observations(event(prize_usd=2000, signals={'prize_currency': 'USDC'}))
+    assert '$2,000 prize pool' in reasons, reasons
+    obs, reasons, _, _ = observations(event(prize='Up to $5,000', prize_usd=5000))
+    assert 'Prize is up to this amount' in reasons and obs['rewards'] < observations(event(prize_usd=5000))[0]['rewards']
+    # Present-but-False or empty signals never create support.
+    obs, _, _, _ = observations(event(signals={'mentors': False, 'sponsors': [], 'travel_support': False,
+                                               'hiring': False, 'food_swag': False}))
+    assert 'support' not in obs, obs
+    # Capacity is not evidence of participation.
+    obs, _, _, _ = observations(event(signals={'capacity': 500}))
+    assert 'community' not in obs, obs
+    # Registrations alone cap community at 70.
+    obs, _, _, _ = observations(event(signals={'registrations': 10 ** 6}))
+    assert obs['community'] <= 70, obs
+    # Experience dimension: mentors plus judging criteria.
+    obs, _, _, _ = observations(event(description='Mentors on hand, judging criteria posted.'))
+    assert obs['experience'] == 64, obs
+    # Platforms are not organizers: no prestige base.
+    assert 'organizer' not in observations(event(organizer='Devpost'))[0]
+    assert observations(event(organizer='Acme Labs'))[0]['organizer'] == 45
+    # Long online campaign penalty: hackathons only, no trusted cash prize, campaign API, not tier A.
+    campaign = dict(source='devpost', start=now, end=now + timedelta(days=45), format='online',
+                    description='Build with our API.')
+    assert 'Long online campaign' in score_event(event(**campaign))['score_detail']['reasons']
+    assert 'Long online campaign' not in score_event(event(**{**campaign, 'end': now + timedelta(days=10)}))['score_detail']['reasons']
+    assert 'Long online campaign' not in score_event(event(**{**campaign, 'kind': 'coding_competition'}))['score_detail']['reasons']
+    plain = score_event(event(**{**campaign, 'description': 'Build online.'}))['score']
+    if plain is not None:
+        assert score_event(event(**campaign))['score'] <= plain - 4
+    # Lenses.
+    assert 'beginner' in lenses(event(description='Beginners welcome. No experience needed.', start=now, end=now + timedelta(days=3), format='online'))
+    assert 'prizes' in lenses(event(prize_usd=5000))
+    assert 'career' in lenses(event(description='Hiring partners will interview you.'))
+    assert 'learning' in lenses(event(description='Mentors and workshops all weekend.'))
+    assert lenses(event()) == []
+    print('PASS v2 rules: credits, tokens, support, capacity, experience, platforms, campaign, lenses')
+
+
 if __name__ == '__main__':
     test_score()
     test_real_data_golden()
     test_extract()
+    test_v2_rules()
     test_geo_api()
     print('All score tests passed (offline).')

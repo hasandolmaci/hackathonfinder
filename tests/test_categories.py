@@ -97,6 +97,19 @@ def test_flags():
     print("PASS flags: student, beginner, cash_prize, travel, weekend")
 
 
+def test_lens_flags():
+    hiring = event("Hack", description="Hiring partners will interview finalists.")
+    assert "career" in flags(hiring) and "learning" not in flags(hiring)
+    mentoring = event("Hack", description="Mentors available, workshops every evening, and project feedback from judges.")
+    assert "learning" in flags(mentoring) and "career" not in flags(mentoring)
+    plain = event("Hack", description="Build something cool with friends.")
+    assert "career" not in flags(plain) and "learning" not in flags(plain)
+    assert {"career", "learning"} <= set(TYPES)
+    assert TYPES["career"] == "Career & hiring" and TYPES["learning"] == "Mentors & workshops"
+    assert list(TYPES)[-1] == "new"
+    print("PASS lens flags: career and learning from persona lenses")
+
+
 def collector(cid, rows):
     return SimpleNamespace(SOURCE={"id": cid, "name": cid.title(), "method": "api", "default_kind": "mixed"},
                            collect=lambda: rows)
@@ -197,7 +210,8 @@ def test_api():
             assert next(c for c in body["categories"] if c["id"] == "ai")["name"] == "AI & ML"
             types = {t["id"]: t["count"] for t in body["types"]}
             assert list(types) == list(TYPES)
-            assert types == {"student": 1, "beginner": 1, "cash_prize": 1, "travel": 1, "weekend": 1, "new": 4}, types
+            assert types == {"student": 1, "beginner": 1, "cash_prize": 1, "travel": 1, "career": 0, "learning": 0, "weekend": 1,
+                     "new": 4}, types
             assert sum(c["count"] for c in client.get("/api/categories?kinds=game_jam").json()["categories"]) == 0
             assert client.get("/api/categories?days=bad").status_code == 422
             assert client.get("/api/hackathons?sort=bogus").status_code == 422
@@ -241,6 +255,7 @@ def test_migration_and_rescore():
 if __name__ == "__main__":
     test_categories()
     test_flags()
+    test_lens_flags()
     test_foryou_points()
     test_api()
     test_migration_and_rescore()

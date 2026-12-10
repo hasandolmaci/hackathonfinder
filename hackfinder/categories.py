@@ -2,7 +2,8 @@
 
 Pure functions over an Event: no I/O, no database. Categories come from keyword rules with word
 boundaries over title/tags/themes ("head"), the short description, and the long signals.text,
-plus a few source hints. Flags are yes/no facts (student, beginner, cash_prize, travel, weekend).
+plus a few source hints. Flags are yes/no facts (student, beginner, cash_prize, travel, career, learning,
+weekend).
 "new" is not stored: it depends on today's date, so the API computes it from first_seen.
 """
 from __future__ import annotations
@@ -21,7 +22,8 @@ CATEGORIES = {
     "design": "Design & UX", "space": "Space Tech",
 }
 TYPES = {"student": "Student", "beginner": "Beginner friendly", "cash_prize": "Cash prizes",
-         "travel": "Travel support", "weekend": "Weekend", "new": "New this week"}
+         "travel": "Travel support", "career": "Career & hiring", "learning": "Mentors & workshops",
+         "weekend": "Weekend", "new": "New this week"}
 NEW_DAYS = 7
 MAX_CATEGORIES = 4
 
@@ -186,7 +188,7 @@ def _beginner_text(text: str) -> bool:
 
 def flags(event: Event) -> list[str]:
     """Return the stored yes/no flags (no "new") in a fixed order."""
-    from .score import extract
+    from .score import extract, lenses
     head, desc, text = _head(event), event.description or "", _text(event)
     body = f"{desc} {text}"
     signals = event.signals
@@ -201,6 +203,11 @@ def flags(event: Event) -> list[str]:
         found.append("cash_prize")
     if extract(event).get("travel_support"):
         found.append("travel")
+    persona = lenses(event)
+    if "career" in persona:
+        found.append("career")
+    if "learning" in persona:
+        found.append("learning")
     if (event.format in {"in-person", "hybrid"} and event.start is not None and event.start.weekday() >= 4
             and (event.end is None or event.end - event.start <= timedelta(days=3))):
         found.append("weekend")

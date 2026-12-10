@@ -41,7 +41,8 @@ PASSES = {
               "builderbase", "circuitfeed", "colosseum", "govtechnl", "hackculture", "hackindia", "hackuk", "loops", "makefun", "superteam", "twohero", "whereuelevate",
               "akindo", "angelhack", "cerebralvalley", "manual"],
     "browser": ["ethglobal", "kaggle", "itchio", "hackathoncom", "lablab",
-                "dorahacks", "encodeclub", "wemakedevs", "aitinkerers"],
+                "dorahacks", "encodeclub", "wemakedevs", "aitinkerers",
+                "reddit", "xcom", "threads", "telegram", "bluesky", "mastodon", "hackernews", "facebook"],
     "full": None,  # every collector (minus LOCAL_ONLY when running in GitHub Actions)
     "local": None,  # LOCAL_ONLY, run from a home computer (scripts/crawl_local.ps1)
 }

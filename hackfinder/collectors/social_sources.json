@@ -1,0 +1,9 @@
+{
+ "comment": "Public, logged-out listings the social collectors read. Edit freely; verified 2026-12-10.",
+ "reddit": ["hackathon", "hackathons", "gamejams", "ctf"],
+ "x": ["MLHacks", "devpost", "ETHGlobal", "hackclub", "DoraHacks", "devfolio", "lablabai", "cerebral_valley", "encodeclub", "angelhack"],
+ "telegram": ["hackathons"],
+ "mastodon": ["mastodon.social", "fosstodon.org"],
+ "mastodon_tags": ["hackathon", "gamejam"],
+ "queries": ["hackathon", "game jam"]
+}
