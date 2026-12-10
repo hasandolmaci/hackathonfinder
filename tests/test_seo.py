@@ -4,11 +4,33 @@ from hackfinder import seo
 
 def test_rows_escape_and_fill_gaps():
     html = seo.rows([{"url": "https://e.org/?a=1&b=2", "title": "<b>Jam</b>", "kind": "game_jam", "format": "online",
-                      "start": "2027-02-11T09:00:00Z", "score": None}])
+                      "start": "2027-02-11T09:00:00Z", "score": None, "source": "itchio"}])
     assert "&lt;b&gt;Jam&lt;/b&gt;" in html and "a=1&amp;b=2" in html
-    assert "Feb 11" in html and "Online" in html and "--" in html
-    # same six columns and id as the interactive queue in list.js
-    assert html.count("<td") == 6 and seo.short_id({"url": "https://e.org/?a=1&b=2"}) in html
+    assert "Feb 11, 2027" in html and "Online" in html and "--" in html
+    assert '<td class="c-pz">—</td>' in html and '<td class="c-src">itch.io</td>' in html and "q-tags" not in html
+    # same nine columns and id as the interactive queue in queue.js
+    assert html.count("<td") == 9 and seo.short_id({"url": "https://e.org/?a=1&b=2"}) in html
+
+
+def test_rows_show_every_property():
+    html = seo.rows([{"url": "https://x.io/h", "title": "Health Hack", "format": "in-person", "location": "Berlin, Germany",
+                      "start": "2027-03-05T09:00:00Z", "end": "2027-03-07T18:00:00Z", "score": 72,
+                      "score_confidence": "high", "categories": ["ai", "health"], "prize": "$5,000",
+                      "source": "germanhackathons"}], source_names={"luma": "Luma"})
+    classes = ["c-st", "c-id", "c-ev", "c-dt", "c-pl", "c-fm", "c-pz", "c-src", "c-sc"]
+    assert [html.index(f'<td class="{c}') for c in classes] == sorted(html.index(f'<td class="{c}') for c in classes)
+    assert '<span class="q-tag">AI &amp; ML</span><span class="q-tag">Health &amp; Biotech</span>' in html
+    assert '<td class="c-dt">Mar 5 - Mar 7, 2027</td>' in html and '<td class="c-fm">In-person</td>' in html
+    assert '<td class="c-pz">$5,000</td>' in html and '<td class="c-src">germanhackathons</td>' in html
+    assert '<td class="c-sc hi">72</td>' in html
+    assert seo.rows([{"url": "u", "title": "t", "source": "luma"}], {"luma": "Luma Events"}).count("Luma Events") == 1
+
+
+def test_date_range_matches_queue_js():
+    assert seo.date_range("2027-03-05T09:00:00Z", "2027-03-07T18:00:00Z") == "Mar 5 - Mar 7, 2027"
+    assert seo.date_range("2027-03-05T09:00:00Z", "2027-03-05T18:00:00Z") == "Mar 5, 2027"
+    assert seo.date_range("2026-12-30T09:00:00Z", "2027-01-02T18:00:00Z") == "Dec 30, 2026 - Jan 2, 2027"
+    assert seo.date_range("2027-03-05", None) == "Mar 5, 2027" and seo.date_range(None, None) == "TBA"
 
 
 def test_short_id_matches_list_js():

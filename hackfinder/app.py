@@ -393,6 +393,13 @@ def _html(content: str) -> HTMLResponse:
     return HTMLResponse(content, headers={"Cache-Control": CDN_CACHE})
 
 
+def _source_names() -> dict[str, str]:
+    try:
+        return {s["id"]: s["name"] for s in _cached(("sources",), _source_rows) if s.get("name")}
+    except Exception:  # names are cosmetic; never fail the page over them
+        return {}
+
+
 def _landing_counts() -> dict[str, int]:
     def compute():
         counts = {}
@@ -435,7 +442,7 @@ def _directory(request: Request, slug: str | None, page: int) -> HTMLResponse:
     h1 = escape(heading) if slug else "Hackathon queue"
     html = html.replace('<h1>Hackathon queue</h1><p class="q-intro">Upcoming hackathons, game jams and CTFs from every source, scored with open rules.</p>',
                         f'<h1>{h1}</h1><p class="q-intro">{escape(text)}</p>')
-    html = html.replace('<tbody id="events-body"></tbody>', f'<tbody id="events-body">{seo.rows(events)}</tbody>')
+    html = html.replace('<tbody id="events-body"></tbody>', f'<tbody id="events-body">{seo.rows(events, _source_names())}</tbody>')
     html = html.replace('<strong id="result-count">—</strong>', f'<strong id="result-count">{total:,}</strong>')
     html = html.replace('<footer class="pagination">', seo.pages_nav(path, page, total) + '<footer class="pagination">', 1)
     html = html.replace('</p></section></main>', '</p>' + seo.browse_links(_landing_counts(), slug) + '</section></main>', 1)

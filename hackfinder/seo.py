@@ -11,6 +11,8 @@ from html import escape
 import json
 import os
 
+from .categories import CATEGORIES
+
 SITE_NAME = "Hackfinder"
 TAGLINE = "Find hackathons, game jams and buildathons"
 PER_PAGE = 25
@@ -90,17 +92,6 @@ KINDS = {"hackathon": "Hackathon", "game_jam": "Game jam", "ctf": "CTF", "coding
          "ideathon": "Ideathon"}
 
 
-def _day(value: str | None) -> str:
-    """Short UTC date like list.js shows ("Dec 05"), or TBA."""
-    try:
-        d = datetime.fromisoformat((value or "").replace("Z", "+00:00"))
-    except ValueError:
-        return "TBA"
-    if d.tzinfo:
-        d = d.astimezone(timezone.utc)
-    return f"{d:%b} {d.day:02d}"
-
-
 def short_id(e: dict) -> str:
     """The same HF-0000 id list.js shows: a 31-hash of the URL over UTF-16 code units."""
     h = 0
@@ -112,19 +103,59 @@ def short_id(e: dict) -> str:
     return f"HF-{h % 10000:04d}"
 
 
-def rows(events: list[dict]) -> str:
-    """Plain table rows with the same columns as the interactive queue; list.js replaces them once it has loaded."""
+# Mirrors CELL_FORMATS / sourceInfo in static/js (queue.js, shared.js); /api/sources names win when the app passes them.
+CELL_FORMATS = {"online": "Online", "in-person": "In-person", "hybrid": "Hybrid"}
+SOURCE_NAMES = {"devpost": "Devpost", "mlh": "MLH", "devfolio": "Devfolio", "unstop": "Unstop", "hackclub": "Hack Club",
+                "taikai": "TAIKAI", "hackerearth": "HackerEarth", "hackathoncom": "Hackathon.com", "ethglobal": "ETHGlobal",
+                "lablab": "lablab.ai", "kaggle": "Kaggle", "ctftime": "CTFtime", "itchio": "itch.io", "luma": "Luma",
+                "meetup": "Meetup"}
+
+
+def _utc(value: str | None) -> datetime | None:
+    try:
+        d = datetime.fromisoformat((value or "").replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return d.astimezone(timezone.utc) if d.tzinfo else d
+
+
+def date_range(start: str | None, end: str | None) -> str:
+    """Like dateRange() in queue.js: "Mar 5 - Mar 7, 2027", one date when start and end are the same day, or TBA."""
+    s, f = _utc(start), _utc(end)
+    if not s:
+        return "TBA"
+    md = lambda d: f"{d:%b} {d.day}"
+    if not f or f <= s or (md(f) == md(s) and f.year == s.year):
+        return f"{md(s)}, {s.year}"
+    if f.year == s.year:
+        return f"{md(s)} - {md(f)}, {f.year}"
+    return f"{md(s)}, {s.year} - {md(f)}, {f.year}"
+
+
+def rows(events: list[dict], source_names: dict[str, str] | None = None) -> str:
+    """Plain table rows with the same columns as the interactive queue; list.js replaces them once it has loaded.
+
+    ST · ID · EVENT (title, topic chips) · DATES · PLACE · FORMAT · PRIZE · SOURCE · SCORE
+    """
+    names = {**SOURCE_NAMES, **(source_names or {})}
     out = []
     for e in events:
         place = e.get("location") or ("Online" if e.get("format") == "online" else "TBA")
         score = e.get("score")
         score_text = "--" if score is None else f'{"~" if e.get("score_confidence") == "low" else ""}{score}'
-        start = _day(e.get("start"))
+        dates = date_range(e.get("start"), e.get("end"))
+        cats = (e.get("categories") or [])[:3]
+        tags = ('<span class="q-tags">' + "".join(f'<span class="q-tag">{escape(CATEGORIES.get(c, c))}</span>' for c in cats)
+                + "</span>") if cats else ""
+        prize = e.get("prize") or "—"
+        source = names.get(e.get("source") or "", e.get("source") or "—")
         out.append(
             f'<tr data-ssr><td class="c-st"><i class="q-dot" aria-hidden="true"></i></td><td class="c-id">{short_id(e)}</td>'
-            f'<td class="c-ev"><a class="q-ev" href="{escape(e["url"])}" rel="noopener">{escape(e["title"])}</a>'
-            f'<span class="q-sub">{escape(start)} · {escape(place)}</span></td>'
-            f'<td class="c-dt">{escape(start)}</td><td class="c-pl">{escape(place)}</td>'
+            f'<td class="c-ev"><a class="q-ev" href="{escape(e["url"])}" rel="noopener">{escape(e["title"])}</a>{tags}'
+            f'<span class="q-sub">{escape(dates)} · {escape(place)}</span></td>'
+            f'<td class="c-dt">{escape(dates)}</td><td class="c-pl">{escape(place)}</td>'
+            f'<td class="c-fm">{CELL_FORMATS.get(e.get("format") or "", "—")}</td><td class="c-pz">{escape(prize)}</td>'
+            f'<td class="c-src">{escape(source)}</td>'
             f'<td class="c-sc{" hi" if isinstance(score, int) and score >= 70 else ""}">{escape(score_text)}</td></tr>')
     return "".join(out)
 
