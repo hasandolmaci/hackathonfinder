@@ -64,7 +64,7 @@ COLLECTOR_IDS = [
     # added 2026-12-08: gaps found comparing with HackathonRadar, plus hand-checked submissions
     "akindo", "angelhack", "cerebralvalley", "manual",
     # added 2026-12-10: aggregators found by checking web searches against our list
-    "createwith", "internshala", "devevents",
+    "createwith", "internshala", "devevents", "devhunt", "allai",
     # added 2026-12-10: social media (public, logged-out pages only)
     "reddit", "xcom", "threads", "telegram", "bluesky", "mastodon", "hackernews", "facebook",
 ]

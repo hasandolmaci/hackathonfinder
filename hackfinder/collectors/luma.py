@@ -61,9 +61,13 @@ CITY_QUERIES = [
     "Wellington", "San Jose", "Palo Alto", "Oakland", "Berkeley", "Orlando", "Nashville", "Charlotte",
     "Columbus", "Indianapolis", "St. Louis", "Kansas City", "Baltimore", "Boulder", "Ann Arbor",
     "Cleveland", "Tampa", "Ottawa", "Winnipeg",
+    # added 2026-12-10 from web-search gaps
+    "Hamburg", "Munich", "Frankfurt", "Mar del Plata", "Rosario", "Mendoza", "Recife", "Porto Alegre",
+    "Belo Horizonte", "Curitiba", "Florianopolis", "Medellin", "Cali", "Prague", "Budapest", "Warsaw",
+    "Bratislava", "Ljubljana", "Nairobi", "Kuala Lumpur", "Jakarta", "Manila", "Ho Chi Minh City",
 ]
 # Words that mark a hackathon-like event in the name or description.
-RELEVANT = re.compile(r"hack|buildathon|datathon|makeathon|ideathon|game[ -]jam|codefest|build day|build night|"
+RELEVANT = re.compile(r"hack|buildathon|datathon|makeathon|ideathon|\b\w+-a-thon\b|game[ -]jam|codefest|build day|build night|"
                       r"ハッカソン|해커톤|hackaton|hakaton", re.I)
 log = logging.getLogger(__name__)
 _places: dict[str, str] = {}

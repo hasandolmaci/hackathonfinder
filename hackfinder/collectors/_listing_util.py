@@ -25,6 +25,8 @@ def details(source, urls, limit=250):
                 continue
             node = parse_event(html)
             event = to_event(node, url, source, None, html) if node else None
+            if event and re.search(r"\b(?:postponed|cancell?ed|uitgesteld|abgesagt)\b", event.title or "", re.I):
+                event = None  # organizers often mark it only in the name
             if event:
                 parts = [x.strip() for x in (event.location or "").split(",")]
                 if len(parts) == 2 and parts[0] == parts[1]:  # "India, India" when locality is the country
@@ -33,3 +35,13 @@ def details(source, urls, limit=250):
     if len(urls) > limit:
         LOG.warning("%s: reached %d event pages", source, limit)
     return list(events.values())
+
+
+def sitemap_rows(c, url):
+    """(loc, lastmod or None) from one sitemap; nested sitemap indexes are expanded one level."""
+    from ._organizer_util import fetch
+    text = fetch(c, url).text
+    rows = re.findall(r"<loc>\s*([^<\s]+)\s*</loc>(?:\s*<lastmod>\s*([^<\s]+)\s*</lastmod>)?", text)
+    if "<sitemapindex" in text:
+        return [r for loc, _ in rows for r in sitemap_rows(c, loc)]
+    return [(loc, mod or None) for loc, mod in rows]

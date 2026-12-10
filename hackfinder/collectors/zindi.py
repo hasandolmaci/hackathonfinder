@@ -43,7 +43,8 @@ def collect() -> list[Event]:
     events = {}
     with client() as c:
         check_robots(c, API)
-        for page in range(1, MAX_PAGES + 1):
+        # Pages are numbered from 0 (since late 2026); page 0 holds the open competitions.
+        for page in range(0, MAX_PAGES):
             data = json_response(c.get(API, params={"page": page, "per_page": 10}))
             rows = data.get("data")
             if not isinstance(rows, list):
