@@ -12,3 +12,16 @@
 .auth-submit:focus-visible,.auth-tabs button:focus-visible{outline:2px solid #60f400;outline-offset:3px}
 .auth-status{margin:12px 0 0;font:11px/1.5 "JetBrains Mono",ui-monospace,monospace;color:#7d887a}
 .auth-status.show{color:#9be36a}
+.auth-link{justify-self:center;margin-top:10px;background:none;border:0;color:#9aa596;font:12px Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.auth-link:hover{color:#60f400}.auth-link:focus-visible{outline:2px solid #60f400;outline-offset:3px}
+.auth-hint{margin:2px 0 0;font-size:11px;color:#7d887a}
+.auth-status.error{color:#ff8a7a}.auth-status.ok{color:#9be36a}
+.auth-submit:disabled{opacity:.6;cursor:wait}
+.auth-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:6px 0 18px;font:12px "JetBrains Mono",ui-monospace,monospace}
+.auth-kv dt{color:#7d887a}.auth-kv dd{margin:0;color:#e8ece6;overflow-wrap:anywhere}
+.auth-as-link{display:block;text-align:center;text-decoration:none}
+#view-account{display:grid}#view-account[hidden]{display:none}
+.auth-card .auth-submit:hover:not(:disabled){background:linear-gradient(90deg,#7dff2a,#4cc400);color:#041000}
+.auth-card .auth-link:hover{background:none}
+.auth-tabs button:hover:not([aria-selected=true]){background:#0c1708;border-color:#4d7a33}
+.auth-tabs button[aria-selected=true]:hover{background:#60f400}

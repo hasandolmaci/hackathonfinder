@@ -25,6 +25,26 @@ from .regions import COUNTRIES, REGIONS, country_name, resolve
 
 ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "static"
+
+
+def _supabase() -> tuple[str, str]:
+    """Supabase project URL and publishable key for browser sign-in. Both are public by design.
+    On Vercel they are environment variables; locally they may sit in .env.local (only these two
+    keys are read from it, so a local run never switches to the production DATABASE_URL)."""
+    values = {k: os.getenv(k, "") for k in ("SUPABASE_URL", "SUPABASE_ANON_KEY")}
+    local = ROOT / ".env.local"
+    if not all(values.values()) and local.exists():
+        for line in local.read_text(encoding="utf-8-sig").splitlines():
+            key, _, value = line.partition("=")
+            if key.strip() in values and not values[key.strip()]:
+                values[key.strip()] = value.strip().strip('"').strip("'")
+    url = values["SUPABASE_URL"].rstrip("/")
+    if not url.startswith("https://") or "\n" in url or " " in url:
+        url = ""
+    return url, values["SUPABASE_ANON_KEY"]
+
+
+SUPABASE_URL, SUPABASE_KEY = _supabase()
 CACHE_SECONDS = float(os.getenv("HF_API_CACHE_SECONDS", "30"))
 CDN_CACHE = "public, s-maxage=60, stale-while-revalidate=300"
 HIDDEN_KINDS = {"other", "unknown"}
@@ -501,7 +521,7 @@ _STATIC_PAGES = {"index.html": "/", "hackathons.html": "/hackathons", "near.html
 _CSP = ("default-src 'self'; img-src 'self' https://www.google.com https://*.gstatic.com data:; "
         "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com; "
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://*.gstatic.com; "
-        "connect-src 'self' https://vitals.vercel-insights.com; object-src 'none'; "
+        f"connect-src 'self' https://vitals.vercel-insights.com{' ' + SUPABASE_URL if SUPABASE_URL else ''}; object-src 'none'; "
         "base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
 _SECURITY_HEADERS = {
     "Content-Security-Policy": _CSP,
@@ -556,6 +576,13 @@ def near(request: Request):
         f"Hackathons near me | {seo.SITE_NAME}",
         "Find in-person and hybrid hackathons near you. Pick a city or share your location and see events within 25 to 500 km.",
         base + "/near")))
+
+
+@app.get("/api/auth-config")
+def auth_config(response: Response):
+    """Public sign-in settings for the browser (the publishable key is meant to be public)."""
+    response.headers["Cache-Control"] = "public, max-age=300"
+    return {"url": SUPABASE_URL or None, "key": SUPABASE_KEY or None}
 
 
 @app.get("/signin")

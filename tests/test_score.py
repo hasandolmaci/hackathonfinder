@@ -299,6 +299,7 @@ def test_geo_api():
             assert client.get('/api/hackathons?sort=new').status_code == 200
             assert client.get('/near').status_code == 200
             assert client.get('/signin').status_code == 200
+            assert set(client.get('/api/auth-config').json()) == {'url', 'key'}
             gone = client.get('/methodology', follow_redirects=False)
             assert gone.status_code == 301 and gone.headers['location'] == '/hackathons'
             assert set(result['events'][0]['score_detail']) == {'lenses'}
