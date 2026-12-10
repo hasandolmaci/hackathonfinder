@@ -63,6 +63,8 @@ COLLECTOR_IDS = [
     "aitinkerers", "builderbase", "circuitfeed", "colosseum", "dubhacks", "govtechnl", "hackbarna", "hackculture", "hackindia", "hackmeridian", "hackmty", "hackonvibe", "hackrice", "hackspain", "hackuk", "indehub", "loops", "makefun", "raptors", "shenicest", "stormhacks", "superteam", "sye", "twohero", "whereuelevate",
     # added 2026-12-08: gaps found comparing with HackathonRadar, plus hand-checked submissions
     "akindo", "angelhack", "cerebralvalley", "manual",
+    # added 2026-12-10: aggregators found by checking web searches against our list
+    "createwith", "internshala", "devevents",
     # added 2026-12-10: social media (public, logged-out pages only)
     "reddit", "xcom", "threads", "telegram", "bluesky", "mastodon", "hackernews", "facebook",
 ]

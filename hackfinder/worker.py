@@ -39,16 +39,17 @@ PASSES = {
               "allhackathons", "zindi", "devnovate", "hack2skill", "hackquest", "commudle", "hackjunction", "netherlandshackathons",
               "aanmelder", "brainport", "eurodefense", "eventornado", "hackathonparty", "hackatum", "starthack", "startupamsterdam", "techeurope", "tudelft", "vu", "yesdelft", "zukunftgesundheit",
               "builderbase", "circuitfeed", "colosseum", "govtechnl", "hackculture", "hackindia", "hackuk", "loops", "makefun", "superteam", "twohero", "whereuelevate",
-              "akindo", "angelhack", "cerebralvalley", "manual"],
+              "akindo", "angelhack", "cerebralvalley", "manual", "createwith", "internshala", "devevents"],
     "browser": ["ethglobal", "kaggle", "itchio", "hackathoncom", "lablab",
                 "dorahacks", "encodeclub", "wemakedevs", "aitinkerers",
-                "reddit", "xcom", "threads", "telegram", "bluesky", "mastodon", "hackernews", "facebook"],
+                "telegram", "bluesky", "mastodon", "hackernews", "facebook"],
     "full": None,  # every collector (minus LOCAL_ONLY when running in GitHub Actions)
     "local": None,  # LOCAL_ONLY, run from a home computer (scripts/crawl_local.ps1)
 }
 # Sources that block datacenter IPs (verified from GitHub Actions on 2026-11-22: Eventbrite HTTP 405
 # even to real Chrome, Global Game Jam Cloudflare 403). They work from a home connection.
-LOCAL_ONLY = ["eventbrite", "globalgamejam"]
+# Reddit and X wall datacenter IPs and Threads times out from GitHub Actions (checked 2026-12-10).
+LOCAL_ONLY = ["eventbrite", "globalgamejam", "reddit", "xcom", "threads"]
 PASSES["local"] = LOCAL_ONLY
 SOURCE_TIMEOUT = {"quick": 15 * 60, "browser": 15 * 60, "full": 75 * 60, "local": 50 * 60}
 MAX_PARALLEL = 6
