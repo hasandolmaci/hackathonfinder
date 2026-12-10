@@ -245,7 +245,7 @@ def _listing(kinds: tuple, format: str | None, q: str, days: str, sort: str, ord
     for row in rows:
         event = {**db.loads(row["data"]), "first_seen": row["first_seen"], "last_seen": row["last_seen"],
                  "score": row["score"], "score_tier": tier(row["score"]),
-                 "score_confidence": row["score_conf"] or "low", "score_detail": db.loads(row["score_detail"]),
+                 "score_confidence": row["score_conf"] or "low", "score_detail": _public_detail(row["score_detail"]),
                  "lat": row["lat"], "lon": row["lon"]}
         event["categories"], event["flags"] = _taxonomy(row, now)
         event["country_code"], event["region"] = _place(row)
@@ -440,7 +440,7 @@ def _directory(request: Request, slug: str | None, page: int) -> HTMLResponse:
     html = seo.with_head(_page("hackathons"), seo.head(title, text, canonical, ld + preset,
                                                        noindex=bool(slug) and total < seo.MIN_EVENTS))
     h1 = escape(heading) if slug else "Hackathon queue"
-    html = html.replace('<h1>Hackathon queue</h1><p class="q-intro">Upcoming hackathons, game jams and CTFs from every source, scored with open rules.</p>',
+    html = html.replace('<h1>Hackathon queue</h1><p class="q-intro">Upcoming hackathons, game jams and CTFs from every source, in one list.</p>',
                         f'<h1>{h1}</h1><p class="q-intro">{escape(text)}</p>')
     html = html.replace('<tbody id="events-body"></tbody>', f'<tbody id="events-body">{seo.rows(events, _source_names())}</tbody>')
     html = html.replace('<strong id="result-count">—</strong>', f'<strong id="result-count">{total:,}</strong>')
@@ -482,12 +482,18 @@ def sitemap(request: Request):
     base = seo.site_url(str(request.base_url))
     updated = _updated_at(_cached(("sources",), _source_rows))
     counts = _landing_counts()
-    paths = [("/", updated), ("/hackathons", updated), ("/near", None), ("/methodology", None)]
+    paths = [("/", updated), ("/hackathons", updated), ("/near", None)]
     paths += [(f"/hackathons/{slug}", updated) for slug in seo.LANDINGS if counts.get(slug, 0) >= seo.MIN_EVENTS]
     return Response(seo.sitemap(base, paths), media_type="application/xml", headers={"Cache-Control": CDN_CACHE})
 
 
-_STATIC_PAGES = {"index.html": "/", "hackathons.html": "/hackathons", "near.html": "/near", "methodology.html": "/methodology"}
+def _public_detail(raw) -> dict:
+    """Only the "good for" lenses leave the server; the score's inputs, weights and reasons stay private."""
+    detail = db.loads(raw) or {}
+    return {"lenses": detail.get("lenses") or []}
+
+
+_STATIC_PAGES = {"index.html": "/", "hackathons.html": "/hackathons", "near.html": "/near", "signin.html": "/signin"}
 
 # 'unsafe-inline' is kept because the pages carry small inline scripts (filter preset, analytics init) and inline
 # styles; the rest of the policy still blocks framing, external scripts, plugins and off-site form posts and beacons.
@@ -543,13 +549,6 @@ def places(response: Response, q: str = "", limit: int = Query(8, ge=1, le=50)):
     return _cached(("places", prefix, limit), query)
 
 
-@app.get("/api/methodology")
-def methodology(response: Response):
-    from .score import methodology as describe
-    response.headers["Cache-Control"] = CDN_CACHE
-    return _cached(("methodology",), describe)
-
-
 @app.get("/near")
 def near(request: Request):
     base = seo.site_url(str(request.base_url))
@@ -559,10 +558,13 @@ def near(request: Request):
         base + "/near")))
 
 
+@app.get("/signin")
+def signin_page():
+    """Sign in / create account screen; not connected to an auth provider yet, so search engines skip it."""
+    return _html(_page("signin"))
+
+
 @app.get("/methodology")
-def methodology_page(request: Request):
-    base = seo.site_url(str(request.base_url))
-    return _html(seo.with_head(_page("methodology"), seo.head(
-        f"How the Hackfinder Score works | {seo.SITE_NAME}",
-        "The open formula behind the Hackfinder Score: how prizes, community size, support and evidence combine into a 0 to 100 rating.",
-        base + "/methodology")))
+def methodology_page():
+    """The score's explanation page was retired; send old links to the directory."""
+    return RedirectResponse("/hackathons", status_code=301)

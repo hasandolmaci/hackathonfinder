@@ -3,7 +3,7 @@
 Hackfinder is a free hackathon finder that collects listings from **91 sources**: hackathon platforms (Devpost, Devfolio, Unstop, MLH, DoraHacks, ...), general event sites (Luma, Meetup, Eventbrite), country hackathon sites (UK, US, Germany, India, ...) and organizer/university sites. It needs no login: "Upcoming hackathons" opens the list directly.
 
 Features:
-- **Hackfinder Score** (0-100, with the reasons shown): a transparent formula, not AI. See `/methodology`.
+- **Hackfinder Score** (0-100): a quick rating of each event.
 - **Near me**: hackathons within a radius of your location or a city you pick.
 - Filters for region/country, topic, type (hackathon, game jam, CTF, ideathon, coding contest) and format. Talks and meetups are labelled, not mixed in.
 - Duplicates listed on several sites are merged into one event, and events you can no longer join are removed.
@@ -81,7 +81,7 @@ Crawl locally:
 - `store.py`: display cleanup, per-source upserts, lifecycle rules, and rebuilding the merged `events` table.
 - `worker.py`: the crawler passes.
 - `app.py`: the read-only FastAPI app. It must not import collectors or scraping libraries.
-- `static/`: landing page (`index.html`), list page (`hackathons.html`), near me (`near.html`) and score methodology (`methodology.html`). Add `?mock=1` to see the UI with sample data.
+- `static/`: landing page (`index.html`), list page (`hackathons.html`), near me (`near.html`) and sign in (`signin.html`, not connected yet). Add `?mock=1` to see the UI with sample data.
 - `.github/workflows/crawl-*.yml`: the scheduled crawls. `vercel.json`, `.vercelignore` and `pyproject.toml`: the Vercel setup.
 
 ## Tests

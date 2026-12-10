@@ -295,10 +295,13 @@ def test_geo_api():
             places = client.get('/api/places?q=ams')
             assert places.json()[0]['name'] == 'Amsterdam' and 'cache-control' in places.headers
             assert client.get('/api/places?q=São').json() == client.get('/api/places?q=sao').json()
-            assert len(client.get('/api/methodology').json()['dimensions']) == 6
+            assert client.get('/api/methodology').status_code == 404
             assert client.get('/api/hackathons?sort=new').status_code == 200
             assert client.get('/near').status_code == 200
-            assert client.get('/methodology').status_code == 200
+            assert client.get('/signin').status_code == 200
+            gone = client.get('/methodology', follow_redirects=False)
+            assert gone.status_code == 301 and gone.headers['location'] == '/hackathons'
+            assert set(result['events'][0]['score_detail']) == {'lenses'}
     print('PASS offline geocoding, idempotent schema, score/distance API, places and methodology')
 
 

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050705"><meta name="robots" content="noindex"><title>Sign in — Hackfinder</title><link rel="stylesheet" href="/static/css/style.css?v=green12"><link rel="stylesheet" href="/static/css/queue.css?v=4"><link rel="stylesheet" href="/static/css/auth.css?v=1"><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script><script type="module" src="/static/js/auth.js?v=1"></script></head>
+<body class="queue">
+<a class="skip-link" href="#auth">Skip to sign in</a>
+<header class="q-top"><a class="brand" href="/" aria-label="Hackfinder home">Hackfinder<span class="brand-dot">.</span></a><nav class="q-tabs" aria-label="Main navigation"><a href="/hackathons">Hackathons</a><a href="/near">Near me</a></nav><p class="q-sync mono">ACCOUNTS</p></header>
+<main class="auth-wrap">
+  <section id="auth" class="auth-card" aria-labelledby="auth-title">
+    <p class="q-label">ACCOUNT</p>
+    <h1 id="auth-title">Sign in to Hackfinder</h1>
+    <p class="auth-sub">Save hackathons, follow topics and get reminders before registration closes.</p>
+    <div class="auth-tabs" role="tablist" aria-label="Account">
+      <button type="button" role="tab" id="tab-in" aria-selected="true" aria-controls="auth-form">Sign in</button>
+      <button type="button" role="tab" id="tab-up" aria-selected="false" aria-controls="auth-form">Create account</button>
+    </div>
+    <form id="auth-form" class="auth-form" role="tabpanel" aria-labelledby="tab-in" novalidate>
+      <label for="auth-name" class="auth-only-up" hidden>Name</label>
+      <input id="auth-name" class="q-input auth-only-up" type="text" autocomplete="name" hidden>
+      <label for="auth-email">Email</label>
+      <input id="auth-email" class="q-input" type="email" autocomplete="email" required>
+      <label for="auth-password">Password</label>
+      <input id="auth-password" class="q-input" type="password" autocomplete="current-password" minlength="8" required>
+      <button id="auth-submit" class="auth-submit" type="submit">Sign in</button>
+      <p id="auth-status" class="auth-status" role="status">Accounts open soon. Nothing you type here is sent or stored yet.</p>
+    </form>
+  </section>
+</main>
+</body></html>

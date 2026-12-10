@@ -1,6 +1,6 @@
 import {api,isMock} from './mock.js';
 import {kindToggleHtml,kindsFrom,esc,number,preserveMockLinks,savedLocation,locationKey} from './shared.js';
-import {rowHtml,initQueue,setSourceNames,skeletonRows,distance} from './queue.js';
+import {rowHtml,initQueue,setSourceNames,skeletonRows,distance} from './queue.js?v=2';
 const $=id=>document.getElementById(id),radii=['25','50','100','250','500'],perPage=50,cols=10;
 // URL parameters: lat, lon, name (a place to search around), radius, min_score, kinds. Coordinates from the
 // browser's geolocation are never written to the URL, only places picked from the city search or given in the URL.
