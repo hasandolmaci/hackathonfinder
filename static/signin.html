@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050705"><meta name="robots" content="noindex"><title>Sign in — Hackfinder</title><link rel="stylesheet" href="/static/css/style.css?v=green12"><link rel="stylesheet" href="/static/css/queue.css?v=4"><link rel="stylesheet" href="/static/css/auth.css?v=3"><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script><script type="module" src="/static/js/auth.js?v=2"></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050705"><meta name="robots" content="noindex"><title>Sign in — Hackfinder</title><link rel="stylesheet" href="/static/css/style.css?v=green12"><link rel="stylesheet" href="/static/css/queue.css?v=4"><link rel="stylesheet" href="/static/css/auth.css?v=4"><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script><script type="module" src="/static/js/auth.js?v=3"></script></head>
 <body class="queue">
 <a class="skip-link" href="#auth">Skip to sign in</a>
 <header class="q-top"><a class="brand" href="/" aria-label="Hackfinder home">Hackfinder<span class="brand-dot">.</span></a><nav class="q-tabs" aria-label="Main navigation"><a href="/hackathons">Hackathons</a><a href="/near">Near me</a></nav><p class="q-sync mono">ACCOUNTS</p></header>
@@ -15,8 +15,9 @@
         <button type="button" role="tab" id="tab-up" aria-selected="false" aria-controls="auth-form">Create account</button>
       </div>
       <form id="auth-form" class="auth-form" role="tabpanel" aria-labelledby="tab-in" novalidate>
-        <label for="auth-name" class="auth-only-up" hidden>Name (optional)</label>
-        <input id="auth-name" class="q-input auth-only-up" type="text" autocomplete="name" maxlength="80" hidden>
+        <label for="auth-username" class="auth-only-up" hidden>Username</label>
+        <input id="auth-username" class="q-input auth-only-up" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" hidden>
+        <p class="auth-hint auth-only-up" hidden>3 to 20 characters: lowercase letters, numbers and _. Friends find you by it.</p>
         <label for="auth-email">Email</label>
         <input id="auth-email" class="q-input" type="email" autocomplete="email" required>
         <label for="auth-password">Password</label>
@@ -27,6 +28,13 @@
       </form>
     </div>
 
+    <form id="view-username" class="auth-form" hidden novalidate>
+      <label for="pick-username">Username</label>
+      <input id="pick-username" class="q-input" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" required>
+      <p class="auth-hint">3 to 20 characters: lowercase letters, numbers and _. Friends find you by it.</p>
+      <button class="auth-submit" type="submit">Continue</button>
+    </form>
+
     <form id="view-reset" class="auth-form" hidden novalidate>
       <label for="reset-password">New password</label>
       <input id="reset-password" class="q-input" type="password" autocomplete="new-password" minlength="8" required>
@@ -34,8 +42,8 @@
     </form>
 
     <div id="view-account" hidden>
-      <dl class="auth-kv"><dt>Signed in as</dt><dd id="account-email"></dd></dl>
-      <a class="auth-submit auth-as-link" href="/hackathons">Browse hackathons</a>
+      <dl class="auth-kv"><dt>Username</dt><dd id="account-username"></dd><dt>Email</dt><dd id="account-email"></dd></dl>
+      <a class="auth-submit auth-as-link" href="/profile">Go to your profile</a>
       <button id="auth-signout" class="auth-link" type="button">Sign out</button>
     </div>
 

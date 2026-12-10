@@ -513,7 +513,7 @@ def _public_detail(raw) -> dict:
     return {"lenses": detail.get("lenses") or []}
 
 
-_STATIC_PAGES = {"index.html": "/", "hackathons.html": "/hackathons", "near.html": "/near", "signin.html": "/signin"}
+_STATIC_PAGES = {"index.html": "/", "hackathons.html": "/hackathons", "near.html": "/near", "signin.html": "/signin", "profile.html": "/profile"}
 
 # 'unsafe-inline' is kept because the pages carry small inline scripts (filter preset, analytics init) and inline
 # styles; the rest of the policy still blocks framing, external scripts, plugins and off-site form posts and beacons.
@@ -587,8 +587,14 @@ def auth_config(response: Response):
 
 @app.get("/signin")
 def signin_page():
-    """Sign in / create account screen; not connected to an auth provider yet, so search engines skip it."""
+    """Sign in / create account screen (Supabase Auth in the browser); noindex."""
     return _html(_page("signin"))
+
+
+@app.get("/profile")
+def profile_page():
+    """Saved hackathons and friends of the signed-in person (Supabase in the browser); noindex."""
+    return _html(_page("profile"))
 
 
 @app.get("/methodology")

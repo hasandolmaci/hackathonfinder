@@ -1,4 +1,147 @@
 {
  "comment": "Hand-checked events added by the maintainer. Add one object per event: url, title, kind, start (YYYY-MM-DD or ISO time), optional end, format (online|in-person|hybrid), optional location, country, organizer, prize, tags. Past events are skipped automatically, so entries can stay until cleanup.",
- "events": []
+ "events": [
+  {
+   "url": "https://codeme.pl/eventy/gamejam/",
+   "title": "HackJam Hackerspace GameJam",
+   "kind": "game_jam",
+   "start": "2027-01-29",
+   "end": "2027-01-31",
+   "format": "in-person",
+   "location": "Gdańsk, Poland",
+   "country": "PL",
+   "organizer": "CODE:ME and Hackerspace Trójmiasto",
+   "prize": null,
+   "tags": ["game development", "Global Game Jam"]
+  },
+  {
+   "url": "https://data-hackdays-be.ch/",
+   "title": "Data Hackdays BE 2027",
+   "kind": "hackathon",
+   "start": "2027-05-21",
+   "end": "2027-05-22",
+   "format": "in-person",
+   "location": "Berner Rathaus, Bern, Switzerland",
+   "country": "CH",
+   "organizer": "Data Hackdays BE",
+   "prize": null,
+   "tags": ["data", "public value"]
+  },
+  {
+   "url": "https://www.entrepreneurship.zhaw.ch/de/events/hack-winterthur",
+   "title": "Hack Winterthur",
+   "kind": "hackathon",
+   "start": "2027-02-12",
+   "end": "2027-02-14",
+   "format": "in-person",
+   "location": "ZHAW Hochschulbibliothek, Winterthur, Switzerland",
+   "country": "CH",
+   "organizer": "Entrepreneur Club Winterthur and ZHAW",
+   "prize": "Prizes and opportunity to join Launch Control Incubator",
+   "tags": ["innovation", "entrepreneurship"]
+  },
+  {
+   "url": "https://eubic-ms.org/events/hackathon-2027/",
+   "title": "EuBIC-MS Hackathon 2027",
+   "kind": "hackathon",
+   "start": "2027-01-31",
+   "end": "2027-02-05",
+   "format": "in-person",
+   "location": "Gimo Herrgård, Gimo, Sweden",
+   "country": "SE",
+   "organizer": "European Bioinformatics Community for Mass Spectrometry",
+   "prize": null,
+   "tags": ["bioinformatics", "mass spectrometry"]
+  },
+  {
+   "url": "https://hackathon.rezo-rm.fr/",
+   "title": "Hackathon CS Network",
+   "kind": "hackathon",
+   "start": "2027-01-09",
+   "end": "2027-01-16",
+   "format": "in-person",
+   "location": "CentraleSupélec campuses and Paris, France",
+   "country": "FR",
+   "organizer": "CS Network",
+   "prize": null,
+   "tags": ["student", "consulting", "AI"]
+  },
+  {
+   "url": "https://www.hackinghealth.be/",
+   "title": "Hacking Health Liège 2027",
+   "kind": "hackathon",
+   "start": "2027-03-12",
+   "format": "in-person",
+   "location": "Liège, Belgium",
+   "country": "BE",
+   "organizer": "Hacking Health Liège",
+   "prize": null,
+   "tags": ["health", "healthcare"]
+  },
+  {
+   "url": "https://hackinghealth.camp/en/",
+   "title": "Hacking Health Camp",
+   "kind": "hackathon",
+   "start": "2027-03-19",
+   "end": "2027-03-21",
+   "format": "in-person",
+   "location": "Faculté de médecine, Strasbourg, France",
+   "country": "FR",
+   "organizer": "Hacking Health Camp",
+   "prize": null,
+   "tags": ["health", "healthcare", "innovation"]
+  },
+  {
+   "url": "https://hackudc.com/",
+   "title": "HackUDC 2027",
+   "kind": "hackathon",
+   "start": "2027-02-26",
+   "end": "2027-02-28",
+   "format": "in-person",
+   "location": "A Coruña, Spain",
+   "country": "ES",
+   "organizer": "HackUDC",
+   "prize": null,
+   "tags": ["students", "technology"]
+  },
+  {
+   "url": "https://inno4def.be/mmh/",
+   "title": "Military Medicine Hackathon: Prolonged Care",
+   "kind": "hackathon",
+   "start": "2027-03-22",
+   "end": "2027-03-23",
+   "format": "in-person",
+   "location": "Belgium",
+   "country": "BE",
+   "organizer": "Innovation for Defence",
+   "prize": null,
+   "tags": ["healthcare", "military medicine", "innovation"]
+  },
+  {
+   "url": "https://nextgenhackathon.com/dec-2026",
+   "title": "NextGen Hackathon - Côte d'Azur University WINTER 2026",
+   "kind": "hackathon",
+   "start": "2026-12-16",
+   "end": "2026-12-18",
+   "format": "in-person",
+   "location": "Université Côte d'Azur, France",
+   "country": "FR",
+   "organizer": "Université Côte d'Azur and Stanford University",
+   "prize": null,
+   "tags": ["innovation", "technology", "students"]
+  },
+  {
+   "url": "https://weathergenerator.eu/WeatherGenerator-Community-Hackathon/",
+   "title": "WeatherGenerator Community Hackathon",
+   "kind": "hackathon",
+   "start": "2027-01-26T09:00:00+01:00",
+   "end": "2027-01-28T15:00:00+01:00",
+   "format": "in-person",
+   "location": "Max Planck Institute for Biogeochemistry, Jena, Germany",
+   "country": "DE",
+   "organizer": "WeatherGenerator project",
+   "prize": null,
+   "tags": ["weather", "climate", "Earth system science"]
+  }
+ ]
 }

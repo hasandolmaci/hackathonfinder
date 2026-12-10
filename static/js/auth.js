@@ -1,5 +1,5 @@
 // /signin: sign in, create account, password reset and the signed-in view, backed by Supabase Auth.
-import { config, current, markHeader, recover, save, setPassword, signIn, signOut, signUp } from './account.js?v=1';
+import { config, createProfile, current, ensureProfile, markHeader, recover, save, setPassword, signIn, signOut, signUp, USERNAME, usernameAvailable } from './account.js?v=2';
 
 const $ = id => document.getElementById(id);
 let mode = 'in';
@@ -10,10 +10,13 @@ function status(text, kind = '') {
 }
 
 function show(view) {
-  for (const id of ['view-form', 'view-reset', 'view-account']) $(id).hidden = id !== view;
+  for (const id of ['view-form', 'view-reset', 'view-account', 'view-username']) $(id).hidden = id !== view;
   if (view === 'view-account') {
     $('auth-title').textContent = 'You are signed in';
     $('auth-sub').textContent = 'Saved hackathons and reminders are coming next.';
+  } else if (view === 'view-username') {
+    $('auth-title').textContent = 'Choose your username';
+    $('auth-sub').textContent = 'You need one to save hackathons and add friends. It is public to signed-in people.';
   } else if (view === 'view-reset') {
     $('auth-title').textContent = 'Choose a new password';
     $('auth-sub').textContent = 'Use at least 8 characters.';
@@ -43,7 +46,25 @@ async function busy(button, work) {
 
 function accountView(s) {
   $('account-email').textContent = s.user?.email || '';
+  $('account-username').textContent = s.username ? '@' + s.username : '';
   show('view-account');
+}
+
+// Every account needs a username: create it from the sign-up form, or ask for one.
+async function afterSignIn(s, welcome = '') {
+  let p = null;
+  try { p = await ensureProfile(); } catch (e) { status(e.message, 'error'); }
+  if (!p) { show('view-username'); $('pick-username').focus(); return; }
+  const next = new URLSearchParams(location.search).get('next');
+  if (next && /^\/[a-z]/.test(next)) { location.href = next; return; }
+  accountView({ ...s, username: p.username });
+  if (welcome) status(welcome, 'ok');
+}
+
+const cleanName = v => v.trim().toLowerCase();
+async function checkName(name) {
+  if (!USERNAME.test(name)) throw new Error('Usernames are 3 to 20 characters: lowercase letters, numbers and _.');
+  if (!(await usernameAvailable(name))) throw new Error(`@${name} is taken. Try another.`);
 }
 
 $('tab-in').addEventListener('click', () => setMode('in'));
@@ -61,13 +82,15 @@ $('auth-form').addEventListener('submit', e => {
   if (password.length < 8) return status('The password needs at least 8 characters.', 'error');
   busy($('auth-submit'), async () => {
     if (mode === 'up') {
-      const data = await signUp(email, password, $('auth-name').value.trim());
-      if (data.access_token) { accountView(save(data)); return; }
+      const username = cleanName($('auth-username').value);
+      await checkName(username);
+      const data = await signUp(email, password, username);
+      if (data.access_token) { await afterSignIn(save(data)); return; }
       $('auth-password').value = '';
       status(`Almost done: we sent a confirmation link to ${email}. Open it to finish creating your account.`, 'ok');
     } else {
-      accountView(await signIn(email, password));
       status('');
+      await afterSignIn(await signIn(email, password));
     }
   });
 });
@@ -78,6 +101,17 @@ $('auth-forgot').addEventListener('click', () => {
   busy($('auth-forgot'), async () => {
     await recover(email);
     status(`If an account exists for ${email}, a reset link is on its way.`, 'ok');
+  });
+});
+
+$('view-username').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = cleanName($('pick-username').value);
+  busy(e.submitter || $('view-username').querySelector('button'), async () => {
+    await checkName(name);
+    await createProfile(name);
+    status('');
+    await afterSignIn(await current());
   });
 });
 
@@ -111,8 +145,7 @@ async function start() {
     const me = await fetch(`${(await config()).url}/auth/v1/user`, { headers: { apikey: (await config()).key, Authorization: `Bearer ${s.access_token}` } })
       .then(r => r.ok ? r.json() : null).catch(() => null);
     const full = me ? save({ ...s, user: me }) : s;
-    accountView(full);
-    status('Your email is confirmed. Welcome to Hackfinder.', 'ok');
+    await afterSignIn(full, 'Your email is confirmed. Welcome to Hackfinder.');
     return;
   }
   const { url, key } = await config();
@@ -122,7 +155,7 @@ async function start() {
     return;
   }
   const s = await current();
-  if (s) accountView(s);
+  if (s) await afterSignIn(s);
   else if (new URLSearchParams(location.search).get('mode') === 'signup') setMode('up');
 }
 

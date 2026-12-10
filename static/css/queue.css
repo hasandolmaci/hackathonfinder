@@ -203,3 +203,12 @@ body.q-locked{overflow:hidden}
 @media(max-width:700px){.q-toolbar-search{flex-basis:100%;max-width:none}}
 .q-signin{margin-left:14px;flex:none;font:600 13px Inter,system-ui,sans-serif;color:#041000;background:#60f400;border-radius:99px;padding:7px 16px;text-decoration:none}
 .q-signin:hover{background:#7dff2a}.q-signin:focus-visible{outline:2px solid #60f400;outline-offset:3px}
+
+.q-radius{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--q-line-2);border-radius:8px;padding:2px}
+.q-radius .q-btn{border:0;min-height:34px}
+.q-radius output{min-width:68px;text-align:center;font-size:12px;letter-spacing:.04em;color:#e8ece6}
+.q-radius .q-btn:disabled{opacity:.35;cursor:default}
+.q-actions{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}.q-actions .q-register{flex:1 1 auto}
+.q-save{flex:0 0 auto;padding:0 16px;border:1px solid var(--q-line-2);border-radius:8px;background:none;color:#e8ece6;font:600 12px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;min-height:40px}
+.q-save[aria-pressed=true]{border-color:#60f400;color:#60f400}
+.q-save-note{margin:8px 0 0;font-size:12px;color:#9aa596;min-height:1em}.q-save-note a{color:#60f400}

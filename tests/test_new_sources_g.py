@@ -75,7 +75,7 @@ def test_manual_submissions():
     assert [e.title for e in events] == ["City Hack", "Odd"]
     assert events[0].classified_by == "manual" and events[0].signals.get("prize_amount") == 5000
     assert events[1].kind == "unknown"
-    assert manual.collect() == []  # the committed file starts empty
+    assert all(e.url.startswith("https://") and e.source == "manual" for e in manual.collect())
 
 
 def test_unknown_rows_show_the_listing_site():

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#050705"><meta name="robots" content="noindex"><title>Profile — Hackfinder</title><link rel="stylesheet" href="/static/css/style.css?v=green12"><link rel="stylesheet" href="/static/css/queue.css?v=5"><link rel="stylesheet" href="/static/css/auth.css?v=4"><link rel="stylesheet" href="/static/css/profile.css?v=1"><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script><script type="module" src="/static/js/profile.js?v=1"></script></head>
+<body class="queue">
+<a class="skip-link" href="#profile">Skip to profile</a>
+<header class="q-top"><a class="brand" href="/" aria-label="Hackfinder home">Hackfinder<span class="brand-dot">.</span></a><nav class="q-tabs" aria-label="Main navigation"><a href="/hackathons">Hackathons</a><a href="/near">Near me</a><a href="/profile" aria-current="page">Profile</a></nav></header>
+<main id="profile" class="pf-wrap">
+  <section class="pf-head" aria-labelledby="pf-name">
+    <p class="q-label">PROFILE</p>
+    <h1 id="pf-name">Loading…</h1>
+    <p id="pf-email" class="pf-muted mono"></p>
+  </section>
+
+  <div class="pf-grid">
+    <section class="pf-card" aria-labelledby="saved-title">
+      <div class="pf-card-head"><h2 id="saved-title" class="q-label">SAVED HACKATHONS <span id="saved-count"></span></h2><a class="pf-link" href="/hackathons">Find more</a></div>
+      <ul id="saved-list" class="pf-list"></ul>
+    </section>
+
+    <section class="pf-card" aria-labelledby="friends-title">
+      <h2 id="friends-title" class="q-label">FRIENDS</h2>
+      <form id="friend-search" class="pf-search" role="search">
+        <label for="friend-q" class="sr-only">Find people by username</label>
+        <input id="friend-q" class="q-input" type="search" placeholder="Find by username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20">
+      </form>
+      <ul id="search-results" class="pf-list" aria-label="Search results"></ul>
+      <h3 class="pf-sub" id="requests-title" hidden>Requests</h3>
+      <ul id="request-list" class="pf-list" aria-labelledby="requests-title"></ul>
+      <h3 class="pf-sub">Your friends</h3>
+      <ul id="friend-list" class="pf-list"></ul>
+      <p id="friends-status" class="auth-status" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section id="friend-saved" class="pf-card" aria-labelledby="friend-saved-title" hidden>
+    <div class="pf-card-head"><h2 id="friend-saved-title" class="q-label"></h2><button id="friend-saved-close" class="pf-link" type="button">Close</button></div>
+    <ul id="friend-saved-list" class="pf-list"></ul>
+  </section>
+
+  <p class="pf-foot"><button id="pf-signout" class="auth-link" type="button">Sign out</button></p>
+</main>
+</body></html>
