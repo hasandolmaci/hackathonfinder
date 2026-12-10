@@ -16,7 +16,7 @@ export function save(data) {
   if (!data || !data.access_token) return null;
   const s = { access_token: data.access_token, refresh_token: data.refresh_token,
     expires_at: data.expires_at || Math.floor(Date.now() / 1000) + Number(data.expires_in || 3600),
-    user: data.user ? { id: data.user.id, email: data.user.email, username: data.user.user_metadata?.username || '' } : session()?.user || null,
+    user: data.user ? { id: data.user.id, email: data.user.email, name: data.user.user_metadata?.name || '' } : session()?.user || null,
     username: session()?.username || '' };
   try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
   return s;
@@ -43,7 +43,7 @@ export async function call(path, { method = 'POST', body, token, query = '' } = 
 
 const back = () => `?redirect_to=${encodeURIComponent(location.origin + '/signin')}`;
 
-export const signUp = (email, password, username) => call('signup', { body: { email, password, data: { username } }, query: back() });
+export const signUp = (email, password, name) => call('signup', { body: { email, password, data: { name } }, query: back() });
 export const signIn = async (email, password) => save(await call('token', { body: { email, password }, query: '?grant_type=password' }));
 export const recover = email => call('recover', { body: { email }, query: back() });
 export const setPassword = (password, token) => call('user', { method: 'PUT', body: { password }, token });
@@ -65,6 +65,7 @@ export async function current() {
 
 // ---- Data (Supabase REST, guarded by the row-level security rules in supabase/schema.sql) ----
 export const USERNAME = /^[a-z0-9_]{3,20}$/;
+export const NAME = /^[A-Za-z0-9]{3,16}$/;  // what the sign-up form accepts
 
 export async function rest(path, { method = 'GET', body, prefer } = {}) {
   const [{ url, key }, s] = await Promise.all([config(), current()]);
@@ -100,13 +101,25 @@ export async function createProfile(username) {
   return rows?.[0];
 }
 
-// On a first sign-in, use the username chosen on the sign-up form; null when it has to be picked again.
+// The friends handle is made from the sign-up name ("Ada Lovelace" -> ada_lovelace, ada_lovelace2 if taken).
+export function handleFrom(name, email = '') {
+  if (NAME.test(name || '')) return name.toLowerCase();
+  const base = (name || email.split('@')[0] || 'hacker').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 16);
+  return base.length >= 3 ? base : (base + '_hacker').slice(0, 16);
+}
+
+// Every account gets a profile on its first sign-in; nothing to fill in.
 export async function ensureProfile() {
   const p = await myProfile();
   if (p) return p;
-  const s = session(), wanted = (s?.user?.username || '').toLowerCase();
-  if (USERNAME.test(wanted)) { try { return await createProfile(wanted); } catch {} }
-  return null;
+  const s = session(), base = handleFrom(s?.user?.name, s?.user?.email);
+  for (let n = 1; n <= 20; n++) {
+    const name = n === 1 ? base : `${base}${n}`;
+    try { if (await usernameAvailable(name)) return await createProfile(name); }
+    catch (e) { if (!/taken/.test(e.message)) throw e; }
+  }
+  return createProfile(`${base.slice(0, 12)}${Math.floor(1000 + Math.random() * 9000)}`);
 }
 
 function setCachedName(name) {

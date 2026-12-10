@@ -1,7 +1,7 @@
 // Shared queue table, row and detail-panel code for /hackathons (list.js) and /near (near.js).
 // Both pages use the same markup ids: events-body, detail, detail-id, detail-body, detail-close, sheet-backdrop,
 // filter-drawer, drawer-backdrop, filters-open, filters-close.
-import {session,savedUrls,saveEvent,unsaveEvent} from './account.js?v=3';
+import {session,savedUrls,saveEvent,unsaveEvent} from './account.js?v=5';
 import {kindLabels,sourceName,esc,safeURL,formatName,number,preserveMockLinks,categoryNames} from './shared.js';
 const $=id=>document.getElementById(id);
 const lensNames={prizes:'Prizes',career:'Career',learning:'Learning',beginner:'Beginner'};

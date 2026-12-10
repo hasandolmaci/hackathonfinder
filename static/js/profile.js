@@ -1,5 +1,5 @@
 // /profile: the signed-in person's saved hackathons and friends.
-import { acceptFriend, current, findPeople, friendships, markHeader, myProfile, profilesById, removeFriend, requestFriend, savedBy, signOut, unsaveEvent } from './account.js?v=3';
+import { acceptFriend, current, ensureProfile, findPeople, friendships, markHeader, profilesById, removeFriend, requestFriend, savedBy, signOut, unsaveEvent } from './account.js?v=5';
 import { esc, safeURL } from './shared.js';
 
 const $ = id => document.getElementById(id);
@@ -100,11 +100,11 @@ function signedOut() {
 (async function start() {
   const s = await current();
   if (!s) { signedOut(); return; }
-  const p = await myProfile().catch(() => null);
-  if (!p) { location.href = '/signin?next=/profile'; return; }  // friends need a username
+  const p = await ensureProfile().catch(() => null);
+  if (!p) { $('pf-name').textContent = 'Your profile'; note('Your profile could not be loaded. Try again in a moment.', 'error'); return; }
   me = { id: s.user.id, username: p.username };
-  $('pf-name').textContent = '@' + p.username;
-  $('pf-email').textContent = s.user.email || '';
+  $('pf-name').textContent = s.user.name || '@' + p.username;
+  $('pf-email').textContent = `@${p.username} · ${s.user.email || ''}`;
   markHeader();
   await Promise.all([loadSaved(), loadFriends()]).catch(e => note(e.message, 'error'));
 })();
