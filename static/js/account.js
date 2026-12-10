@@ -160,7 +160,3 @@ export function markHeader() {
 
 markHeader();
 
-// A signed-in account without a username is sent to pick one before using the rest of the site.
-if (session() && !session().username && location.pathname !== '/signin') {
-  myProfile().then(p => { if (!p) location.href = `/signin?next=${encodeURIComponent(location.pathname + location.search)}`; }).catch(() => {});
-}

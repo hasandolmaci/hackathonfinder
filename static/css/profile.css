@@ -23,3 +23,4 @@
 .pf-empty{padding:10px 0;color:#7d887a;font-size:13px}.pf-empty a{color:#60f400}
 .pf-search{margin:0 0 6px}.pf-search .q-input{width:100%;margin:0}
 .pf-foot{margin-top:28px;text-align:center}
+.pf-signedout{grid-column:1/-1;max-width:640px}.pf-signedout p{color:#cfd6cb;line-height:1.6;margin:0 0 14px}.pf-signedout a.pf-btn{text-decoration:none}

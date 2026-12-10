@@ -1,5 +1,5 @@
 // /profile: the signed-in person's saved hackathons and friends.
-import { acceptFriend, current, findPeople, friendships, markHeader, myProfile, profilesById, removeFriend, requestFriend, savedBy, signOut, unsaveEvent } from './account.js?v=2';
+import { acceptFriend, current, findPeople, friendships, markHeader, myProfile, profilesById, removeFriend, requestFriend, savedBy, signOut, unsaveEvent } from './account.js?v=3';
 import { esc, safeURL } from './shared.js';
 
 const $ = id => document.getElementById(id);
@@ -87,11 +87,21 @@ $('friend-q').addEventListener('input', () => { clearTimeout(timer); timer = set
 $('friend-search').addEventListener('submit', e => { e.preventDefault(); search().catch(err => note(err.message, 'error')); });
 $('pf-signout').addEventListener('click', async () => { await signOut(); location.href = '/'; });
 
+// Everything else on Hackfinder works without an account; this page only explains what one adds.
+function signedOut() {
+  $('pf-name').textContent = 'Your profile';
+  $('pf-email').textContent = '';
+  document.querySelector('.pf-grid').innerHTML = `<section class="pf-card pf-signedout"><h2 class="q-label">NO ACCOUNT NEEDED TO BROWSE</h2>
+    <p>Search, filter and open every hackathon without signing in. An account adds two things: saving hackathons to come back to, and seeing what your friends saved.</p>
+    <p class="pf-btns"><a class="pf-btn pf-primary" href="/signin?next=/profile">Sign in</a><a class="pf-btn" href="/signin?mode=signup">Create account</a><a class="pf-link" href="/hackathons">Browse hackathons</a></p></section>`;
+  $('pf-signout').hidden = true;
+}
+
 (async function start() {
   const s = await current();
-  if (!s) { location.href = '/signin?next=/profile'; return; }
+  if (!s) { signedOut(); return; }
   const p = await myProfile().catch(() => null);
-  if (!p) { location.href = '/signin?next=/profile'; return; }
+  if (!p) { location.href = '/signin?next=/profile'; return; }  // friends need a username
   me = { id: s.user.id, username: p.username };
   $('pf-name').textContent = '@' + p.username;
   $('pf-email').textContent = s.user.email || '';

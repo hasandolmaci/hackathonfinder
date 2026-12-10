@@ -1,5 +1,5 @@
 // /signin: sign in, create account, password reset and the signed-in view, backed by Supabase Auth.
-import { config, createProfile, current, ensureProfile, markHeader, recover, save, setPassword, signIn, signOut, signUp, USERNAME, usernameAvailable } from './account.js?v=2';
+import { config, createProfile, current, ensureProfile, markHeader, recover, save, setPassword, signIn, signOut, signUp, USERNAME, usernameAvailable } from './account.js?v=3';
 
 const $ = id => document.getElementById(id);
 let mode = 'in';
