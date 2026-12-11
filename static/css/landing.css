@@ -22,7 +22,9 @@
 .badge-dot{width:calc(8 * var(--u));height:calc(8 * var(--u));min-width:5px;min-height:5px;border-radius:50%;background:#60f400;box-shadow:0 0 0 calc(3 * var(--u)) #60f40026,0 0 calc(12 * var(--u)) #60f400}
 .eclipse-hero h1{margin:calc(30 * var(--u)) 0 0;font-size:calc(78.8 * var(--u));line-height:calc(81 * var(--u));font-weight:750;letter-spacing:-.035em;color:#fff}
 .hl{display:block}
-.hl-2{background:linear-gradient(100deg,#ffffff 0%,#d9ffc2 28%,#7dff2a 62%,#60f400 80%,#3fae00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.hl-2{color:#fff;padding-bottom:.06em}
+/* Only the green word carries the gradient; "hackathon" stays plain white */
+.hl-accent{background:linear-gradient(100deg,#b4ff7a 0%,#7dff2a 45%,#60f400 75%,#3fae00 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-sub{margin:calc(24 * var(--u)) 0 0;max-width:calc(760 * var(--u));font-size:calc(22.6 * var(--u));line-height:calc(36 * var(--u));letter-spacing:.031em;color:#bcbcbe;text-wrap:balance}
 .hero-sub #hero-count{color:#fff;font-weight:650;font-variant-numeric:tabular-nums}
 .hero-buttons{display:flex;gap:calc(14 * var(--u));margin-top:calc(40 * var(--u))}
@@ -50,6 +52,9 @@
 .eclipse>div{position:absolute;border-radius:50%}
 .eclipse-sphere{inset:calc(170 * var(--u));background:radial-gradient(60% 22% at 50% 1.5%,#123300 0%,#051200 45%,transparent 100%),radial-gradient(circle at 50% 30%,#030701 0%,#000 55%);box-shadow:0 0 0 calc(1.5 * var(--u)) #e1ffcadb,0 0 calc(8 * var(--u)) calc(2 * var(--u)) #c8ff9a,0 0 calc(26 * var(--u)) calc(6 * var(--u)) #60f400e6,0 0 calc(80 * var(--u)) calc(20 * var(--u)) #60f40073,0 0 calc(190 * var(--u)) calc(50 * var(--u)) #3fae0047,0 0 calc(380 * var(--u)) calc(110 * var(--u)) #1f5c0040,inset 0 calc(12 * var(--u)) calc(26 * var(--u)) calc(-8 * var(--u)) #b4ff7a8c,inset 0 calc(46 * var(--u)) calc(120 * var(--u)) calc(-24 * var(--u)) #60f40033}
 .eclipse-rays{inset:0;background:repeating-conic-gradient(from 0deg,#60f40000 0deg,#60f4002e .88deg,#60f40000 2.05deg,#7dff2a14 3.33deg,#60f40000 4.5deg);-webkit-mask-image:radial-gradient(closest-side,transparent 83%,#000 85.5%,#0008 91%,transparent 99%);mask-image:radial-gradient(closest-side,transparent 83%,#000 85.5%,#0008 91%,transparent 99%)}
+/* Hollow continent outlines over the sphere, drawn by js/globe.js on the visible cap only */
+.eclipse-globe{position:absolute;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.eclipse-globe.on{opacity:1}
 .eclipse-haze{left:12%;right:12%;top:calc(-120 * var(--u));height:calc(620 * var(--u));border-radius:50%;background:radial-gradient(ellipse 50% 45% at 50% 62%,#60f40026 0%,#3fae0012 45%,transparent 72%)}
 /* Performance: the eclipse is static. It used to breathe (a filter animation on the sphere) and its rays turned once
    every 140 s with a blur filter and a mask; both forced the browser to repaint or re-filter a huge layer every frame
@@ -179,7 +184,8 @@
 /* ==== Below the hero: the same code-field world, dark glass, hero typography ==== */
 .landing .codefield-ambient{z-index:0}
 .landing main>section:not(.eclipse-hero),.landing main>.browse-links,.landing .site-footer{position:relative;z-index:1}
-.landing .accent{background:linear-gradient(100deg,#ffffff 0%,#d9ffc2 25%,#7dff2a 65%,#60f400 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Green words only: the gradient stays inside greens; the words around it are plain white */
+.landing .accent{background:linear-gradient(100deg,#b4ff7a 0%,#7dff2a 50%,#60f400 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .landing .section-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.18em;color:#9fdc78}
 .landing .section-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:#60f400;box-shadow:0 0 10px #60f400}
 .section-title,.landing .overview-title,.landing .source-section .section-title{font-size:clamp(32px,4vw,58px);line-height:1.04;letter-spacing:-.035em;font-weight:750;color:#fff;margin:16px 0 0;text-wrap:balance}
