@@ -1,0 +1,2854 @@
+{
+  "evt-ssyYHXhONJXJ407": {
+    "event": {
+      "api_id": "evt-ssyYHXhONJXJ407",
+      "calendar_api_id": "cal-igh9rxZ6WoNguRK",
+      "cover_url": "https://images.lumacdn.com/uploads/5u/17c4044b-74c5-4db4-9518-837df0493e98.png",
+      "end_at": "2099-12-12T11:30:00.000Z",
+      "event_type": "independent",
+      "hide_rsvp": false,
+      "location_type": "offline",
+      "name": "Make it count | Stripe x The Product Folks",
+      "one_to_one": true,
+      "recurrence_id": null,
+      "show_guest_list": false,
+      "social_image_url": "https://images.lumacdn.com/event-social/8h/af2e967b-c8bf-41e5-b562-b30b56ac6eac.png",
+      "start_at": "2099-12-12T04:00:00.000Z",
+      "timezone": "Asia/Kolkata",
+      "url": "o6pn8l13",
+      "user_api_id": "usr-vYBU7Wou8HetoXL",
+      "visibility": "public",
+      "virtual_info": {
+        "has_access": false
+      },
+      "geo_address_info": {
+        "mode": "obfuscated",
+        "city": "Gurugram",
+        "city_state": "Gurugram, India",
+        "sublocality": "Sector 28",
+        "country": "India",
+        "country_code": "IN",
+        "region": "Haryana",
+        "region_short": "HR"
+      },
+      "geo_address_visibility": "guests-only",
+      "coordinate": {
+        "latitude": 28.481443865400465,
+        "longitude": 77.09127978035471
+      },
+      "waitlist_enabled": false,
+      "waitlist_status": "disabled"
+    },
+    "calendar": {
+      "access_level": "public",
+      "api_id": "cal-igh9rxZ6WoNguRK",
+      "avatar_url": "https://images.lumacdn.com/calendars/he/040ba2c0-5bf7-4b1c-b0d3-17ed5ab2af87",
+      "coordinate": null,
+      "cover_image_url": "https://images.lumacdn.com/calendar-cover-images/ar/95f59c10-18a1-46a4-980c-05b1190ca1ff",
+      "description_short": "Home to the world's best product builders.\n\nA global community of builders and leaders shaping the future of how the world builds.",
+      "end_date": null,
+      "event_submission_restriction": "open",
+      "google_measurement_id": null,
+      "instagram_handle": null,
+      "is_blocked": false,
+      "is_verified": false,
+      "launch_status": "launched",
+      "linkedin_handle": null,
+      "location": null,
+      "luma_plan": "free",
+      "luma_plus_active": false,
+      "meta_pixel_id": null,
+      "name": "The Product Folks",
+      "personal_user_api_id": null,
+      "refund_policy": null,
+      "slug": "theproductfolks",
+      "social_image_url": "https://images.lumacdn.com/calendars/df/8cd84745-24a1-4391-a49d-7ca9b812407c",
+      "start_date": null,
+      "stripe_account_id": null,
+      "tax_config": null,
+      "tiktok_handle": null,
+      "tint_color": "#146AEB",
+      "track_meta_ads_from_luma": false,
+      "twitter_handle": null,
+      "website": null,
+      "youtube_handle": null,
+      "is_personal": false,
+      "personal_user": null,
+      "timezone": null,
+      "charges_enabled": null,
+      "payment_methods": []
+    },
+    "hosts": [
+      {
+        "api_id": "usr-vYBU7Wou8HetoXL",
+        "avatar_url": "https://cdn.lu.ma/avatars/th/3b249f21-25f7-4dc9-a17c-b206398315af",
+        "bio_short": "Home to the world's best Product Builders\n\nA global community of builders and leaders shaping the future of how the world builds",
+        "first_name": "The Product",
+        "last_name": "Folks",
+        "instagram_handle": "theproductfolks",
+        "is_verified": false,
+        "linkedin_handle": "/in/ishanagnihotri",
+        "name": "The Product Folks 🚀",
+        "tiktok_handle": null,
+        "timezone": "Asia/Kolkata",
+        "twitter_handle": "TheProductfolks",
+        "username": "productfolks",
+        "website": "https://theproductfolks.com",
+        "youtube_handle": "TheProductFolks"
+      }
+    ],
+    "description_mirror": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "text": "About the event",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Build AI native products, use Stripe for payments and billing, and win prizes. You build online through November, and the best teams present live at the Final Showcase in Delhi NCR.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Free to enter · No slides · Just builders, laptops and live rails.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "text": "Key dates",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "bullet_list",
+          "content": [
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Mon, 30 Nov:",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " Webinar (joining link shared soon)",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Sat, 12 Dec:",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " Final Showcase in Delhi NCR",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "text": "Prizes",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "1st place: $6,000",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": " ($2,000 in OpenAI credits, $1,000 cash/Amazon voucher, $3,000 Stripe credits)",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "2nd place: $3,200",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": " ($700 in OpenAI credits, $500 cash/Amazon voucher, $2,000 Stripe credits)",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "3rd place: $1,550",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": " ($300 in OpenAI credits, $250 cash/Amazon voucher, $1,000 Stripe credits)",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Prize amounts and tax treatment are finalised in the rules shared with registered teams.",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "italic"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "text": "Tracks",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "ordered_list",
+          "attrs": {
+            "start": {
+              "start": 1
+            }
+          },
+          "content": [
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Usage-Based:",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " Billing, usage-based billing / Metronome, credits and top-ups",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Cross-Border:",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " Checkout, Payment Links",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Micro-Transactions:",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " Metronome, Billing",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "text": "What you submit",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "A working prototype, a 2 to 3 minute video(optional), a public repo and a one-page write-up, submitted through the portal.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "text": "Scoring Criteria for Participants",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "ordered_list",
+          "attrs": {
+            "start": {
+              "start": 1
+            }
+          },
+          "content": [
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Originality",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Depth of Stripe usage",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "A working demo",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Real-world applicability",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "A panel from Stripe and The Product Folks scores every submission. Decisions are final and scores stay internal.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "text": "Agenda on the day",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "ordered_list",
+          "attrs": {
+            "start": 1
+          },
+          "content": [
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Registration",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Event debrief",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Building session",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Project submissions",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Demos by the top shortlisted teams (live demo, no slides)",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Winners announced and prize distribution",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Closing session",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "text": "Location",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Venues are shared with shortlisted teams ahead of each hack day.",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "evt-1dNYtcwPiHeyzur": {
+    "event": {
+      "api_id": "evt-1dNYtcwPiHeyzur",
+      "calendar_api_id": "cal-PKazQdrRmpFJSXz",
+      "cover_url": "https://images.lumacdn.com/uploads/ug/c387a802-59fd-4b2d-8c01-0b394235f520.png",
+      "end_at": "2099-12-18T14:00:00.000Z",
+      "event_type": "independent",
+      "hide_rsvp": false,
+      "location_type": "offline",
+      "name": "Vibe Coders Christmas Jam: feat. Base44",
+      "one_to_one": true,
+      "recurrence_id": null,
+      "show_guest_list": true,
+      "social_image_url": "https://images.lumacdn.com/event-social/3d/a5344944-e00b-48a1-8e0e-9d5f880383e1.png",
+      "start_at": "2099-12-18T11:00:00.000Z",
+      "timezone": "Asia/Singapore",
+      "url": "xmasbase44",
+      "user_api_id": "usr-BdwAl9GDdqSvSf7",
+      "visibility": "public",
+      "virtual_info": {
+        "has_access": false
+      },
+      "geo_address_info": {
+        "mode": "obfuscated",
+        "city": "Singapore",
+        "city_state": "Singapore",
+        "sublocality": "Chinatown",
+        "country": "Singapore",
+        "country_code": "SG",
+        "region": null,
+        "region_short": null
+      },
+      "geo_address_visibility": "guests-only",
+      "coordinate": {
+        "latitude": 1.2794907758898126,
+        "longitude": 103.84287459056242
+      },
+      "waitlist_enabled": true,
+      "waitlist_status": "active"
+    },
+    "calendar": {
+      "access_level": "public",
+      "api_id": "cal-PKazQdrRmpFJSXz",
+      "avatar_url": "https://images.lumacdn.com/calendars/rw/d3662560-db48-4d1d-8d9d-7fa5d2797ab2.png",
+      "coordinate": null,
+      "cover_image_url": "https://images.lumacdn.com/uploads/m1/15e7657a-3616-4dd7-98f0-3e4dd59918e0.jpg",
+      "description_short": "A premium AI builders community for developers, founders, and innovators in Singapore, Tokyo, Seoul, and San Francisco Bay Area.",
+      "end_date": null,
+      "event_submission_restriction": "open",
+      "google_measurement_id": null,
+      "instagram_handle": "theaibuilders",
+      "is_blocked": false,
+      "is_verified": false,
+      "launch_status": "launched",
+      "linkedin_handle": "/company/theaibuilders",
+      "location": null,
+      "luma_plan": "plus",
+      "luma_plus_active": true,
+      "meta_pixel_id": null,
+      "name": "AI Builders",
+      "personal_user_api_id": null,
+      "refund_policy": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "text": "The workshop DOES NOT provide refund",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      },
+      "slug": "theaibuildersdev",
+      "social_image_url": "https://images.lumacdn.com/calendar-cover-images/py/afab5d2b-e215-472c-a655-e02108a32975.png",
+      "start_date": null,
+      "stripe_account_id": null,
+      "tax_config": null,
+      "tiktok_handle": "theaibuildersdev",
+      "tint_color": "#DBE5E7",
+      "track_meta_ads_from_luma": false,
+      "twitter_handle": "theaibuilders",
+      "website": "https://theaibuilders.dev/",
+      "youtube_handle": "aibuildersdev",
+      "is_personal": false,
+      "personal_user": null,
+      "timezone": null,
+      "charges_enabled": null,
+      "payment_methods": [
+        "paynow"
+      ]
+    },
+    "hosts": [
+      {
+        "api_id": "usr-BdwAl9GDdqSvSf7",
+        "avatar_url": "https://images.lumacdn.com/avatars/10/eecd46b8-f8de-43e0-9028-e6ed1d758346.png",
+        "bio_short": "A premier community of AI builders, developers, and innovators in Singapore, Tokyo, Seoul, and San Francisco Bay Area.",
+        "first_name": "AI",
+        "last_name": "Builders",
+        "instagram_handle": "theaibuilders",
+        "is_verified": false,
+        "linkedin_handle": "/company/theaibuilders",
+        "name": "AI Builders",
+        "tiktok_handle": "theaibuildersdev",
+        "timezone": "Asia/Singapore",
+        "twitter_handle": "theaibuilders",
+        "username": "theaibuilders",
+        "website": "https://theaibuilders.dev/",
+        "youtube_handle": "aibuildersdev"
+      },
+      {
+        "api_id": "usr-rSLqsE673YqPESJ",
+        "avatar_url": "https://images.lumacdn.com/uploads/56/f7e58ec7-6bd8-48ea-b4b0-82d5dec4ee48.png",
+        "bio_short": "",
+        "first_name": "Monica",
+        "last_name": "Rodriguez",
+        "instagram_handle": "base44.app",
+        "is_verified": false,
+        "linkedin_handle": "/in/base44",
+        "name": "Base44",
+        "tiktok_handle": null,
+        "timezone": "Asia/Tokyo",
+        "twitter_handle": "Base44",
+        "username": null,
+        "website": "https://www.base44.com",
+        "youtube_handle": "Base44App"
+      },
+      {
+        "api_id": "usr-Z70sATQxPNbwEDZ",
+        "avatar_url": "https://images.lumacdn.com/uploads/20/0bace4e0-c925-4e15-baab-fef8b52394bd.jpg",
+        "bio_short": null,
+        "first_name": "Mohamed Aslam",
+        "last_name": "Abdul Gafoor",
+        "instagram_handle": "mohd_as1am",
+        "is_verified": false,
+        "linkedin_handle": "/in/mohamed-aslam-abdul",
+        "name": "Mohamed Aslam Abdul Gafoor",
+        "tiktok_handle": null,
+        "timezone": "Asia/Singapore",
+        "twitter_handle": null,
+        "username": "aslam_aibuilder",
+        "website": null,
+        "youtube_handle": null
+      }
+    ],
+    "description_mirror": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "🎄 Wrap up the year with good company and something you built yourself. Join Singapore’s AI builder community for a Christmas edition of our Vibe Coders Jam, co-hosted with ",
+              "type": "text"
+            },
+            {
+              "text": "Base44",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": " — the AI app builder that turns a short prompt into a full-stack web app in minutes.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Bring your laptop, an idea from your wish list, and a little Christmas spirit. We’ll build side by side, share snacks and drinks, and unwrap our creations with live demos. Festive outfits welcome — Santa hats entirely optional.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "horizontal_rule"
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "text": "🎁 What’s the Christmas Jam?",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "A hands-on build night with a festive twist: make something useful, playful, or just for the joy of it. Think a gift finder, a Christmas party planner, a festive game, or that side project you’ve wanted to ship all year. Christmas-themed projects are welcome, and any idea you’re excited about belongs here.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Come solo or with teammates. First-time vibe coders and experienced builders are all welcome. We provide the room, food, drinks, and a focused build sprint; you bring the curiosity. Leave with something you shipped and a few new builder friends.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "horizontal_rule"
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "text": "✨ Your AI Stack: Base44",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Base44 lets you describe what you want in natural language and generates a working full-stack application — frontend, backend, database, and hosting. No setup, no boilerplate. Turn an idea on your Christmas wish list into an app you can share.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Learn more: ",
+              "type": "text"
+            },
+            {
+              "text": "base44.com",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://base44.com"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "horizontal_rule"
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "text": "🎄 The Evening’s Lineup",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "bullet_list",
+          "content": [
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "7:00 PM — Doors open: settle in and meet fellow builders",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "7:30 PM — Base44 intro & live demo",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "8:00 PM — Christmas build sprint (60 min)",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "9:00 PM — Audience demos: unwrap what you built",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "9:30 PM — Festive networking and year-end catch-ups",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "10:00 PM — Wrap up and head out",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "horizontal_rule"
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "text": "Who’s on the Guest List?",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "bullet_list",
+          "content": [
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Builders shipping AI-native products",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Indie hackers prototyping with LLMs",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Engineers curious about AI-first development",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Designers, PMs, and founders with an idea on their wish list",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "First-time vibe coders looking for a friendly place to start",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "horizontal_rule"
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "text": "Before You Come",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "bullet_list",
+          "content": [
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Free to attend; approval required to keep the room focused.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Bring a laptop and charger. Snacks and drinks are on us.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Come as you are, or add a festive touch to your outfit.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "horizontal_rule"
+        },
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 2
+          },
+          "content": [
+            {
+              "text": "🎁 Got Something to Unwrap on Stage?",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "A handful of demo slots are open at the end of the night. Apply via the “Demo Share Application” ticket and tell us what you’re building with Base44. A festive experiment or a project you’re proud of — we’d love to see it.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Let’s close out the year by making something together. 🎄",
+              "type": "text"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "evt-qowoab9SkMi2kui": {
+    "event": {
+      "api_id": "evt-qowoab9SkMi2kui",
+      "calendar_api_id": "cal-dxFHmxFvvHLtbTO",
+      "cover_url": "https://images.lumacdn.com/uploads/p3/96edace0-6e14-44a6-a018-2da20a9ce717.png",
+      "end_at": "2099-12-12T18:00:00.000Z",
+      "event_type": "independent",
+      "hide_rsvp": false,
+      "location_type": "offline",
+      "name": "Build a GTM Automation with Micro",
+      "one_to_one": true,
+      "recurrence_id": null,
+      "show_guest_list": false,
+      "social_image_url": "https://images.lumacdn.com/event-social/ya/85363cbe-7956-4ac0-9d00-66f787fa003a.png",
+      "start_at": "2099-12-12T14:30:00.000Z",
+      "timezone": "America/New_York",
+      "url": "cgeqig5p",
+      "user_api_id": "usr-LWkKozZhXJWlHDq",
+      "visibility": "public",
+      "virtual_info": {
+        "has_access": false
+      },
+      "geo_address_info": {
+        "city": "New York",
+        "type": "google",
+        "region": "New York",
+        "address": "Corgi Cafe",
+        "country": "United States",
+        "place_id": "ChIJG5SZFABZwokRvg4VREiellA",
+        "localized": null,
+        "city_state": "New York, NY",
+        "description": "",
+        "sublocality": "Rose Hill",
+        "country_code": "US",
+        "full_address": "Corgi Cafe, 121 E 27th St, New York, NY 10016, USA",
+        "region_short": "NY",
+        "short_address": "121 E 27th St, New York",
+        "place_coordinate": {
+          "latitude": 40.742401099999995,
+          "longitude": -73.983429
+        },
+        "apple_maps_place_id": "IF2299CFBE794958F",
+        "mode": "shown"
+      },
+      "geo_address_visibility": "public",
+      "coordinate": {
+        "longitude": -73.983429,
+        "latitude": 40.742401099999995
+      },
+      "waitlist_enabled": true,
+      "waitlist_status": "enabled"
+    },
+    "calendar": {
+      "access_level": "public",
+      "api_id": "cal-dxFHmxFvvHLtbTO",
+      "avatar_url": "https://cdn.lu.ma/avatars-default/community_avatar_20.png",
+      "coordinate": null,
+      "cover_image_url": null,
+      "description_short": null,
+      "end_date": null,
+      "event_submission_restriction": "open",
+      "google_measurement_id": null,
+      "instagram_handle": null,
+      "is_blocked": false,
+      "is_verified": false,
+      "launch_status": "launched",
+      "linkedin_handle": null,
+      "location": null,
+      "luma_plan": "free",
+      "luma_plus_active": false,
+      "meta_pixel_id": null,
+      "name": "Personal",
+      "personal_user_api_id": "usr-LWkKozZhXJWlHDq",
+      "refund_policy": null,
+      "slug": null,
+      "social_image_url": null,
+      "start_date": null,
+      "stripe_account_id": null,
+      "tax_config": null,
+      "tiktok_handle": null,
+      "tint_color": "#F31A7C",
+      "track_meta_ads_from_luma": false,
+      "twitter_handle": null,
+      "website": null,
+      "youtube_handle": null,
+      "is_personal": true,
+      "personal_user": {
+        "api_id": "usr-LWkKozZhXJWlHDq",
+        "avatar_url": "https://images.lumacdn.com/uploads/qb/0716d10b-7a8f-4446-83a6-1ee57cd7de72.jpg",
+        "bio_short": "",
+        "first_name": "Jonathan",
+        "last_name": "K",
+        "instagram_handle": "jonathan.kov",
+        "is_verified": false,
+        "linkedin_handle": "/in/jonathan-k-184889168",
+        "name": "Jonathan K",
+        "tiktok_handle": null,
+        "timezone": "America/New_York",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      "timezone": null,
+      "charges_enabled": null,
+      "payment_methods": []
+    },
+    "hosts": [
+      {
+        "api_id": "usr-LWkKozZhXJWlHDq",
+        "avatar_url": "https://images.lumacdn.com/uploads/qb/0716d10b-7a8f-4446-83a6-1ee57cd7de72.jpg",
+        "bio_short": "",
+        "first_name": "Jonathan",
+        "last_name": "K",
+        "instagram_handle": "jonathan.kov",
+        "is_verified": false,
+        "linkedin_handle": "/in/jonathan-k-184889168",
+        "name": "Jonathan K",
+        "tiktok_handle": null,
+        "timezone": "America/New_York",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-xiL5SGLre86uzMa",
+        "avatar_url": "https://images.lumacdn.com/avatars/32/5825be2e-996a-47be-9ee6-08b6ca3d13af",
+        "bio_short": "The #1 B2B startup community with 15,000+ founders, operators, and investors. \n\nEmail: newyorkcityventures@gmail.com",
+        "first_name": "NYC",
+        "last_name": "B2B",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": null,
+        "name": "NYC B2B",
+        "tiktok_handle": null,
+        "timezone": "America/New_York",
+        "twitter_handle": null,
+        "username": "nycb2b",
+        "website": "https://nycb2b.beehiiv.com",
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-JAfOLM2lGQn80k3",
+        "avatar_url": "https://images.lumacdn.com/uploads/fq/e55e7e3e-0e3d-41c1-a4ed-2b7001a935f8.jpg",
+        "bio_short": "Growth @ Corgi",
+        "first_name": "Maddie",
+        "last_name": "Ford",
+        "instagram_handle": "maddieintech",
+        "is_verified": false,
+        "linkedin_handle": "/in/madeline-e-ford",
+        "name": "Maddie",
+        "tiktok_handle": null,
+        "timezone": "America/New_York",
+        "twitter_handle": "madsf88",
+        "username": "maddie_ford",
+        "website": "https://corgi.com",
+        "youtube_handle": null
+      }
+    ],
+    "description_mirror": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 1
+          },
+          "content": [
+            {
+              "text": "Build a GTM Automation 🚀",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Build one automation. Get access to them all.",
+              "type": "text"
+            },
+            {
+              "type": "hard_break"
+            },
+            {
+              "text": "\nEvery participant gets access to all GTM automations built during the hackathon, a shared library of workflows you can use and customize for your own business.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Join Micro, Corgi, and NYC B2B at Corgi Cafe for a hands-on day of building with founders, GTM engineers, sales and marketing professionals, developers, and AI enthusiasts.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Turn your idea into a working AI-powered workflow for lead generation, prospect research, personalized outreach, competitive intelligence, content creation, or another GTM challenge.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "What to expect",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "bullet_list",
+          "content": [
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Build a functional AI-powered GTM automation.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Discover new AI tools, APIs, and agentic workflows.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Collaborate with founders, engineers, and GTM professionals.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Present your automation to fellow participants.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Get access to every automation built during the hackathon.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Network with NYC's growing AI and startup community.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "About Micro",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Micro",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://trymicro.io"
+                  }
+                }
+              ]
+            },
+            {
+              "text": " connects your agent to 120+ tools and 4,000+ API endpoints across sales, marketing, data enrichment, web scraping, SEO, social media, and more. One platform, pay only for what you use.",
+              "type": "text"
+            },
+            {
+              "type": "hard_break"
+            },
+            {
+              "type": "hard_break"
+            },
+            {
+              "text": "Micro makes building sophisticated AI agents and automations faster, easier, and much more affordable. Simply pay for what you use, without committing to subscriptions.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Bring an idea and a laptop. Leave with your own automation and access to everyone else's.",
+              "type": "text"
+            },
+            {
+              "type": "hard_break"
+            },
+            {
+              "type": "hard_break"
+            },
+            {
+              "text": "Join our NYC ",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": "Whatsapp community",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://chat.whatsapp.com/LNwf1qbHwJ5KBOLip8AaTH?mode=gi_t"
+                  }
+                },
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Connect with builders and founders for more NYC events, weekly coworking, hackathons, happy hours, networking, demos, pitches, and more.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Presented by Micro, Corgi & NYC B2B.",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "evt-TKT1z7psf8Ho7je": {
+    "event": {
+      "api_id": "evt-TKT1z7psf8Ho7je",
+      "calendar_api_id": "cal-285u93bhflqKin1",
+      "cover_url": "https://images.lumacdn.com/uploads/mc/505c6fa2-d3ba-4cf2-8a7a-66b48fa01ef2.jpg",
+      "end_at": "2099-01-24T17:00:00.000Z",
+      "event_type": "independent",
+      "hide_rsvp": false,
+      "location_type": "offline",
+      "name": "3 Day Startup 2027",
+      "one_to_one": true,
+      "recurrence_id": null,
+      "show_guest_list": false,
+      "social_image_url": "https://images.lumacdn.com/event-social/nc/e7d5d1ef-d701-43f4-8ba8-de9e3c9f4cff.png",
+      "start_at": "2099-01-22T09:00:00.000Z",
+      "timezone": "Europe/Berlin",
+      "url": "gbdz2b32",
+      "user_api_id": "usr-frI7mzRE03tACtM",
+      "visibility": "public",
+      "virtual_info": {
+        "has_access": false
+      },
+      "geo_address_info": {
+        "city": "Vallendar",
+        "type": "google",
+        "region": "Rheinland-Pfalz",
+        "address": "WHU - Otto Beisheim School of Management",
+        "country": "Germany",
+        "place_id": "ChIJG2c4xjx9vkcR--4oALQY2nM",
+        "localized": {
+          "de": {
+            "city": "Vallendar",
+            "region": "Rheinland-Pfalz",
+            "address": "WHU - Otto Beisheim School of Management",
+            "country": "Deutschland",
+            "city_state": "Vallendar, Deutschland",
+            "sublocality": null,
+            "full_address": "WHU - Otto Beisheim School of Management, Burgpl. 2, 56179 Vallendar, Deutschland",
+            "region_short": "RP",
+            "short_address": "Burgpl. 2, Vallendar"
+          }
+        },
+        "city_state": "Vallendar, Germany",
+        "description": "",
+        "sublocality": null,
+        "country_code": "DE",
+        "full_address": "WHU - Otto Beisheim School of Management, Burgpl. 2, 56179 Vallendar, Germany",
+        "region_short": "RP",
+        "short_address": "Burgpl. 2, Vallendar",
+        "place_coordinate": {
+          "latitude": 50.4003254,
+          "longitude": 7.613506600000001
+        },
+        "apple_maps_place_id": "I3543527E0D38ADB6",
+        "mode": "shown"
+      },
+      "geo_address_visibility": "public",
+      "coordinate": {
+        "longitude": 7.613506600000001,
+        "latitude": 50.4003254
+      },
+      "waitlist_enabled": false,
+      "waitlist_status": "disabled"
+    },
+    "calendar": {
+      "access_level": "public",
+      "api_id": "cal-285u93bhflqKin1",
+      "avatar_url": "https://cdn.lu.ma/avatars-default/community_avatar_15.png",
+      "coordinate": null,
+      "cover_image_url": null,
+      "description_short": null,
+      "end_date": null,
+      "event_submission_restriction": "open",
+      "google_measurement_id": null,
+      "instagram_handle": null,
+      "is_blocked": false,
+      "is_verified": false,
+      "launch_status": "launched",
+      "linkedin_handle": null,
+      "location": null,
+      "luma_plan": "free",
+      "luma_plus_active": false,
+      "meta_pixel_id": null,
+      "name": "Personal",
+      "personal_user_api_id": "usr-frI7mzRE03tACtM",
+      "refund_policy": null,
+      "slug": null,
+      "social_image_url": null,
+      "start_date": null,
+      "stripe_account_id": "acct_1UIo2QAmkLw3u6yx",
+      "tax_config": null,
+      "tiktok_handle": null,
+      "tint_color": "#F31A7C",
+      "track_meta_ads_from_luma": false,
+      "twitter_handle": null,
+      "website": null,
+      "youtube_handle": null,
+      "is_personal": true,
+      "personal_user": {
+        "api_id": "usr-frI7mzRE03tACtM",
+        "avatar_url": "https://images.lumacdn.com/uploads/qk/ff6343bf-61de-49dd-988a-217b343da6ea.jpg",
+        "bio_short": "",
+        "first_name": null,
+        "last_name": null,
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": null,
+        "name": "3 Day Startup Germany",
+        "tiktok_handle": null,
+        "timezone": "Europe/Berlin",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      "timezone": null,
+      "charges_enabled": true,
+      "payment_methods": []
+    },
+    "hosts": [
+      {
+        "api_id": "usr-frI7mzRE03tACtM",
+        "avatar_url": "https://images.lumacdn.com/uploads/qk/ff6343bf-61de-49dd-988a-217b343da6ea.jpg",
+        "bio_short": "",
+        "first_name": null,
+        "last_name": null,
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": null,
+        "name": "3 Day Startup Germany",
+        "tiktok_handle": null,
+        "timezone": "Europe/Berlin",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-5kAN5ZaTBVydYc1",
+        "avatar_url": "https://cdn.lu.ma/avatars-default/avatar_16.png",
+        "bio_short": "",
+        "first_name": "Lea",
+        "last_name": "Ivezic",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": null,
+        "name": "Lea Ivezic",
+        "tiktok_handle": null,
+        "timezone": "Europe/Berlin",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      }
+    ],
+    "description_mirror": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "🚀 ",
+              "type": "text"
+            },
+            {
+              "text": "3 Day Startup @ WHU — Turn Your Idea into Action",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Got an idea you can’t stop thinking about? Or curious what it takes to build a startup? Join ",
+              "type": "text"
+            },
+            {
+              "text": "12 ambitious teams",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": " for three days of building, mentoring and pitching at WHU.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "📅 ",
+              "type": "text"
+            },
+            {
+              "text": "January 22–24, 2027",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "type": "hard_break"
+            },
+            {
+              "text": "📍 ",
+              "type": "text"
+            },
+            {
+              "text": "WHU Campus, Vallendar, Germany",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "type": "hard_break"
+            },
+            {
+              "text": "💶 ",
+              "type": "text"
+            },
+            {
+              "text": "€35 per person — accommodation, food and event materials included",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "More infos here: ",
+              "type": "text"
+            },
+            {
+              "text": "https://3dsgermany.com",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://3dsgermany.com"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "⚡ What’s in it for you?",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "🤝 ",
+              "type": "text"
+            },
+            {
+              "text": "Expert feedback:",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": " Work with seven mentors matched to your team, drawn from a network of 50+ founders e.g. Julius Bolz, who raised 60 Mio., investors and operators.",
+              "type": "text"
+            },
+            {
+              "type": "hard_break"
+            },
+            {
+              "text": "🛠️ ",
+              "type": "text"
+            },
+            {
+              "text": "Real progress:",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": " Develop your idea, strengthen your business model and work towards an MVP.",
+              "type": "text"
+            },
+            {
+              "type": "hard_break"
+            },
+            {
+              "text": "🎤 ",
+              "type": "text"
+            },
+            {
+              "text": "Your moment on stage:",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": " Pitch to a jury of founders and investors on the final day.",
+              "type": "text"
+            },
+            {
+              "type": "hard_break"
+            },
+            {
+              "text": "🌐 ",
+              "type": "text"
+            },
+            {
+              "text": "Connections beyond the weekend:",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": " Meet ambitious peers, access WHU’s startup network and receive continued mentor support.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "💡 How it works",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Apply solo or as a team for ",
+              "type": "text"
+            },
+            {
+              "text": "3 Day Startup by 17 January 2027!",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Send us your idea and an initial pitch deck. It doesn’t have to be perfect—we just want to understand your idea!",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "We’ll let you know whether your application has been successful by ",
+              "type": "text"
+            },
+            {
+              "text": "19 January 2027",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": ".",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Throughout the weekend, you’ll combine focused teamwork with workshops and mentoring, turning feedback into progress before your final pitch.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Open to ",
+              "type": "text"
+            },
+            {
+              "text": "students and young professionals from any university and background",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": ". Bring your curiosity and the drive to build something.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "One weekend. Twelve teams. What will you build?",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "👉 ",
+              "type": "text"
+            },
+            {
+              "text": "Apply now — applications are reviewed and places are limited.",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "evt-UcqlA9LxTQZNCSt": {
+    "event": {
+      "api_id": "evt-UcqlA9LxTQZNCSt",
+      "calendar_api_id": "cal-5FLOkSaphhpP5EL",
+      "cover_url": "https://images.lumacdn.com/uploads/jh/cd477eff-fff2-4786-ba72-2f87150f4006.png",
+      "end_at": "2099-12-12T09:10:00.000Z",
+      "event_type": "independent",
+      "hide_rsvp": false,
+      "location_type": "offline",
+      "name": "AI Disrupt Summit 2026",
+      "one_to_one": true,
+      "recurrence_id": null,
+      "show_guest_list": true,
+      "social_image_url": "https://images.lumacdn.com/event-social/ce/92eaf5a3-b57d-447b-b105-7dc82932523a.png",
+      "start_at": "2099-12-12T00:40:00.000Z",
+      "timezone": "Australia/Perth",
+      "url": "50dna1ry",
+      "user_api_id": "usr-KuwUyDrAS5ipFmz",
+      "visibility": "public",
+      "virtual_info": {
+        "has_access": false
+      },
+      "geo_address_info": {
+        "city": "Bentley",
+        "type": "google",
+        "region": "Western Australia",
+        "address": "TL Robertson Library",
+        "country": "Australia",
+        "place_id": "ChIJq6pqk4u8MioRs0juKm5y04k",
+        "localized": {
+          "en-AU": {
+            "city": "Bentley",
+            "region": "Western Australia",
+            "address": "TL Robertson Library",
+            "country": "Australia",
+            "city_state": "Bentley, WA",
+            "sublocality": null,
+            "full_address": "TL Robertson Library, Curtin University, 105, Kent St, Bentley WA 6102, Australia",
+            "region_short": "WA",
+            "short_address": "Curtin University, 105, Kent St, Bentley"
+          },
+          "en-GB": {
+            "city": "Bentley",
+            "region": "Western Australia",
+            "address": "TL Robertson Library",
+            "country": "Australia",
+            "city_state": "Bentley, WA",
+            "sublocality": null,
+            "full_address": "TL Robertson Library, Curtin University, 105, Kent St, Bentley WA 6102, Australia",
+            "region_short": "WA",
+            "short_address": "Curtin University, 105, Kent St, Bentley"
+          }
+        },
+        "city_state": "Bentley, WA",
+        "description": "",
+        "sublocality": null,
+        "country_code": "AU",
+        "full_address": "TL Robertson Library, Curtin University, 105, Kent St, Bentley WA 6102, Australia",
+        "region_short": "WA",
+        "short_address": "Curtin University, 105, Kent St, Bentley",
+        "place_coordinate": {
+          "latitude": -32.0054489,
+          "longitude": 115.89436769999999
+        },
+        "apple_maps_place_id": "IF061767411D70700",
+        "mode": "shown"
+      },
+      "geo_address_visibility": "public",
+      "coordinate": {
+        "longitude": 115.89436769999999,
+        "latitude": -32.0054489
+      },
+      "waitlist_enabled": false,
+      "waitlist_status": "disabled"
+    },
+    "calendar": {
+      "access_level": "public",
+      "api_id": "cal-5FLOkSaphhpP5EL",
+      "avatar_url": "https://images.lumacdn.com/uploads/iy/95dbcf10-b6de-4820-80dd-86f6b32f56ab.png",
+      "coordinate": {
+        "longitude": 115.86167830000001,
+        "latitude": -31.951399300000002
+      },
+      "cover_image_url": "https://images.lumacdn.com/uploads/vy/264af3f7-4237-4571-8b44-c7b7e0f0e02f.png",
+      "description_short": "We're here to grow AI in Perth",
+      "end_date": null,
+      "event_submission_restriction": "open",
+      "google_measurement_id": null,
+      "instagram_handle": null,
+      "is_blocked": false,
+      "is_verified": false,
+      "launch_status": "launched",
+      "linkedin_handle": null,
+      "location": {
+        "city": "Perth",
+        "region": "Western Australia",
+        "country": "Australia",
+        "place_id": "ChIJPXNH22yWMioR0FXfNbXwBAM",
+        "timezone": "Australia/Perth",
+        "localized": {
+          "en-AU": {
+            "city": "Perth",
+            "region": "Western Australia",
+            "country": "Australia"
+          }
+        },
+        "country_code": "AU"
+      },
+      "luma_plan": "plus",
+      "luma_plus_active": true,
+      "meta_pixel_id": null,
+      "name": "Perth AI",
+      "personal_user_api_id": null,
+      "refund_policy": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "text": "As we are a grassroots NFP community we are not able to offer refunds. Feel free to pass your ticket to someone else.",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      },
+      "slug": "perthai",
+      "social_image_url": null,
+      "start_date": null,
+      "stripe_account_id": "acct_1UWynwE7XhTHZt6w",
+      "tax_config": null,
+      "tiktok_handle": null,
+      "tint_color": "#0c1019",
+      "track_meta_ads_from_luma": false,
+      "twitter_handle": null,
+      "website": "https://perthai.org",
+      "youtube_handle": null,
+      "is_personal": false,
+      "personal_user": null,
+      "timezone": "Australia/Perth",
+      "charges_enabled": true,
+      "payment_methods": []
+    },
+    "hosts": [
+      {
+        "api_id": "usr-KuwUyDrAS5ipFmz",
+        "avatar_url": "https://cdn.lu.ma/avatars-default/avatar_40.png",
+        "bio_short": "",
+        "first_name": "Susannah",
+        "last_name": "Soon",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/susannah-soon",
+        "name": "Susannah Soon",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-pz6GR2XpPfxBZQI",
+        "avatar_url": "https://images.lumacdn.com/uploads/oj/da5872c7-3181-4f59-80e0-a453158c5fcc.jpg",
+        "bio_short": "Dad, Family man, Technical Engineer, Founder, Community Builder, AI product innovator",
+        "first_name": "Will",
+        "last_name": "Webster",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/willwebster",
+        "name": "Will Webster",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": null,
+        "website": "https://www.cohezion.com.au",
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-6Sg6AmRRru2uXD7",
+        "avatar_url": "https://cdn.lu.ma/avatars-default/avatar_5.png",
+        "bio_short": null,
+        "first_name": "Timothy",
+        "last_name": "De Boer",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": null,
+        "name": "Timothy De Boer",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-7OHqRHE2rwtKzmn",
+        "avatar_url": "https://cdn.lu.ma/avatars-default/avatar_32.png",
+        "bio_short": null,
+        "first_name": "Kristina",
+        "last_name": "Gagalova",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": null,
+        "name": "Kristina Gagalova",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      }
+    ],
+    "description_mirror": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "🚀 AI Disrupt Summit 2026: The Ultimate AI Builder & Founder Gathering",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Welcome to the ",
+              "type": "text"
+            },
+            {
+              "text": "AI Disrupt Summit 2026",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": "—the premier destination for passionate AI builders, product and software engineers, and founders. Following the massive success of our 2025 Summit, we are back to showcase the cutting edge of AI innovation, engineering, and ecosystem growth.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "AI Disrupt Summit 2026: ",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": "https://perthai.org/summit-2026/",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://perthai.org/summit-2026/?utm_source=luma"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Full agenda here (refer to this for up to date timings): ",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": "https://perthai.org/summit-2026/agenda/",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://perthai.org/summit-2026/agenda/"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Attendee information (important to read): ",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": "https://perthai.org/summit-2026/attendees/",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://perthai.org/summit-2026/attendees/"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Whether you're a developer, tech professional, startup founder, or investor, this event brings together the sharpest minds to explore technical breakthroughs, real-world deployment, and the future of AI across our three streams:",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "ordered_list",
+          "attrs": {
+            "start": 1
+          },
+          "content": [
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Builders & start-ups",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Product & engineering",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "AI-first enterprise",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "What to Expect:",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "bullet_list",
+          "content": [
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "🔥 ",
+                      "type": "text"
+                    },
+                    {
+                      "text": "Expert Talks & Keynotes:",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " Deep dives into technical AI, founder journeys, future trends, and investment strategies from industry leaders.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "🛠️ ",
+                      "type": "text"
+                    },
+                    {
+                      "text": "Hands-on Workshops & Labs:",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " Practical sessions designed to elevate your technical building and deployment skills.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "💡",
+                      "type": "text"
+                    },
+                    {
+                      "text": "Mini hackathon: ",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "One afternoon, one idea, one working prototype. Come build something real.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "💡 ",
+                      "type": "text"
+                    },
+                    {
+                      "text": "Startup Showcase:",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " Discover groundbreaking projects from the local and national AI ecosystem.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "🤝 ",
+                      "type": "text"
+                    },
+                    {
+                      "text": "High-Impact Networking:",
+                      "type": "text",
+                      "marks": [
+                        {
+                          "type": "bold"
+                        }
+                      ]
+                    },
+                    {
+                      "text": " Connect with visionary builders, peers, over drinks, food, and community collaboration.",
+                      "type": "text"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Workshop",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": " (morning) and ",
+              "type": "text"
+            },
+            {
+              "text": "Hackathon",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": " are included in Disrupt Summit ticket. Please register here for the workshop:",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "bullet_list",
+          "content": [
+            {
+              "type": "list_item",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "text": "Morning Workshop: hosted by Andy Spamer",
+                      "type": "text"
+                    }
+                  ]
+                },
+                {
+                  "type": "bullet_list",
+                  "content": [
+                    {
+                      "type": "list_item",
+                      "content": [
+                        {
+                          "type": "paragraph",
+                          "content": [
+                            {
+                              "text": "https://luma.com/d6nrse2y",
+                              "type": "text",
+                              "marks": [
+                                {
+                                  "type": "link",
+                                  "attrs": {
+                                    "href": "https://luma.com/d6nrse2y"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "The Hackathon ",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": "has grown into something special and so we're making it an ",
+              "type": "text"
+            },
+            {
+              "text": "all-day event. ",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "text": "You'll need to make the hard choice of some great talks or a great opportunity to hack for good.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Join us for a day of inspiration, connection, and relentless building as we shape the future of AI together.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Secure your spot now and be part of the community driving the next wave of AI disruption! 🚀",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Please note:",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Bring your laptop, charger, and water bottle.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Photos and videos will be taken at the event, and talks are recorded.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Ticketing",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Please buy a entry ticket and add a donation if you would like.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Perth AI is a volunteer-run not-for-profit association and we lean on sponsorship and ticket contributions from everyone to keep the event running. Thanks kindly for your support.",
+              "type": "text"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "Perth AI Community Inc",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "text": "ABN 48 784 821 936",
+              "type": "text",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

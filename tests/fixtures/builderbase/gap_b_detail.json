@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "data": {
+    "super_event": {
+      "id": "94d5e6db-9991-48db-93fd-7c5ffa4fc9ad",
+      "name": "GAIA-AI: Co-Creating Sophia",
+      "slug": "gaia-ai-co-creating-sophia",
+      "description": "Humanoids are coming. Who decides how they behave?\n\nSocial robots are moving into care homes, hospitals and homes, but a few companies make the decisions that shape them. This hackathon widens that group.\n\nRun by GAIA-AI, a community interest company working on open, participatory AI governance, with Hanson Robotics (makers of Sophia), Impactoverse, OxBridgeAIx and OXAI.\n\nIt runs in a fixed order: theory, then build, then deploy.\n\nThree challenges\n\n01 · Write the Laws · Online\nTeams draft competing versions of six laws for social humanoids. The best in each track goes into a shared framework. No coding needed.\n\n02 · Wisdom in Action · Online\nTurn the laws into tested behaviours on a virtual robot, with a rule card, a short demo, a safety declaration and known limitations.\n\n03 · Virtual to Real · In person\nThe strongest safety-checked behaviours are deployed onto Little Sophia, with human oversight and Hanson Robotics' approval.\n\nSeven tracks\n\nLegible identity: What must a robot tell you about what it is and who controls it?\nBounded authority: When should it hand over to a human professional?\nResponsibility: When a robot causes harm, who answers for it?\nNon-substitution: How does a robot support human care without replacing it?\nPrivacy: What may it see, hear and remember, and who decides?\nProportionate human-likeness: How human should it seem? Should a care robot ever say \"I care about you\"?\nOpen track: Bring a blind spot.\n\nWho it's for\n\nNo coding or robotics needed. Strong teams mix thinkers (philosophy, law, policy, ethics), people who know care (carers, clinicians, patients, families), builders (developers, roboticists, ML engineers) and testers (safety and security). Join alone or with others.\n\nWhat you leave with\n\nCredit on a published framework, a chance to see your code run on a real robot, a portfolio project in AI governance and physical AI, and a global network.\n\nRegister now to join the waitlist!",
+      "start_at": "2099-12-14T09:00:00+00:00",
+      "end_at": "2099-12-16T17:00:00+00:00",
+      "format": "hybrid",
+      "organization": {
+        "id": "2ce93d32-b03c-46d6-9b5d-7fef3ef54749",
+        "name": "GAIA-AI workspace",
+        "slug": "gaia-ai-workspace",
+        "website": null,
+        "logo_url": null,
+        "github_url": null,
+        "twitter_url": null,
+        "youtube_url": null,
+        "facebook_url": null,
+        "linkedin_url": null,
+        "instagram_url": null
+      },
+      "registration_deadline": null,
+      "cover_image_url": "https://sbnxiexidrjwubdfjepb.supabase.co/storage/v1/object/public/uploads/super_event/94d5e6db-9991-48db-93fd-7c5ffa4fc9ad/66e270b4-e4c7-439a-8fcb-db75af71c9cf.png"
+    }
+  }
+}

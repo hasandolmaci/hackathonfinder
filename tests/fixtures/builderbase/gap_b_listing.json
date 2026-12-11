@@ -1,0 +1,199 @@
+{
+  "success": true,
+  "data": {
+    "events": [
+      {
+        "id": "1a9a4b1d-7304-4d76-812c-92d3cee6f50b",
+        "name": "HO HO HACK",
+        "slug": "ho-ho-hack",
+        "description": "Free AI Safety hackathon in Warsaw, Saturday 12 December, 10:00–23:00. Teams of 1–4, 18+, 100 places, 13,500 USD prize pool. Sign up on Luma.",
+        "start_at": "2099-12-12T09:00:00+00:00",
+        "end_at": "2099-12-12T21:00:00+00:00",
+        "tz": "Europe/Copenhagen",
+        "cover_image_url": "https://sbnxiexidrjwubdfjepb.supabase.co/storage/v1/object/public/uploads/super_event/1a9a4b1d-7304-4d76-812c-92d3cee6f50b/8f24340c-6d12-4bc6-baf8-067267193b43.jpg",
+        "format": "onsite",
+        "event_type": "hackathon",
+        "location": {
+          "lat": 52.25,
+          "lng": 21.04,
+          "city": "Warszawa",
+          "country": "PL",
+          "precise": false
+        },
+        "registration_open": true,
+        "registration_deadline": null,
+        "theme_tags": [],
+        "track_count": 1,
+        "participant_count": 0,
+        "organization": {
+          "id": "762e3644-6b6d-4805-815a-40d69641e511",
+          "name": "Mikołaj Sapek's workspace",
+          "slug": "mikoaj-sapeks-workspace",
+          "logo_url": null
+        },
+        "kind": "native",
+        "external_url": null,
+        "source": null
+      },
+      {
+        "id": "94d5e6db-9991-48db-93fd-7c5ffa4fc9ad",
+        "name": "GAIA-AI: Co-Creating Sophia",
+        "slug": "gaia-ai-co-creating-sophia",
+        "description": "Humanoids are coming. Who decides how they behave?\n\nSocial robots are moving into care homes, hospitals and homes, but a few companies make the decisions that shape them. This hackathon widens that group.\n\nRun by GAIA-AI, a community interest company working on open, participatory AI governance, with Hanson Robotics (makers of Sophia), Impactoverse, OxBridgeAIx and OXAI.\n\nIt runs in a fixed order: theory, then build, then deploy.\n\nThree challenges\n\n01 · Write the Laws · Online\nTeams draft competing versions of six laws for social humanoids. The best in each track goes into a shared framework. No coding needed.\n\n02 · Wisdom in Action · Online\nTurn the laws into tested behaviours on a virtual robot, with a rule card, a short demo, a safety declaration and known limitations.\n\n03 · Virtual to Real · In person\nThe strongest safety-checked behaviours are deployed onto Little Sophia, with human oversight and Hanson Robotics' approval.\n\nSeven tracks\n\nLegible identity: What must a robot tell you about what it is and who controls it?\nBounded authority: When should it hand over to a human professional?\nResponsibility: When a robot causes harm, who answers for it?\nNon-substitution: How does a robot support human care without replacing it?\nPrivacy: What may it see, hear and remember, and who decides?\nProportionate human-likeness: How human should it seem? Should a care robot ever say \"I care about you\"?\nOpen track: Bring a blind spot.\n\nWho it's for\n\nNo coding or robotics needed. Strong teams mix thinkers (philosophy, law, policy, ethics), people who know care (carers, clinicians, patients, families), builders (developers, roboticists, ML engineers) and testers (safety and security). Join alone or with others.\n\nWhat you leave with\n\nCredit on a published framework, a chance to see your code run on a real robot, a portfolio project in AI governance and physical AI, and a global network.\n\nRegister now to join the waitlist!",
+        "start_at": "2099-12-14T09:00:00+00:00",
+        "end_at": "2099-12-16T17:00:00+00:00",
+        "tz": "Europe/London",
+        "cover_image_url": "https://sbnxiexidrjwubdfjepb.supabase.co/storage/v1/object/public/uploads/super_event/94d5e6db-9991-48db-93fd-7c5ffa4fc9ad/66e270b4-e4c7-439a-8fcb-db75af71c9cf.png",
+        "format": "hybrid",
+        "event_type": "hackathon",
+        "location": null,
+        "registration_open": true,
+        "registration_deadline": null,
+        "theme_tags": [],
+        "track_count": 7,
+        "participant_count": 4,
+        "organization": {
+          "id": "2ce93d32-b03c-46d6-9b5d-7fef3ef54749",
+          "name": "GAIA-AI workspace",
+          "slug": "gaia-ai-workspace",
+          "logo_url": null
+        },
+        "kind": "native",
+        "external_url": null,
+        "source": null
+      },
+      {
+        "id": "440565c6-c4d0-4c2d-8faf-aaa627578d39",
+        "name": "HACK FIESTA",
+        "slug": "hack-fiesta",
+        "description": "Join HACK FIESTA – an exciting tech event where innovation meets creativity! 🚀\n\nGet hands-on experience with cutting-edge AI tools, automation, and next-generation technologies.\n\n🎁 Exclusive Benefits for Participants:\n- n8n credits to build powerful AI workflows and automation.\n- ElevenLabs credits to explore AI-powered voice generation and audio tools.\n- Access to additional AI tools, platforms, and developer resources.\n- Hands-on learning opportunities with industry-leading technologies.\n- Networking with developers, innovators, and tech enthusiasts.\n- Exciting goodies, rewards, and more surprises!\n\nWhether you're a beginner or an experienced developer, HACK FIESTA is your opportunity to experiment, innovate, collaborate, and turn your ideas into reality.\n\nJoin WhatsApp Group:\nhttps://chat.whatsapp.com/BStDA8J2A3rLJACCCwqXVI?mode=gi_t\n\nBuild. Innovate. Automate. Create.\n\nJoin us and be part of the future of technology!",
+        "start_at": "2099-12-17T03:30:00+00:00",
+        "end_at": "2099-12-17T15:30:00+00:00",
+        "tz": "Asia/Kolkata",
+        "cover_image_url": "https://sbnxiexidrjwubdfjepb.supabase.co/storage/v1/object/public/uploads/super_event/440565c6-c4d0-4c2d-8faf-aaa627578d39/8f0c3382-0ea0-4460-bbf2-08e354d995db.png",
+        "format": "online",
+        "event_type": "hackathon",
+        "location": null,
+        "registration_open": true,
+        "registration_deadline": null,
+        "theme_tags": [
+          "Hackathons",
+          "Event",
+          "n8n",
+          "elvenlabs",
+          "prizes"
+        ],
+        "track_count": 1,
+        "participant_count": 3,
+        "organization": {
+          "id": "672011c3-2f2d-4110-9f53-029fe7f223fd",
+          "name": "Hacker's Unity",
+          "slug": "hackers-unity",
+          "logo_url": null
+        },
+        "kind": "native",
+        "external_url": null,
+        "source": null
+      },
+      {
+        "id": "0258f5ba-a079-4163-b5aa-0075d8a23fa5",
+        "name": "Brightwater Build Weekend Lisbon",
+        "slug": "brightwater-build-weekend-lisbon",
+        "description": "36 hours to build. €60,000 in prizes and credits across 3 tracks, mentors who have shipped what you are about to build, and a top-five demo on the main stage.\n\nBrightwater Build Weekend Lisbon brings 140 builders together in Lisbon to build Open-theme building: practical software that makes everyday work, community life and small businesses run better, alongside the engineers of Ledgerline and Harbor Cloud. Bring an idea or find a team on the day: every track is open to everyone.",
+        "start_at": "2099-12-24T08:30:00+00:00",
+        "end_at": "2099-12-26T17:30:00+00:00",
+        "tz": "Europe/Lisbon",
+        "cover_image_url": "https://sbnxiexidrjwubdfjepb.supabase.co/storage/v1/object/public/uploads/super_event/0258f5ba-a079-4163-b5aa-0075d8a23fa5/896210e0-170c-47f9-a8da-73d922316be6.png",
+        "format": "onsite",
+        "event_type": "hackathon",
+        "location": null,
+        "registration_open": true,
+        "registration_deadline": "2026-12-20T23:59:00+00:00",
+        "theme_tags": [],
+        "track_count": 3,
+        "participant_count": 32,
+        "organization": {
+          "id": "fdb76128-16a8-47e6-ad08-eec7dbf4d3e2",
+          "name": "Brightwater Labs",
+          "slug": "brightwater-labs",
+          "logo_url": ""
+        },
+        "kind": "native",
+        "external_url": null,
+        "source": null
+      },
+      {
+        "id": "8670f20c-1245-4ae3-a813-babcfe599759",
+        "name": "AI Summit Albania HACKATHON",
+        "slug": "ai-summit-albania-hackathon",
+        "description": "A 48 hour challenge where developers, designers and founders build AI-powered solutions with leading technology partners.\n\n",
+        "start_at": "2099-03-06T09:00:00+00:00",
+        "end_at": "2099-03-07T17:00:00+00:00",
+        "tz": "Europe/London",
+        "cover_image_url": "https://sbnxiexidrjwubdfjepb.supabase.co/storage/v1/object/public/uploads/super_event/8670f20c-1245-4ae3-a813-babcfe599759/b7e34516-23d3-4841-9b0b-5c87d13c6348.png",
+        "format": "onsite",
+        "event_type": "hackathon",
+        "location": {
+          "lat": 41.32,
+          "lng": 19.82,
+          "city": "Tiranë",
+          "country": "AL",
+          "precise": false
+        },
+        "registration_open": true,
+        "registration_deadline": null,
+        "theme_tags": [],
+        "track_count": 0,
+        "participant_count": 0,
+        "organization": {
+          "id": "c25fd2e8-3629-45d8-8d41-ab295a7940ef",
+          "name": "AI Summit Albania",
+          "slug": "ai-summit-albania",
+          "logo_url": "https://sbnxiexidrjwubdfjepb.supabase.co/storage/v1/object/public/organization-logos/c25fd2e8-3629-45d8-8d41-ab295a7940ef/logo-1793745684949.png"
+        },
+        "kind": "native",
+        "external_url": null,
+        "source": null
+      },
+      {
+        "id": "c562be8a-c530-452d-9272-03fe0a8ec613",
+        "name": "2027 EPFL Quantum Hackathon",
+        "slug": "2027-epfl-quantum-hackathon",
+        "description": "Welcome to the EPFL Quantum Hackathon 2027, taking place from March 12–14, 2027, at EPFL in Lausanne, Switzerland! The event will be in-person only.\n\nThis platform will be the central hub for all hackathon activities. Here, you will find information about the challenges, participation rules, judging criteria, and submission procedures. You will also use BuilderBase to submit your final projects.\nOver three days, students from diverse scientific and technical backgrounds will come together to tackle exciting challenges at the forefront of quantum computing, connect with industry experts, and turn innovative ideas into working solutions.\n\nWhether your interests lie in quantum algorithms, quantum chemistry, error correction, or quantum machine learning, join us for an exciting weekend of collaboration, creativity, and quantum innovation!",
+        "start_at": "2099-03-12T10:00:00+00:00",
+        "end_at": "2099-03-14T16:00:00+00:00",
+        "tz": "Europe/Rome",
+        "cover_image_url": "https://sbnxiexidrjwubdfjepb.supabase.co/storage/v1/object/public/uploads/super_event/c562be8a-c530-452d-9272-03fe0a8ec613/8a5d7505-4de6-4e78-878c-bd00284b37c8.jpg",
+        "format": "onsite",
+        "event_type": "hackathon",
+        "location": {
+          "lat": 46.52,
+          "lng": 6.57,
+          "city": "Lausanne",
+          "country": "CH",
+          "precise": false
+        },
+        "registration_open": true,
+        "registration_deadline": null,
+        "theme_tags": [
+          "quantum-computing",
+          "quantum-algorithms",
+          "software",
+          "quantum-chemistry"
+        ],
+        "track_count": 0,
+        "participant_count": 0,
+        "organization": {
+          "id": "14cecce8-8842-40f4-ae46-2b50aff0c472",
+          "name": "EPFL Quantum Hackathon",
+          "slug": "epfl-quantum-hackathon",
+          "logo_url": "https://sbnxiexidrjwubdfjepb.supabase.co/storage/v1/object/public/organization-logos/14cecce8-8842-40f4-ae46-2b50aff0c472/1796832441119/epfl-quantum-hackathon-logo.png"
+        },
+        "kind": "native",
+        "external_url": null,
+        "source": null
+      }
+    ],
+    "next_cursor": null
+  }
+}

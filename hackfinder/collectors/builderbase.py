@@ -8,7 +8,7 @@ from selectolax.lexbor import LexborHTMLParser as HTMLParser
 
 SOURCE = {"id": "builderbase", "name": "BuilderBase", "url": "https://builderbase.com/events",
           "method": "api", "default_kind": "mixed"}
-API = "https://edge.builderbase.com/super-events/public/browse"
+API = "https://edge.builderbase.com/hosting/public/events"
 
 
 def _event(r):
@@ -34,18 +34,18 @@ def collect():
     with client(timeout=20) as c:
         robots(c, SOURCE["url"])
         for _ in range(MAX_PAGES):
-            params = {"status": "all", "limit": 50}
+            params = {"source": "native", "status": "active", "limit": 50}
             if cursor:
                 params["cursor"] = cursor
             data = polite_json(c, API, params=params).get("data") or {}
-            rows = data.get("super_events")
+            rows = data.get("events")
             if not isinstance(rows, list):
-                raise RuntimeError("BuilderBase directory no longer returns super_events")
+                raise RuntimeError("BuilderBase directory no longer returns events")
             fresh = [r for r in rows if r["id"] not in seen]
             seen.update(r["id"] for r in fresh)
             for r in fresh:
                 if _event(r):
-                    detail = polite_json(c, "https://edge.builderbase.com/super-events/public/" + r["slug"])
+                    detail = polite_json(c, API + "/" + r["slug"])
                     record = (detail.get("data") or {}).get("super_event")
                     if not isinstance(record, dict):
                         raise RuntimeError("BuilderBase public detail has no super_event")

@@ -39,7 +39,7 @@ PASSES = {
               "allhackathons", "zindi", "devnovate", "hack2skill", "hackquest", "commudle", "hackjunction", "netherlandshackathons",
               "aanmelder", "brainport", "eurodefense", "eventornado", "hackathonparty", "hackatum", "starthack", "startupamsterdam", "techeurope", "tudelft", "vu", "yesdelft", "zukunftgesundheit",
               "builderbase", "circuitfeed", "colosseum", "govtechnl", "hackculture", "hackindia", "hackuk", "loops", "makefun", "superteam", "twohero", "whereuelevate",
-              "akindo", "angelhack", "cerebralvalley", "manual", "createwith", "internshala", "devevents", "devhunt", "allai"],
+              "akindo", "angelhack", "cerebralvalley", "manual", "createwith", "internshala", "devevents", "devhunt", "allai", "sprintd"],
     "browser": ["ethglobal", "kaggle", "itchio", "hackathoncom", "lablab",
                 "dorahacks", "encodeclub", "wemakedevs", "aitinkerers",
                 "telegram", "bluesky", "mastodon", "hackernews", "facebook"],

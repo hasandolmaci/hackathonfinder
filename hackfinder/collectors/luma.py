@@ -50,7 +50,7 @@ CITY_QUERIES = [
     "Enschede", "Maastricht", "Tilburg", "Breda", "Haarlem", "Arnhem", "Amersfoort", "Den Haag", "Den Bosch",
     "'s-Hertogenbosch", "Antwerp", "Ghent",
     "Cologne", "Stuttgart", "Dusseldorf", "Leipzig", "Dresden", "Nuremberg", "Lyon", "Toulouse", "Nice",
-    "Lille", "Krakow", "Wroclaw", "Gdansk", "Brno", "Basel", "Graz", "Porto", "Valencia", "Seville",
+    "Lille", "Krakow", "Wroclaw", "Gdansk", "Brno", "Basel", "St. Gallen", "Graz", "Porto", "Valencia", "Seville",
     "Gothenburg", "Tallinn", "Riga", "Vilnius", "Bucharest", "Sofia", "Athens", "Belgrade", "Zagreb",
     "Kyiv", "Tbilisi", "Edinburgh", "Manchester", "Bristol", "Cambridge", "Oxford", "Ankara", "Izmir",
     "Pune", "Hyderabad", "Chennai", "Kolkata", "Ahmedabad", "Jaipur", "Kochi", "Gurgaon", "Noida",
@@ -68,7 +68,10 @@ CITY_QUERIES = [
 ]
 # Words that mark a hackathon-like event in the name or description.
 RELEVANT = re.compile(r"hack|buildathon|datathon|makeathon|ideathon|\b\w+-a-thon\b|game[ -]jam|codefest|build day|build night|"
-                      r"ハッカソン|해커톤|hackaton|hakaton", re.I)
+                      r"ハッカソン|해커톤|hackaton|hakaton|\b(?:3|three)[ -]day startup\b", re.I)
+# Calendar cards omit descriptions. Check build-session candidates against public details
+# before rejecting them (e.g. a jam or showcase whose description says "hackathon").
+DETAIL_CANDIDATE = re.compile(r"\b(build|make|jam|startup|summit)\b", re.I)
 log = logging.getLogger(__name__)
 _places: dict[str, str] = {}
 _categories: dict[str, str] = {}
@@ -360,6 +363,22 @@ def _refused(exc, what, strikes):
     return strikes + 1
 
 
+def _calendar_rows(c, rows):
+    for entry in rows:
+        raw = entry.get("event") or {}
+        title, text = raw.get("name", ""), _text(entry, raw)
+        if (not RELEVANT.search(title + " " + text) and DETAIL_CANDIDATE.search(title)
+                and not text and str(raw.get("api_id", "")).startswith("evt-") and _event(entry)):
+            try:
+                detail = _get(c, {"_path": "/event/get", "event_api_id": raw["api_id"]})
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code not in (404, 410):
+                    raise
+                continue
+            entry = {**entry, **detail, "event": {**raw, **detail.get("event", {})}}
+        yield entry
+
+
 def _collect_calendars(order=None):
     """No time/event cap; exhaust each calendar, up to the shared 100-page safety limit."""
     order = calendar_order(seed_calendars(), _calendars) if order is None else order
@@ -372,7 +391,7 @@ def _collect_calendars(order=None):
             try:
                 for rows in _pages(c, {"_path": "/calendar/get-items", "calendar_api_id": api_id,
                                        "period": "future", "pagination_limit": PAGE}):
-                    events.update(relevant_events(rows))
+                    events.update(relevant_events(_calendar_rows(c, rows)))
                 strikes = 0
             except RuntimeError as exc:
                 if (strikes := _refused(exc, 'calendars', strikes)) is None:

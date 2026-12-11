@@ -58,14 +58,14 @@ def test_builderbase_cursor_and_stall():
     rows = data("builderbase", "listing.json")["data"]["super_events"]
     calls = []
     def get(c, url, **kwargs):
-        if "/browse" not in url:
+        if not kwargs.get("params"):  # detail calls carry no params; the listing always does
             row = next(r for r in rows if url.endswith(r["slug"]))
             return {"data": {"super_event": {**row, "description": "A public hackathon."}}}
         cursor = kwargs["params"].get("cursor")
         calls.append(cursor)
         # Overlapping pages must not truncate after the first overlap; a fully repeated page stops.
         page = rows[:1] if cursor is None else rows
-        return {"data": {"super_events": page, "next_cursor": "second" if cursor is None else "third" if cursor == "second" else "fourth"}}
+        return {"data": {"events": page, "next_cursor": "second" if cursor is None else "third" if cursor == "second" else "fourth"}}
     with patch.object(builderbase, "client", return_value=Client()), patch.object(builderbase, "robots"), patch.object(builderbase, "polite_json", side_effect=get):
         events = builderbase.collect()
     assert len(events) == 2 and calls == [None, "second", "third"]

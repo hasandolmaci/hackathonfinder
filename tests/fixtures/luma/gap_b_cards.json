@@ -1,0 +1,1592 @@
+[
+  {
+    "api_id": "calev-s60rpgyGA4bOkP2",
+    "event": {
+      "api_id": "evt-ssyYHXhONJXJ407",
+      "calendar_api_id": "cal-igh9rxZ6WoNguRK",
+      "cover_url": "https://images.lumacdn.com/uploads/5u/17c4044b-74c5-4db4-9518-837df0493e98.png",
+      "end_at": "2099-12-12T11:30:00.000Z",
+      "event_type": "independent",
+      "hide_rsvp": false,
+      "location_type": "offline",
+      "name": "Make it count | Stripe x The Product Folks",
+      "one_to_one": true,
+      "recurrence_id": null,
+      "show_guest_list": false,
+      "social_image_url": "https://images.lumacdn.com/event-social/8h/af2e967b-c8bf-41e5-b562-b30b56ac6eac.png",
+      "start_at": "2099-12-12T04:00:00.000Z",
+      "timezone": "Asia/Kolkata",
+      "url": "o6pn8l13",
+      "user_api_id": "usr-vYBU7Wou8HetoXL",
+      "visibility": "public",
+      "virtual_info": {
+        "has_access": false
+      },
+      "geo_address_info": {
+        "mode": "obfuscated",
+        "city": "Gurugram",
+        "city_state": "Gurugram, India",
+        "sublocality": "Sector 28",
+        "country": "India",
+        "country_code": "IN",
+        "region": "Haryana",
+        "region_short": "HR"
+      },
+      "geo_address_visibility": "guests-only",
+      "coordinate": {
+        "latitude": 28.481443865400465,
+        "longitude": 77.09127978035471
+      },
+      "waitlist_enabled": false,
+      "waitlist_status": "disabled"
+    },
+    "cover_image": {
+      "colors": [
+        "#5302e7",
+        "#9626ee",
+        "#fefeff"
+      ],
+      "palette": {
+        "neutral": [
+          {
+            "color": "#fefeff",
+            "percentage": 8.31
+          }
+        ],
+        "vibrant": [
+          {
+            "color": "#5302e7",
+            "percentage": 12.84
+          },
+          {
+            "color": "#9626ee",
+            "percentage": 9.17
+          }
+        ]
+      }
+    },
+    "calendar": {
+      "access_level": "public",
+      "api_id": "cal-igh9rxZ6WoNguRK",
+      "avatar_url": "https://images.lumacdn.com/calendars/he/040ba2c0-5bf7-4b1c-b0d3-17ed5ab2af87",
+      "coordinate": null,
+      "cover_image_url": "https://images.lumacdn.com/calendar-cover-images/ar/95f59c10-18a1-46a4-980c-05b1190ca1ff",
+      "description_short": "Home to the world's best product builders.\n\nA global community of builders and leaders shaping the future of how the world builds.",
+      "end_date": null,
+      "event_submission_restriction": "open",
+      "google_measurement_id": null,
+      "instagram_handle": null,
+      "is_blocked": false,
+      "is_verified": false,
+      "launch_status": "launched",
+      "linkedin_handle": null,
+      "location": null,
+      "luma_plan": "free",
+      "luma_plus_active": false,
+      "meta_pixel_id": null,
+      "name": "The Product Folks",
+      "personal_user_api_id": null,
+      "refund_policy": null,
+      "slug": "theproductfolks",
+      "social_image_url": "https://images.lumacdn.com/calendars/df/8cd84745-24a1-4391-a49d-7ca9b812407c",
+      "start_date": null,
+      "stripe_account_id": null,
+      "tax_config": null,
+      "tiktok_handle": null,
+      "tint_color": "#146AEB",
+      "track_meta_ads_from_luma": false,
+      "twitter_handle": null,
+      "website": null,
+      "youtube_handle": null,
+      "is_personal": false,
+      "personal_user": null,
+      "timezone": null
+    },
+    "start_at": "2099-12-12T04:00:00.000Z",
+    "hosts": [
+      {
+        "api_id": "usr-vYBU7Wou8HetoXL",
+        "avatar_url": "https://cdn.lu.ma/avatars/th/3b249f21-25f7-4dc9-a17c-b206398315af",
+        "bio_short": "Home to the world's best Product Builders\n\nA global community of builders and leaders shaping the future of how the world builds",
+        "first_name": "The Product",
+        "last_name": "Folks",
+        "instagram_handle": "theproductfolks",
+        "is_verified": false,
+        "linkedin_handle": "/in/ishanagnihotri",
+        "name": "The Product Folks 🚀",
+        "tiktok_handle": null,
+        "timezone": "Asia/Kolkata",
+        "twitter_handle": "TheProductfolks",
+        "username": "productfolks",
+        "website": "https://theproductfolks.com",
+        "youtube_handle": "TheProductFolks"
+      }
+    ],
+    "guest_count": 0,
+    "ticket_count": 0,
+    "ticket_info": {
+      "price": null,
+      "is_free": true,
+      "max_price": null,
+      "spots_remaining": null,
+      "is_near_capacity": false,
+      "require_approval": true
+    },
+    "registration_availability": "open",
+    "featured_guests": [],
+    "manager_info": null,
+    "guest_info": null,
+    "host_info": null,
+    "waitlist_active": false,
+    "featured_city": null,
+    "calendar_api_id": "cal-igh9rxZ6WoNguRK",
+    "is_manager": true,
+    "platform": "luma",
+    "status": "approved",
+    "submitted_by_user_api_id": "usr-vYBU7Wou8HetoXL",
+    "tags": []
+  },
+  {
+    "api_id": "calev-RNtUs6ZjG14gDYC",
+    "event": {
+      "api_id": "evt-1dNYtcwPiHeyzur",
+      "calendar_api_id": "cal-PKazQdrRmpFJSXz",
+      "cover_url": "https://images.lumacdn.com/uploads/ug/c387a802-59fd-4b2d-8c01-0b394235f520.png",
+      "end_at": "2099-12-18T14:00:00.000Z",
+      "event_type": "independent",
+      "hide_rsvp": false,
+      "location_type": "offline",
+      "name": "Vibe Coders Christmas Jam: feat. Base44",
+      "one_to_one": true,
+      "recurrence_id": null,
+      "show_guest_list": true,
+      "social_image_url": "https://images.lumacdn.com/event-social/3d/a5344944-e00b-48a1-8e0e-9d5f880383e1.png",
+      "start_at": "2099-12-18T11:00:00.000Z",
+      "timezone": "Asia/Singapore",
+      "url": "xmasbase44",
+      "user_api_id": "usr-BdwAl9GDdqSvSf7",
+      "visibility": "public",
+      "virtual_info": {
+        "has_access": false
+      },
+      "geo_address_info": {
+        "mode": "obfuscated",
+        "city": "Singapore",
+        "city_state": "Singapore",
+        "sublocality": "Chinatown",
+        "country": "Singapore",
+        "country_code": "SG",
+        "region": null,
+        "region_short": null
+      },
+      "geo_address_visibility": "guests-only",
+      "coordinate": {
+        "latitude": 1.2794907758898126,
+        "longitude": 103.84287459056242
+      },
+      "waitlist_enabled": true,
+      "waitlist_status": "active"
+    },
+    "cover_image": {
+      "colors": [
+        "#6298fa",
+        "#e9e7f3",
+        "#060505",
+        "#ff6320"
+      ],
+      "palette": {
+        "neutral": [
+          {
+            "color": "#060505",
+            "percentage": 4.65
+          },
+          {
+            "color": "#e9e7f3",
+            "percentage": 7.49
+          }
+        ],
+        "vibrant": [
+          {
+            "color": "#6298fa",
+            "percentage": 20.52
+          },
+          {
+            "color": "#ff6320",
+            "percentage": 0.36
+          }
+        ]
+      }
+    },
+    "calendar": {
+      "access_level": "public",
+      "api_id": "cal-PKazQdrRmpFJSXz",
+      "avatar_url": "https://images.lumacdn.com/calendars/rw/d3662560-db48-4d1d-8d9d-7fa5d2797ab2.png",
+      "coordinate": null,
+      "cover_image_url": "https://images.lumacdn.com/uploads/m1/15e7657a-3616-4dd7-98f0-3e4dd59918e0.jpg",
+      "description_short": "A premium AI builders community for developers, founders, and innovators in Singapore, Tokyo, Seoul, and San Francisco Bay Area.",
+      "end_date": null,
+      "event_submission_restriction": "open",
+      "google_measurement_id": null,
+      "instagram_handle": "theaibuilders",
+      "is_blocked": false,
+      "is_verified": false,
+      "launch_status": "launched",
+      "linkedin_handle": "/company/theaibuilders",
+      "location": null,
+      "luma_plan": "plus",
+      "luma_plus_active": true,
+      "meta_pixel_id": null,
+      "name": "AI Builders",
+      "personal_user_api_id": null,
+      "refund_policy": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "text": "The workshop DOES NOT provide refund",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      },
+      "slug": "theaibuildersdev",
+      "social_image_url": "https://images.lumacdn.com/calendar-cover-images/py/afab5d2b-e215-472c-a655-e02108a32975.png",
+      "start_date": null,
+      "stripe_account_id": null,
+      "tax_config": null,
+      "tiktok_handle": "theaibuildersdev",
+      "tint_color": "#DBE5E7",
+      "track_meta_ads_from_luma": false,
+      "twitter_handle": "theaibuilders",
+      "website": "https://theaibuilders.dev/",
+      "youtube_handle": "aibuildersdev",
+      "is_personal": false,
+      "personal_user": null,
+      "timezone": null
+    },
+    "start_at": "2099-12-18T11:00:00.000Z",
+    "hosts": [
+      {
+        "api_id": "usr-BdwAl9GDdqSvSf7",
+        "avatar_url": "https://images.lumacdn.com/avatars/10/eecd46b8-f8de-43e0-9028-e6ed1d758346.png",
+        "bio_short": "A premier community of AI builders, developers, and innovators in Singapore, Tokyo, Seoul, and San Francisco Bay Area.",
+        "first_name": "AI",
+        "last_name": "Builders",
+        "instagram_handle": "theaibuilders",
+        "is_verified": false,
+        "linkedin_handle": "/company/theaibuilders",
+        "name": "AI Builders",
+        "tiktok_handle": "theaibuildersdev",
+        "timezone": "Asia/Singapore",
+        "twitter_handle": "theaibuilders",
+        "username": "theaibuilders",
+        "website": "https://theaibuilders.dev/",
+        "youtube_handle": "aibuildersdev"
+      },
+      {
+        "api_id": "usr-rSLqsE673YqPESJ",
+        "avatar_url": "https://images.lumacdn.com/uploads/56/f7e58ec7-6bd8-48ea-b4b0-82d5dec4ee48.png",
+        "bio_short": "",
+        "first_name": "Monica",
+        "last_name": "Rodriguez",
+        "instagram_handle": "base44.app",
+        "is_verified": false,
+        "linkedin_handle": "/in/base44",
+        "name": "Base44",
+        "tiktok_handle": null,
+        "timezone": "Asia/Tokyo",
+        "twitter_handle": "Base44",
+        "username": null,
+        "website": "https://www.base44.com",
+        "youtube_handle": "Base44App"
+      },
+      {
+        "api_id": "usr-Z70sATQxPNbwEDZ",
+        "avatar_url": "https://images.lumacdn.com/uploads/20/0bace4e0-c925-4e15-baab-fef8b52394bd.jpg",
+        "bio_short": null,
+        "first_name": "Mohamed Aslam",
+        "last_name": "Abdul Gafoor",
+        "instagram_handle": "mohd_as1am",
+        "is_verified": false,
+        "linkedin_handle": "/in/mohamed-aslam-abdul",
+        "name": "Mohamed Aslam Abdul Gafoor",
+        "tiktok_handle": null,
+        "timezone": "Asia/Singapore",
+        "twitter_handle": null,
+        "username": "aslam_aibuilder",
+        "website": null,
+        "youtube_handle": null
+      }
+    ],
+    "guest_count": 106,
+    "ticket_count": 106,
+    "ticket_info": {
+      "price": null,
+      "is_free": true,
+      "max_price": null,
+      "spots_remaining": 14,
+      "is_near_capacity": false,
+      "require_approval": true
+    },
+    "registration_availability": "open",
+    "featured_guests": [
+      {
+        "api_id": "usr-4qRF2nfeFi6814D",
+        "avatar_url": "https://images.lumacdn.com/avatars/q2/8fc8c492-ba09-4b88-a5ae-ac4fb386b812.jpg",
+        "bio_short": "Managing Partner & Cofounder, Golden Gate Ventures, teaching machines to select startup investments. Sometimes known as the \"Startup Whisper",
+        "first_name": "Jeffrey",
+        "last_name": "Paine",
+        "instagram_handle": "jeffreypaine",
+        "is_verified": false,
+        "linkedin_handle": "/in/jeffreypaine",
+        "name": "Jeffrey Paine",
+        "tiktok_handle": null,
+        "timezone": "Asia/Singapore",
+        "twitter_handle": "jeffreypaine",
+        "username": "jeffreypaine",
+        "website": null,
+        "youtube_handle": ""
+      },
+      {
+        "api_id": "usr-av60H2v7V1L7Soi",
+        "avatar_url": "https://images.lumacdn.com/uploads/zv/22d11252-4e5f-4aa4-b230-d5ec185bd5fd.jpg",
+        "bio_short": "MD at AIMA. I represent hedge fund and private credit managers to policymakers in Asia. Quoted in The Economist, BBG and the FT. Call me KS.",
+        "first_name": "Kher Sheng",
+        "last_name": "Lee",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/khershenglee",
+        "name": "Kher Sheng LEE (Kher)",
+        "tiktok_handle": null,
+        "timezone": "Asia/Singapore",
+        "twitter_handle": null,
+        "username": "khersh",
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-sR1d7lPWbOKnqHG",
+        "avatar_url": "https://images.lumacdn.com/avatars/oj/e9abd5d4-f62a-450a-838c-6695eea6236e.png",
+        "bio_short": "Producer of community driven government supported flagship event held on 13-17 November 2026 which cover convergence of AI x DeFi, RWA x VC.",
+        "first_name": "Wendy",
+        "last_name": "Yew",
+        "instagram_handle": "Singaporewy",
+        "is_verified": false,
+        "linkedin_handle": "/in/wendyyew",
+        "name": "Wendy",
+        "tiktok_handle": null,
+        "timezone": "Asia/Singapore",
+        "twitter_handle": "wendyvanessayew",
+        "username": "wendyyew",
+        "website": "https://www.singaporeblockchainweek.org",
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-9ruapcLXVGlh4bs",
+        "avatar_url": "https://images.lumacdn.com/uploads/ju/dea50f06-7554-4a65-9d53-b5f688ae123e.jpg",
+        "bio_short": "Innovator with AI , 3 patents in process",
+        "first_name": "Anand",
+        "last_name": "Kumar",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/anand-kumar-112570410",
+        "name": "Anand Kumar",
+        "tiktok_handle": null,
+        "timezone": "Asia/Singapore",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-K9Xt8QQknnhEZaS",
+        "avatar_url": "https://images.lumacdn.com/uploads/wy/925b0639-cc41-401d-8643-507637a129a2.jpg",
+        "bio_short": "I am a design developer :D",
+        "first_name": "Nigel",
+        "last_name": "Tan",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/nigel-tan",
+        "name": "Nigel",
+        "tiktok_handle": null,
+        "timezone": "Asia/Singapore",
+        "twitter_handle": "N219",
+        "username": "oob",
+        "website": "https://nigeltan.pages.dev/",
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-BZoRPN9ZDGbZWHI",
+        "avatar_url": "https://images.lumacdn.com/uploads/po/ece89aae-ea92-4f4b-adaf-e66db397e91f.jpg",
+        "bio_short": "Passionate about Cybersecurity & AI!",
+        "first_name": "Jacintha",
+        "last_name": "Jothi",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/company/mc²ai",
+        "name": "Jacintha Jothi",
+        "tiktok_handle": null,
+        "timezone": "Asia/Singapore",
+        "twitter_handle": null,
+        "username": null,
+        "website": "https://www.mc2ai.site",
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-HHfrdWys000YPkn",
+        "avatar_url": "https://images.lumacdn.com/uploads/y8/2ab26d98-609f-4ebf-9bfe-ae4904b4bff8.jpg",
+        "bio_short": "A student looking for new ways to harness AI:)",
+        "first_name": "Zane",
+        "last_name": "Tan",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/tan-zane",
+        "name": "Zane Tan",
+        "tiktok_handle": null,
+        "timezone": "Asia/Singapore",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-5c7ZqAaLyZGx1Vx",
+        "avatar_url": "https://images.lumacdn.com/avatars/pe/04fd3f30-6aef-4f6e-acb1-7b303e74062d.jpg",
+        "bio_short": "",
+        "first_name": "Raymond",
+        "last_name": "Cagalawan",
+        "instagram_handle": "cagalawanraymond",
+        "is_verified": false,
+        "linkedin_handle": "/in/raymond-cagalawan-14b14a17",
+        "name": "Raymond Cagalawan",
+        "tiktok_handle": null,
+        "timezone": "Asia/Seoul",
+        "twitter_handle": "Pidc_cagalawan",
+        "username": "rgcagalawan",
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-jOgM8aX9xFGYUzH",
+        "avatar_url": "https://images.lumacdn.com/uploads/i4/dc72c009-ea10-49e4-b3b3-7a1a036bfd02.jpg",
+        "bio_short": "",
+        "first_name": "Jiacheng",
+        "last_name": "Luo",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/jiacheng-luo-cs",
+        "name": "Jiacheng Luo",
+        "tiktok_handle": null,
+        "timezone": "Asia/Singapore",
+        "twitter_handle": "Maystern",
+        "username": "Maystern",
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-XKNKEohyvh7jNIF",
+        "avatar_url": "https://images.lumacdn.com/avatars/s4/777fd4dd-6089-4603-92f8-be3e3ffa0eee",
+        "bio_short": "Hello.",
+        "first_name": "Alex",
+        "last_name": "Wang KeybladeMaster Maou-sama",
+        "instagram_handle": "OngPohHuatiLoveU",
+        "is_verified": false,
+        "linkedin_handle": "/in/OngPohHuatiLoveU",
+        "name": "PirateKing Alex Wang KeybladeMaster Maou-sama",
+        "tiktok_handle": "OngPohHuatiLoveU",
+        "timezone": "Asia/Singapore",
+        "twitter_handle": "OngPohHuatiLove",
+        "username": "OngPohHuatiLove",
+        "website": null,
+        "youtube_handle": "OngPohHuatiLoveU"
+      }
+    ],
+    "manager_info": null,
+    "guest_info": null,
+    "host_info": null,
+    "waitlist_active": false,
+    "featured_city": {
+      "api_id": "discplace-mUbtdfNjfWaLQ72",
+      "name": "Singapore",
+      "slug": "singapore"
+    },
+    "calendar_api_id": "cal-PKazQdrRmpFJSXz",
+    "is_manager": true,
+    "platform": "luma",
+    "status": "approved",
+    "submitted_by_user_api_id": "usr-BdwAl9GDdqSvSf7",
+    "tags": [
+      {
+        "api_id": "tag-OoTnsJAKIoiHbzk",
+        "name": "Singapore",
+        "color": "red"
+      }
+    ]
+  },
+  {
+    "api_id": "calev-D0GHijlAhBujCFt",
+    "event": {
+      "api_id": "evt-qowoab9SkMi2kui",
+      "calendar_api_id": "cal-dxFHmxFvvHLtbTO",
+      "cover_url": "https://images.lumacdn.com/uploads/p3/96edace0-6e14-44a6-a018-2da20a9ce717.png",
+      "end_at": "2099-12-12T18:00:00.000Z",
+      "event_type": "independent",
+      "hide_rsvp": false,
+      "location_type": "offline",
+      "name": "Build a GTM Automation with Micro",
+      "one_to_one": true,
+      "recurrence_id": null,
+      "show_guest_list": false,
+      "social_image_url": "https://images.lumacdn.com/event-social/ya/85363cbe-7956-4ac0-9d00-66f787fa003a.png",
+      "start_at": "2099-12-12T14:30:00.000Z",
+      "timezone": "America/New_York",
+      "url": "cgeqig5p",
+      "user_api_id": "usr-LWkKozZhXJWlHDq",
+      "visibility": "public",
+      "virtual_info": {
+        "has_access": false
+      },
+      "geo_address_info": {
+        "city": "New York",
+        "type": "google",
+        "region": "New York",
+        "address": "Corgi Cafe",
+        "country": "United States",
+        "place_id": "ChIJG5SZFABZwokRvg4VREiellA",
+        "localized": null,
+        "city_state": "New York, NY",
+        "description": "",
+        "sublocality": "Rose Hill",
+        "country_code": "US",
+        "full_address": "Corgi Cafe, 121 E 27th St, New York, NY 10016, USA",
+        "region_short": "NY",
+        "short_address": "121 E 27th St, New York",
+        "place_coordinate": {
+          "latitude": 40.742401099999995,
+          "longitude": -73.983429
+        },
+        "apple_maps_place_id": "IF2299CFBE794958F",
+        "mode": "shown"
+      },
+      "geo_address_visibility": "public",
+      "coordinate": {
+        "longitude": -73.983429,
+        "latitude": 40.742401099999995
+      },
+      "waitlist_enabled": true,
+      "waitlist_status": "enabled"
+    },
+    "cover_image": {
+      "colors": [
+        "#f9f5fc",
+        "#13071d",
+        "#fc881b",
+        "#165a13"
+      ],
+      "palette": {
+        "neutral": [
+          {
+            "color": "#13071d",
+            "percentage": 6.75
+          },
+          {
+            "color": "#f9f5fc",
+            "percentage": 33.44
+          }
+        ],
+        "vibrant": [
+          {
+            "color": "#7a34ef",
+            "percentage": 2
+          },
+          {
+            "color": "#fc881b",
+            "percentage": 1.62
+          },
+          {
+            "color": "#165a13",
+            "percentage": 0.38
+          }
+        ]
+      }
+    },
+    "calendar": {
+      "access_level": "public",
+      "api_id": "cal-dxFHmxFvvHLtbTO",
+      "avatar_url": "https://cdn.lu.ma/avatars-default/community_avatar_20.png",
+      "coordinate": null,
+      "cover_image_url": null,
+      "description_short": null,
+      "end_date": null,
+      "event_submission_restriction": "open",
+      "google_measurement_id": null,
+      "instagram_handle": null,
+      "is_blocked": false,
+      "is_verified": false,
+      "launch_status": "launched",
+      "linkedin_handle": null,
+      "location": null,
+      "luma_plan": "free",
+      "luma_plus_active": false,
+      "meta_pixel_id": null,
+      "name": "Personal",
+      "personal_user_api_id": "usr-LWkKozZhXJWlHDq",
+      "refund_policy": null,
+      "slug": null,
+      "social_image_url": null,
+      "start_date": null,
+      "stripe_account_id": null,
+      "tax_config": null,
+      "tiktok_handle": null,
+      "tint_color": "#F31A7C",
+      "track_meta_ads_from_luma": false,
+      "twitter_handle": null,
+      "website": null,
+      "youtube_handle": null,
+      "is_personal": true,
+      "personal_user": {
+        "api_id": "usr-LWkKozZhXJWlHDq",
+        "avatar_url": "https://images.lumacdn.com/uploads/qb/0716d10b-7a8f-4446-83a6-1ee57cd7de72.jpg",
+        "bio_short": "",
+        "first_name": "Jonathan",
+        "last_name": "K",
+        "instagram_handle": "jonathan.kov",
+        "is_verified": false,
+        "linkedin_handle": "/in/jonathan-k-184889168",
+        "name": "Jonathan K",
+        "tiktok_handle": null,
+        "timezone": "America/New_York",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      "timezone": null
+    },
+    "start_at": "2099-12-12T14:30:00.000Z",
+    "hosts": [
+      {
+        "api_id": "usr-LWkKozZhXJWlHDq",
+        "avatar_url": "https://images.lumacdn.com/uploads/qb/0716d10b-7a8f-4446-83a6-1ee57cd7de72.jpg",
+        "bio_short": "",
+        "first_name": "Jonathan",
+        "last_name": "K",
+        "instagram_handle": "jonathan.kov",
+        "is_verified": false,
+        "linkedin_handle": "/in/jonathan-k-184889168",
+        "name": "Jonathan K",
+        "tiktok_handle": null,
+        "timezone": "America/New_York",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-xiL5SGLre86uzMa",
+        "avatar_url": "https://images.lumacdn.com/avatars/32/5825be2e-996a-47be-9ee6-08b6ca3d13af",
+        "bio_short": "The #1 B2B startup community with 15,000+ founders, operators, and investors. \n\nEmail: newyorkcityventures@gmail.com",
+        "first_name": "NYC",
+        "last_name": "B2B",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": null,
+        "name": "NYC B2B",
+        "tiktok_handle": null,
+        "timezone": "America/New_York",
+        "twitter_handle": null,
+        "username": "nycb2b",
+        "website": "https://nycb2b.beehiiv.com",
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-JAfOLM2lGQn80k3",
+        "avatar_url": "https://images.lumacdn.com/uploads/fq/e55e7e3e-0e3d-41c1-a4ed-2b7001a935f8.jpg",
+        "bio_short": "Growth @ Corgi",
+        "first_name": "Maddie",
+        "last_name": "Ford",
+        "instagram_handle": "maddieintech",
+        "is_verified": false,
+        "linkedin_handle": "/in/madeline-e-ford",
+        "name": "Maddie",
+        "tiktok_handle": null,
+        "timezone": "America/New_York",
+        "twitter_handle": "madsf88",
+        "username": "maddie_ford",
+        "website": "https://corgi.com",
+        "youtube_handle": null
+      }
+    ],
+    "guest_count": 0,
+    "ticket_count": 0,
+    "ticket_info": {
+      "price": null,
+      "is_free": true,
+      "max_price": null,
+      "spots_remaining": 43,
+      "is_near_capacity": false,
+      "require_approval": true
+    },
+    "registration_availability": "open",
+    "featured_guests": [],
+    "manager_info": null,
+    "guest_info": null,
+    "host_info": null,
+    "waitlist_active": false,
+    "featured_city": null,
+    "calendar_api_id": "cal-dxFHmxFvvHLtbTO",
+    "is_manager": true,
+    "platform": "luma",
+    "status": "approved",
+    "submitted_by_user_api_id": "usr-LWkKozZhXJWlHDq",
+    "tags": []
+  },
+  {
+    "api_id": "calev-TQZPxBaUTsxtp4H",
+    "event": {
+      "api_id": "evt-TKT1z7psf8Ho7je",
+      "calendar_api_id": "cal-285u93bhflqKin1",
+      "cover_url": "https://images.lumacdn.com/uploads/mc/505c6fa2-d3ba-4cf2-8a7a-66b48fa01ef2.jpg",
+      "end_at": "2099-01-24T17:00:00.000Z",
+      "event_type": "independent",
+      "hide_rsvp": false,
+      "location_type": "offline",
+      "name": "3 Day Startup 2027",
+      "one_to_one": true,
+      "recurrence_id": null,
+      "show_guest_list": false,
+      "social_image_url": "https://images.lumacdn.com/event-social/nc/e7d5d1ef-d701-43f4-8ba8-de9e3c9f4cff.png",
+      "start_at": "2099-01-22T09:00:00.000Z",
+      "timezone": "Europe/Berlin",
+      "url": "gbdz2b32",
+      "user_api_id": "usr-frI7mzRE03tACtM",
+      "visibility": "public",
+      "virtual_info": {
+        "has_access": false
+      },
+      "geo_address_info": {
+        "city": "Vallendar",
+        "type": "google",
+        "region": "Rheinland-Pfalz",
+        "address": "WHU - Otto Beisheim School of Management",
+        "country": "Germany",
+        "place_id": "ChIJG2c4xjx9vkcR--4oALQY2nM",
+        "localized": {
+          "de": {
+            "city": "Vallendar",
+            "region": "Rheinland-Pfalz",
+            "address": "WHU - Otto Beisheim School of Management",
+            "country": "Deutschland",
+            "city_state": "Vallendar, Deutschland",
+            "sublocality": null,
+            "full_address": "WHU - Otto Beisheim School of Management, Burgpl. 2, 56179 Vallendar, Deutschland",
+            "region_short": "RP",
+            "short_address": "Burgpl. 2, Vallendar"
+          }
+        },
+        "city_state": "Vallendar, Germany",
+        "description": "",
+        "sublocality": null,
+        "country_code": "DE",
+        "full_address": "WHU - Otto Beisheim School of Management, Burgpl. 2, 56179 Vallendar, Germany",
+        "region_short": "RP",
+        "short_address": "Burgpl. 2, Vallendar",
+        "place_coordinate": {
+          "latitude": 50.4003254,
+          "longitude": 7.613506600000001
+        },
+        "apple_maps_place_id": "I3543527E0D38ADB6",
+        "mode": "shown"
+      },
+      "geo_address_visibility": "public",
+      "coordinate": {
+        "longitude": 7.613506600000001,
+        "latitude": 50.4003254
+      },
+      "waitlist_enabled": false,
+      "waitlist_status": "disabled"
+    },
+    "cover_image": {
+      "colors": [
+        "#050734",
+        "#9099aa",
+        "#f79507",
+        "#f8f8f4"
+      ],
+      "palette": {
+        "neutral": [
+          {
+            "color": "#050734",
+            "percentage": 21.77
+          },
+          {
+            "color": "#f8f8f4",
+            "percentage": 5.42
+          },
+          {
+            "color": "#9099aa",
+            "percentage": 10.7
+          }
+        ],
+        "vibrant": [
+          {
+            "color": "#f79507",
+            "percentage": 10.31
+          },
+          {
+            "color": "#fcc94c",
+            "percentage": 3.23
+          },
+          {
+            "color": "#384a77",
+            "percentage": 3.78
+          }
+        ]
+      }
+    },
+    "calendar": {
+      "access_level": "public",
+      "api_id": "cal-285u93bhflqKin1",
+      "avatar_url": "https://cdn.lu.ma/avatars-default/community_avatar_15.png",
+      "coordinate": null,
+      "cover_image_url": null,
+      "description_short": null,
+      "end_date": null,
+      "event_submission_restriction": "open",
+      "google_measurement_id": null,
+      "instagram_handle": null,
+      "is_blocked": false,
+      "is_verified": false,
+      "launch_status": "launched",
+      "linkedin_handle": null,
+      "location": null,
+      "luma_plan": "free",
+      "luma_plus_active": false,
+      "meta_pixel_id": null,
+      "name": "Personal",
+      "personal_user_api_id": "usr-frI7mzRE03tACtM",
+      "refund_policy": null,
+      "slug": null,
+      "social_image_url": null,
+      "start_date": null,
+      "stripe_account_id": "acct_1UIo2QAmkLw3u6yx",
+      "tax_config": null,
+      "tiktok_handle": null,
+      "tint_color": "#F31A7C",
+      "track_meta_ads_from_luma": false,
+      "twitter_handle": null,
+      "website": null,
+      "youtube_handle": null,
+      "is_personal": true,
+      "personal_user": {
+        "api_id": "usr-frI7mzRE03tACtM",
+        "avatar_url": "https://images.lumacdn.com/uploads/qk/ff6343bf-61de-49dd-988a-217b343da6ea.jpg",
+        "bio_short": "",
+        "first_name": null,
+        "last_name": null,
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": null,
+        "name": "3 Day Startup Germany",
+        "tiktok_handle": null,
+        "timezone": "Europe/Berlin",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      "timezone": null
+    },
+    "start_at": "2099-01-22T09:00:00.000Z",
+    "hosts": [
+      {
+        "api_id": "usr-frI7mzRE03tACtM",
+        "avatar_url": "https://images.lumacdn.com/uploads/qk/ff6343bf-61de-49dd-988a-217b343da6ea.jpg",
+        "bio_short": "",
+        "first_name": null,
+        "last_name": null,
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": null,
+        "name": "3 Day Startup Germany",
+        "tiktok_handle": null,
+        "timezone": "Europe/Berlin",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-5kAN5ZaTBVydYc1",
+        "avatar_url": "https://cdn.lu.ma/avatars-default/avatar_16.png",
+        "bio_short": "",
+        "first_name": "Lea",
+        "last_name": "Ivezic",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": null,
+        "name": "Lea Ivezic",
+        "tiktok_handle": null,
+        "timezone": "Europe/Berlin",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      }
+    ],
+    "guest_count": 0,
+    "ticket_count": 0,
+    "ticket_info": {
+      "price": null,
+      "is_free": true,
+      "max_price": null,
+      "spots_remaining": null,
+      "is_near_capacity": false,
+      "require_approval": true
+    },
+    "registration_availability": "open",
+    "featured_guests": [],
+    "manager_info": null,
+    "guest_info": null,
+    "host_info": null,
+    "waitlist_active": false,
+    "featured_city": null,
+    "calendar_api_id": "cal-285u93bhflqKin1",
+    "is_manager": true,
+    "platform": "luma",
+    "status": "approved",
+    "submitted_by_user_api_id": "usr-frI7mzRE03tACtM",
+    "tags": []
+  },
+  {
+    "api_id": "calev-0EABSt1hMDKAy1F",
+    "event": {
+      "api_id": "evt-YMGRmxHH0Lgsjbx",
+      "calendar_api_id": "cal-igh9rxZ6WoNguRK",
+      "cover_url": "https://images.lumacdn.com/uploads/io/2945639f-9fa4-42c1-aed0-4f2604807c5f.jpg",
+      "end_at": "2099-12-16T16:00:00.000Z",
+      "event_type": "independent",
+      "hide_rsvp": false,
+      "location_type": "offline",
+      "name": "Serendipity - Leadership Dinner",
+      "one_to_one": true,
+      "recurrence_id": null,
+      "show_guest_list": false,
+      "social_image_url": "https://images.lumacdn.com/event-social/nz/a2edf893-cc9f-413a-b235-0cba0b70d941.png",
+      "start_at": "2099-12-16T13:30:00.000Z",
+      "timezone": "Asia/Kolkata",
+      "url": "8lq9yq6w",
+      "user_api_id": "usr-vYBU7Wou8HetoXL",
+      "visibility": "public",
+      "virtual_info": {
+        "has_access": false
+      },
+      "geo_address_info": {
+        "mode": "obfuscated",
+        "city": "Mumbai",
+        "city_state": "Mumbai, India",
+        "sublocality": null,
+        "country": "India",
+        "country_code": "IN",
+        "region": "Maharashtra",
+        "region_short": "MH"
+      },
+      "geo_address_visibility": "guests-only",
+      "coordinate": {
+        "latitude": 18.96039239069039,
+        "longitude": 72.83172468106133
+      },
+      "waitlist_enabled": false,
+      "waitlist_status": "disabled"
+    },
+    "cover_image": {
+      "colors": [
+        "#fbfcfe",
+        "#0a0606",
+        "#c2a885",
+        "#93ccef"
+      ],
+      "palette": {
+        "neutral": [
+          {
+            "color": "#0a0606",
+            "percentage": 3.87
+          },
+          {
+            "color": "#fbfcfe",
+            "percentage": 75.35
+          }
+        ],
+        "vibrant": [
+          {
+            "color": "#93ccef",
+            "percentage": 1.22
+          },
+          {
+            "color": "#c2a885",
+            "percentage": 1.67
+          },
+          {
+            "color": "#9793aa",
+            "percentage": 1.15
+          }
+        ]
+      }
+    },
+    "calendar": {
+      "access_level": "public",
+      "api_id": "cal-igh9rxZ6WoNguRK",
+      "avatar_url": "https://images.lumacdn.com/calendars/he/040ba2c0-5bf7-4b1c-b0d3-17ed5ab2af87",
+      "coordinate": null,
+      "cover_image_url": "https://images.lumacdn.com/calendar-cover-images/ar/95f59c10-18a1-46a4-980c-05b1190ca1ff",
+      "description_short": "Home to the world's best product builders.\n\nA global community of builders and leaders shaping the future of how the world builds.",
+      "end_date": null,
+      "event_submission_restriction": "open",
+      "google_measurement_id": null,
+      "instagram_handle": null,
+      "is_blocked": false,
+      "is_verified": false,
+      "launch_status": "launched",
+      "linkedin_handle": null,
+      "location": null,
+      "luma_plan": "free",
+      "luma_plus_active": false,
+      "meta_pixel_id": null,
+      "name": "The Product Folks",
+      "personal_user_api_id": null,
+      "refund_policy": null,
+      "slug": "theproductfolks",
+      "social_image_url": "https://images.lumacdn.com/calendars/df/8cd84745-24a1-4391-a49d-7ca9b812407c",
+      "start_date": null,
+      "stripe_account_id": null,
+      "tax_config": null,
+      "tiktok_handle": null,
+      "tint_color": "#146AEB",
+      "track_meta_ads_from_luma": false,
+      "twitter_handle": null,
+      "website": null,
+      "youtube_handle": null,
+      "is_personal": false,
+      "personal_user": null,
+      "timezone": null
+    },
+    "start_at": "2099-12-16T13:30:00.000Z",
+    "hosts": [
+      {
+        "api_id": "usr-vYBU7Wou8HetoXL",
+        "avatar_url": "https://cdn.lu.ma/avatars/th/3b249f21-25f7-4dc9-a17c-b206398315af",
+        "bio_short": "Home to the world's best Product Builders\n\nA global community of builders and leaders shaping the future of how the world builds",
+        "first_name": "The Product",
+        "last_name": "Folks",
+        "instagram_handle": "theproductfolks",
+        "is_verified": false,
+        "linkedin_handle": "/in/ishanagnihotri",
+        "name": "The Product Folks 🚀",
+        "tiktok_handle": null,
+        "timezone": "Asia/Kolkata",
+        "twitter_handle": "TheProductfolks",
+        "username": "productfolks",
+        "website": "https://theproductfolks.com",
+        "youtube_handle": "TheProductFolks"
+      },
+      {
+        "api_id": "usr-fGBazRiI0xKacxA",
+        "avatar_url": "https://images.lumacdn.com/avatars/i1/8a1abc29-2251-4adc-8608-812a92446ea5.png",
+        "bio_short": null,
+        "first_name": "Aditya",
+        "last_name": "Mohanty",
+        "instagram_handle": "adityamohanty_",
+        "is_verified": false,
+        "linkedin_handle": "/in/adityamohanty",
+        "name": "Aditya Mohanty",
+        "tiktok_handle": null,
+        "timezone": "Asia/Kolkata",
+        "twitter_handle": "adityamohanty_",
+        "username": null,
+        "website": "https://adityamohanty.com",
+        "youtube_handle": ""
+      }
+    ],
+    "guest_count": 0,
+    "ticket_count": 0,
+    "ticket_info": {
+      "price": null,
+      "is_free": true,
+      "max_price": null,
+      "spots_remaining": null,
+      "is_near_capacity": false,
+      "require_approval": true
+    },
+    "registration_availability": "open",
+    "featured_guests": [],
+    "manager_info": null,
+    "guest_info": null,
+    "host_info": null,
+    "waitlist_active": false,
+    "featured_city": null,
+    "calendar_api_id": "cal-igh9rxZ6WoNguRK",
+    "is_manager": true,
+    "platform": "luma",
+    "status": "approved",
+    "submitted_by_user_api_id": "usr-vYBU7Wou8HetoXL",
+    "tags": []
+  },
+  {
+    "api_id": "calev-8tEIXcXyGFwTY4e",
+    "event": {
+      "api_id": "evt-UcqlA9LxTQZNCSt",
+      "calendar_api_id": "cal-5FLOkSaphhpP5EL",
+      "cover_url": "https://images.lumacdn.com/uploads/jh/cd477eff-fff2-4786-ba72-2f87150f4006.png",
+      "end_at": "2099-12-12T09:10:00.000Z",
+      "event_type": "independent",
+      "hide_rsvp": false,
+      "location_type": "offline",
+      "name": "AI Disrupt Summit 2026",
+      "one_to_one": true,
+      "recurrence_id": null,
+      "show_guest_list": true,
+      "social_image_url": "https://images.lumacdn.com/event-social/ce/92eaf5a3-b57d-447b-b105-7dc82932523a.png",
+      "start_at": "2099-12-12T00:40:00.000Z",
+      "timezone": "Australia/Perth",
+      "url": "50dna1ry",
+      "user_api_id": "usr-KuwUyDrAS5ipFmz",
+      "visibility": "public",
+      "virtual_info": {
+        "has_access": false
+      },
+      "geo_address_info": {
+        "city": "Bentley",
+        "type": "google",
+        "region": "Western Australia",
+        "address": "TL Robertson Library",
+        "country": "Australia",
+        "place_id": "ChIJq6pqk4u8MioRs0juKm5y04k",
+        "localized": {
+          "en-AU": {
+            "city": "Bentley",
+            "region": "Western Australia",
+            "address": "TL Robertson Library",
+            "country": "Australia",
+            "city_state": "Bentley, WA",
+            "sublocality": null,
+            "full_address": "TL Robertson Library, Curtin University, 105, Kent St, Bentley WA 6102, Australia",
+            "region_short": "WA",
+            "short_address": "Curtin University, 105, Kent St, Bentley"
+          },
+          "en-GB": {
+            "city": "Bentley",
+            "region": "Western Australia",
+            "address": "TL Robertson Library",
+            "country": "Australia",
+            "city_state": "Bentley, WA",
+            "sublocality": null,
+            "full_address": "TL Robertson Library, Curtin University, 105, Kent St, Bentley WA 6102, Australia",
+            "region_short": "WA",
+            "short_address": "Curtin University, 105, Kent St, Bentley"
+          }
+        },
+        "city_state": "Bentley, WA",
+        "description": "",
+        "sublocality": null,
+        "country_code": "AU",
+        "full_address": "TL Robertson Library, Curtin University, 105, Kent St, Bentley WA 6102, Australia",
+        "region_short": "WA",
+        "short_address": "Curtin University, 105, Kent St, Bentley",
+        "place_coordinate": {
+          "latitude": -32.0054489,
+          "longitude": 115.89436769999999
+        },
+        "apple_maps_place_id": "IF061767411D70700",
+        "mode": "shown"
+      },
+      "geo_address_visibility": "public",
+      "coordinate": {
+        "longitude": 115.89436769999999,
+        "latitude": -32.0054489
+      },
+      "waitlist_enabled": false,
+      "waitlist_status": "disabled"
+    },
+    "cover_image": {
+      "colors": [
+        "#09114b",
+        "#e35322",
+        "#eeba2b",
+        "#faf9fa"
+      ],
+      "palette": {
+        "neutral": [
+          {
+            "color": "#09114b",
+            "percentage": 33.74
+          },
+          {
+            "color": "#faf9fa",
+            "percentage": 6.47
+          }
+        ],
+        "vibrant": [
+          {
+            "color": "#e35322",
+            "percentage": 9.32
+          },
+          {
+            "color": "#06e7f6",
+            "percentage": 1.41
+          },
+          {
+            "color": "#7114a6",
+            "percentage": 4.42
+          },
+          {
+            "color": "#eeba2b",
+            "percentage": 7.55
+          }
+        ]
+      }
+    },
+    "calendar": {
+      "access_level": "public",
+      "api_id": "cal-5FLOkSaphhpP5EL",
+      "avatar_url": "https://images.lumacdn.com/uploads/iy/95dbcf10-b6de-4820-80dd-86f6b32f56ab.png",
+      "coordinate": {
+        "longitude": 115.86167830000001,
+        "latitude": -31.951399300000002
+      },
+      "cover_image_url": "https://images.lumacdn.com/uploads/vy/264af3f7-4237-4571-8b44-c7b7e0f0e02f.png",
+      "description_short": "We're here to grow AI in Perth",
+      "end_date": null,
+      "event_submission_restriction": "open",
+      "google_measurement_id": null,
+      "instagram_handle": null,
+      "is_blocked": false,
+      "is_verified": false,
+      "launch_status": "launched",
+      "linkedin_handle": null,
+      "location": {
+        "city": "Perth",
+        "region": "Western Australia",
+        "country": "Australia",
+        "place_id": "ChIJPXNH22yWMioR0FXfNbXwBAM",
+        "timezone": "Australia/Perth",
+        "localized": {
+          "en-AU": {
+            "city": "Perth",
+            "region": "Western Australia",
+            "country": "Australia"
+          }
+        },
+        "country_code": "AU"
+      },
+      "luma_plan": "plus",
+      "luma_plus_active": true,
+      "meta_pixel_id": null,
+      "name": "Perth AI",
+      "personal_user_api_id": null,
+      "refund_policy": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "text": "As we are a grassroots NFP community we are not able to offer refunds. Feel free to pass your ticket to someone else.",
+                "type": "text"
+              }
+            ]
+          }
+        ]
+      },
+      "slug": "perthai",
+      "social_image_url": null,
+      "start_date": null,
+      "stripe_account_id": "acct_1UWynwE7XhTHZt6w",
+      "tax_config": null,
+      "tiktok_handle": null,
+      "tint_color": "#0c1019",
+      "track_meta_ads_from_luma": false,
+      "twitter_handle": null,
+      "website": "https://perthai.org",
+      "youtube_handle": null,
+      "is_personal": false,
+      "personal_user": null,
+      "timezone": "Australia/Perth"
+    },
+    "start_at": "2099-12-12T00:40:00.000Z",
+    "hosts": [
+      {
+        "api_id": "usr-KuwUyDrAS5ipFmz",
+        "avatar_url": "https://cdn.lu.ma/avatars-default/avatar_40.png",
+        "bio_short": "",
+        "first_name": "Susannah",
+        "last_name": "Soon",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/susannah-soon",
+        "name": "Susannah Soon",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-pz6GR2XpPfxBZQI",
+        "avatar_url": "https://images.lumacdn.com/uploads/oj/da5872c7-3181-4f59-80e0-a453158c5fcc.jpg",
+        "bio_short": "Dad, Family man, Technical Engineer, Founder, Community Builder, AI product innovator",
+        "first_name": "Will",
+        "last_name": "Webster",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/willwebster",
+        "name": "Will Webster",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": null,
+        "website": "https://www.cohezion.com.au",
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-6Sg6AmRRru2uXD7",
+        "avatar_url": "https://cdn.lu.ma/avatars-default/avatar_5.png",
+        "bio_short": null,
+        "first_name": "Timothy",
+        "last_name": "De Boer",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": null,
+        "name": "Timothy De Boer",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-7OHqRHE2rwtKzmn",
+        "avatar_url": "https://cdn.lu.ma/avatars-default/avatar_32.png",
+        "bio_short": null,
+        "first_name": "Kristina",
+        "last_name": "Gagalova",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": null,
+        "name": "Kristina Gagalova",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      }
+    ],
+    "guest_count": 246,
+    "ticket_count": 271,
+    "ticket_info": {
+      "price": {
+        "cents": 1000,
+        "currency": "aud",
+        "min_cents": 100,
+        "is_flexible": true
+      },
+      "is_free": false,
+      "max_price": {
+        "cents": 5000,
+        "currency": "aud"
+      },
+      "spots_remaining": null,
+      "is_near_capacity": false,
+      "require_approval": true
+    },
+    "registration_availability": "open",
+    "featured_guests": [
+      {
+        "api_id": "usr-JaI2xQZtNvuxEV5",
+        "avatar_url": "https://images.lumacdn.com/uploads/qm/9d591f79-0c61-4ce0-b282-3beb695c7d57.jpg",
+        "bio_short": "Developer Engagement Lead at Microsoft focused on GitHub",
+        "first_name": "Michelle",
+        "last_name": "Sandford",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/michellesandford",
+        "name": "Michelle Sandford",
+        "tiktok_handle": "codess_aus",
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": "codess_aus",
+        "website": "https://www.scaling-guacamole.com/",
+        "youtube_handle": "MichelleSandford"
+      },
+      {
+        "api_id": "usr-B6g2FWkKVsuQZS7",
+        "avatar_url": "https://images.lumacdn.com/uploads/3h/b46ded9e-e774-4915-a010-a1e33778c493.jpg",
+        "bio_short": null,
+        "first_name": "Saurav",
+        "last_name": "Pokharel",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": null,
+        "name": "Saurav Pokharel",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-ygBEncOGHk96feC",
+        "avatar_url": "https://images.lumacdn.com/uploads/p8/e2eb5cbd-059a-4dea-aff5-992757c0821d.jpg",
+        "bio_short": null,
+        "first_name": "Junyu",
+        "last_name": "Zhang",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/chunyucheung",
+        "name": "Junyu Zhang",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-T316PAdoUj5ZGc8",
+        "avatar_url": "https://images.lumacdn.com/avatars/dk/8a8aac61-0097-49b6-9b07-cdd354bae0f1.jpg",
+        "bio_short": "Drishti Bindra ⚖️ | Dual-qualified lawyer in India & Australia | LLM, University of Cambridge | Founder of Casemate.info",
+        "first_name": "Drishti",
+        "last_name": "Bindra",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": null,
+        "name": "Drishti Bindra",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": "drishtibindra",
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-aJwUr1wBi1Nq2Jg",
+        "avatar_url": "https://images.lumacdn.com/uploads/0j/0d9522e7-3b6b-4bde-93a4-6b0549d9837f.jpg",
+        "bio_short": "",
+        "first_name": "Guy",
+        "last_name": "Connor",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/gconnor",
+        "name": "Guy Connor",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-6cC9EEINs9Bi0rq",
+        "avatar_url": "https://images.lumacdn.com/uploads/kf/2cc29fef-0b90-4504-b87b-62c3a9439550.jpg",
+        "bio_short": "IT & Biotechnology graduate interested in AI, data science and innovation. Based in Perth, Australia. Open to networking and collaboration.",
+        "first_name": "Mia",
+        "last_name": "Song",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/mia-song-aaaa94242",
+        "name": "Mia Song",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": "MiaSong",
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-bTo0gTRvGgWcDGY",
+        "avatar_url": "https://images.lumacdn.com/uploads/tg/c14e8a49-6717-41b7-9470-88a49a5750b1.png",
+        "bio_short": "Data science graduate based in Perth. I work across Python, ML/NLP and analytics, with experience in healthcare data and test automation",
+        "first_name": "Muneef",
+        "last_name": "Muhammed",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/muneef-muhammed",
+        "name": "Muneef Muhammed",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": null,
+        "website": "https://muneef97.github.io/",
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-q3ZYnUu8tV2nmND",
+        "avatar_url": "https://images.lumacdn.com/uploads/we/78de3d31-5bcd-4500-9c13-35dc8ea2fcf4.jpg",
+        "bio_short": null,
+        "first_name": "Colin",
+        "last_name": "Ferreira",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/colin-ferreira",
+        "name": "Colin Ferreira",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-4qU5PUpbWColIDO",
+        "avatar_url": "https://images.lumacdn.com/uploads/4p/98248d6d-99f5-48eb-bfa4-a906505aff51.png",
+        "bio_short": "",
+        "first_name": "Stefan",
+        "last_name": "Nio",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": null,
+        "name": "Stefan Nio",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      },
+      {
+        "api_id": "usr-8cb8KQfDuupmykl",
+        "avatar_url": "https://images.lumacdn.com/uploads/7u/1f26c02a-19f3-4aad-a42e-66c1a4f621ea.jpg",
+        "bio_short": "Always making something.",
+        "first_name": "Justin",
+        "last_name": "Owen",
+        "instagram_handle": null,
+        "is_verified": false,
+        "linkedin_handle": "/in/justin-e-owen",
+        "name": "Justin Owen",
+        "tiktok_handle": null,
+        "timezone": "Australia/Perth",
+        "twitter_handle": null,
+        "username": null,
+        "website": null,
+        "youtube_handle": null
+      }
+    ],
+    "manager_info": null,
+    "guest_info": null,
+    "host_info": null,
+    "waitlist_active": false,
+    "featured_city": null,
+    "calendar_api_id": "cal-5FLOkSaphhpP5EL",
+    "is_manager": true,
+    "platform": "luma",
+    "status": "approved",
+    "submitted_by_user_api_id": "usr-KuwUyDrAS5ipFmz",
+    "tags": []
+  }
+]

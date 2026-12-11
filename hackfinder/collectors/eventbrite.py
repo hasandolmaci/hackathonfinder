@@ -25,7 +25,12 @@ SOURCE = {"id": "eventbrite", "name": "Eventbrite",
           "method": "api", "default_kind": "mixed"}
 RANKED_SEARCH = True  # ranked keyword search: absence never proves an event is gone
 
-BASE = "https://www.eventbrite.com/d/{}/hackathon/"
+BASE = "https://www.eventbrite.{domain}/d/{place}/{term}/"
+# National listings have different rankings from .com, even for the same place.
+DOMAINS = {"united-kingdom": "co.uk", "germany": "de", "france": "fr", "netherlands": "nl",
+           "australia": "com.au", "new-zealand": "co.nz", "austria": "at", "canada": "ca",
+           "ireland": "ie", "spain": "es"}
+COUNTRY_TERMS = ["hackathon", "datathon", "game-jam", "buildathon"]
 CITIES = [
     "ca--san-francisco", "ny--new-york", "ca--los-angeles", "wa--seattle", "tx--austin", "ma--boston",
     "il--chicago", "dc--washington", "ga--atlanta", "co--denver", "fl--miami", "tx--dallas",
@@ -37,6 +42,9 @@ CITIES = [
     "singapore--singapore", "japan--tokyo", "south-korea--seoul", "australia--sydney",
     "australia--melbourne", "brazil--sao-paulo", "mexico--mexico-city", "nigeria--lagos",
     "kenya--nairobi", "south-africa--cape-town",
+    "united-kingdom", "germany", "france", "austria", "new-zealand", "australia",
+    "germany--hamburg", "germany--coburg", "austria--vienna", "new-zealand--auckland",
+    "new-zealand--tauranga", "united-kingdom--bristol", "united-kingdom--edinburgh",
     # Netherlands: Eventbrite ranks a country-wide search per slug (small cities have no page of their own and
     # fall back to the country), so the country scope plus each city ranking surfaces different Dutch events.
     "netherlands", "netherlands--rotterdam", "netherlands--utrecht", "netherlands--eindhoven",
@@ -93,14 +101,14 @@ def parse(html: str) -> tuple[list[Event], int, int]:
         summary = plain(r.get("summary"))
         if not title or not url or r.get("is_cancelled"):
             continue
-        if not HACK_RE.search(f"{title} {summary or ''}") or NOISE_RE.search(title):
+        item = ld.get(url, {})
+        if not HACK_RE.search(f"{title} {summary or ''} {plain(item.get('description')) or ''}") or NOISE_RE.search(title):
             continue
         zone = r.get("timezone") or "UTC"
         start = _stamp(r.get("start_date"), r.get("start_time"), zone)
         end = _stamp(r.get("end_date") or r.get("start_date"), r.get("end_time"), zone)
         if (end or start) is None or (end or start) < now:
             continue
-        item = ld.get(url, {})
         place, country, virtual = _place(item) if item else (None, None, False)
         online = bool(r.get("is_online_event")) or virtual
         if not online and not place:  # fall back to the result's own place hierarchy
@@ -166,31 +174,50 @@ def _browser_pages(url, scope):
         return _pages(fetch, url, scope)
 
 
+def search_urls(scope: str) -> list[str]:
+    """Country domains and broad national searches supplement the existing city rankings."""
+    kind, _, slug = scope.partition(":")
+    place = "online" if kind == "online" else slug
+    country = place.split("--")[0]
+    domain = DOMAINS.get(country, "com")
+    terms = list(COUNTRY_TERMS) if country in DOMAINS and "--" not in place else ["hackathon"]
+    if country == "france":
+        terms += ["womenhack"]
+    if kind == "online":
+        terms += ["virtual-hackathon", "hackathon-2027"]
+    return [BASE.format(domain=domain, place=place, term=term) for term in terms]
+
+
 def collect_scope(scope: str) -> list[Event]:
     global _use_browser
-    kind, _, slug = scope.partition(":")
-    url = BASE.format("online" if kind == "online" else slug)
-    if not _use_browser:
-        try:
-            with client(timeout=20) as c:
-                robots(c, url)
-                def fetch(page_url):
-                    r = c.get(page_url, headers={"Accept": "text/html"})
-                    return r.status_code, r.text
-                return _pages(fetch, url, scope)
-        except PermissionError:
-            _use_browser = True  # plain HTTP refused: use the real browser for the rest of the run
-    try:
-        return _browser_pages(url, scope)
-    except PermissionError as exc:
-        raise RuntimeError(str(exc)) from None
+    events = {}
+    for url in search_urls(scope):
+        found = None
+        if not _use_browser:
+            try:
+                with client(timeout=20) as c:
+                    robots(c, url)
+                    def fetch(page_url):
+                        r = c.get(page_url, headers={"Accept": "text/html"})
+                        return r.status_code, r.text
+                    found = _pages(fetch, url, scope)
+            except PermissionError:
+                _use_browser = True  # plain HTTP refused: use the real browser for the rest of the run
+        if found is None:
+            try:
+                found = _browser_pages(url, scope)
+            except PermissionError as exc:
+                raise RuntimeError(str(exc)) from None
+        events.update({e.source_id or e.url: e for e in found})
+        time.sleep(1 + random.uniform(0, 0.5))
+    return list(events.values())
 
 
 def collect() -> list[Event]:
     events, errors = {}, []
     for scope in scopes("full"):
         try:
-            events.update({e.url: e for e in collect_scope(scope)})
+            events.update({e.source_id or e.url: e for e in collect_scope(scope)})
         except Exception as exc:  # one bad scope must not lose the rest
             errors.append(f"{scope}: {type(exc).__name__}: {exc}")
     if not events and errors:

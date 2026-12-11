@@ -18,8 +18,12 @@ def parse(data):
     events = []
     for r in data["programs"]:
         start, end = utc(r.get("starts")), utc(r.get("ends"))
-        if ((r.get("programKind") or {}).get("kind") != "hackathon" or (r.get("state") or {}).get("kind") in ("closed", "draft")
-                or not r.get("slug") or not (start or end) or not current(start, end)):
+        state = (r.get("state") or {}).get("kind")
+        # A published running program can have a start in the past and no end.
+        # Keep that explicit status; never extend a program with a known past end.
+        running = state == "running" and start is not None and end is None
+        if ((r.get("programKind") or {}).get("kind") != "hackathon" or state in ("closed", "draft")
+                or not r.get("slug") or not (start or end) or not (current(start, end) or running)):
             continue
         venue = venues.get(r.get("venueId"), {})
         place = ", ".join(x for x in [venue.get("name"), venue.get("city") or r.get("locationCity"), venue.get("country")] if x)
