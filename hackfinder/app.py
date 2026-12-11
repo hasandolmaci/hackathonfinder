@@ -93,6 +93,29 @@ def _cached(key: tuple, compute):
     return value
 
 
+def _error_category(text: str | None) -> str | None:
+    """A short, public category for a source's last error. The raw exception text (class names,
+    upstream URLs, file lines) stays in the logs; the API shows only the kind of failure."""
+    if not text:
+        return None
+    low = text.lower()
+    if "ssl" in low or "certificate" in low:
+        return "tls error"
+    if "timeout" in low or "timed out" in low:
+        return "timeout"
+    if "403" in low or "429" in low or "forbidden" in low or "too many requests" in low:
+        return "blocked"
+    if "robots" in low:
+        return "blocked by robots.txt"
+    if "404" in low or "not found" in low:
+        return "not found"
+    if "connect" in low or "resolve" in low or "name or service" in low:
+        return "connection failed"
+    if "schema" in low or "json" in low or "parse" in low or "keyerror" in low:
+        return "format changed"
+    return "error"
+
+
 def _source_rows() -> list[dict]:
     with db.connect() as conn:
         # "unknown" is a one-time import, not a crawler; its events are shown under the site they are listed on.
@@ -105,7 +128,7 @@ def _source_rows() -> list[dict]:
         result.append({"id": row["id"], "name": row["name"], "method": row["method"], "status": status,
                        "count": counts.get(row["id"], 0), "last_success_at": row["last_success_at"],
                        "last_run_at": row["last_run_at"], "duration_ms": row["last_duration_ms"],
-                       "error": row["last_error"]})
+                       "error": _error_category(row["last_error"])})
     return result
 
 

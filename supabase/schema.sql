@@ -49,7 +49,8 @@ create policy "profiles update own" on public.profiles for update to authenticat
 -- Friends: true when the two accounts have an accepted friendship.
 create or replace function public.are_friends(a uuid, b uuid) returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (select 1 from friendships where status = 'accepted'
+  -- The caller must be one of the two people, so no one can probe the friendship graph of strangers.
+  select auth.uid() in (a, b) and exists (select 1 from friendships where status = 'accepted'
     and ((requester = a and addressee = b) or (requester = b and addressee = a)));
 $$;
 

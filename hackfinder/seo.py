@@ -92,6 +92,11 @@ KINDS = {"hackathon": "Hackathon", "game_jam": "Game jam", "ctf": "CTF", "coding
          "ideathon": "Ideathon"}
 
 
+def _safe_href(url: str) -> str:
+    """Only http(s) links reach the server-rendered rows; anything else (javascript:, data:) becomes '#'."""
+    return url if isinstance(url, str) and url[:7].lower() in ("http://", "https:/") else "#"
+
+
 def short_id(e: dict) -> str:
     """The same HF-0000 id list.js shows: a 31-hash of the URL over UTF-16 code units."""
     h = 0
@@ -151,7 +156,7 @@ def rows(events: list[dict], source_names: dict[str, str] | None = None) -> str:
         source = names.get(e.get("source") or "", e.get("source") or "—")
         out.append(
             f'<tr data-ssr><td class="c-st"><i class="q-dot" aria-hidden="true"></i></td><td class="c-id">{short_id(e)}</td>'
-            f'<td class="c-ev"><a class="q-ev" href="{escape(e["url"])}" rel="noopener">{escape(e["title"])}</a>{tags}'
+            f'<td class="c-ev"><a class="q-ev" href="{escape(_safe_href(e["url"]))}" rel="noopener">{escape(e["title"])}</a>{tags}'
             f'<span class="q-sub">{escape(dates)} · {escape(place)}</span></td>'
             f'<td class="c-dt">{escape(dates)}</td><td class="c-pl">{escape(place)}</td>'
             f'<td class="c-fm">{CELL_FORMATS.get(e.get("format") or "", "—")}</td><td class="c-pz">{escape(prize)}</td>'
