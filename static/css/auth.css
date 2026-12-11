@@ -25,3 +25,25 @@
 .auth-card .auth-link:hover{background:none}
 .auth-tabs button:hover:not([aria-selected=true]){background:#0c1708;border-color:#4d7a33}
 .auth-tabs button[aria-selected=true]:hover{background:#60f400}
+
+/* Responsive refinement: touch-sized controls everywhere, tighter card on phones */
+.auth-tabs button{min-height:40px}
+.auth-form .q-input{min-height:44px}
+.auth-submit{min-height:46px}
+.auth-link{min-height:40px;display:inline-flex;align-items:center;padding:0 10px}
+@media (max-width:767px){
+  .auth-form .q-input{font-size:16px}
+}
+@media (max-width:480px){
+  .auth-wrap{padding:24px 12px}
+  .auth-card{padding:22px 18px;border-radius:12px}
+  .auth-card h1{font-size:23px;margin:8px 0 6px}
+  .auth-sub{font-size:13px;margin-bottom:16px}
+  .auth-tabs{flex-wrap:wrap;margin-bottom:16px}
+  .auth-tabs button{flex:1 1 auto;text-align:center;padding:0 12px}
+  .auth-form .q-input{padding:10px 12px}
+  .auth-form label{margin-top:10px}
+  .auth-kv{grid-template-columns:1fr;gap:2px 0;margin-bottom:16px}
+  .auth-kv dt{margin-top:8px}
+  .auth-kv dt:first-child{margin-top:0}
+}

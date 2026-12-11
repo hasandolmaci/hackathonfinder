@@ -24,3 +24,37 @@
 .pf-search{margin:0 0 6px}.pf-search .q-input{width:100%;margin:0}
 .pf-foot{margin-top:28px;text-align:center}
 .pf-signedout{grid-column:1/-1;max-width:640px}.pf-signedout p{color:#cfd6cb;line-height:1.6;margin:0 0 14px}.pf-signedout a.pf-btn{text-decoration:none}
+
+/* Responsive: long titles, usernames and emails wrap instead of pushing buttons out of their rows */
+.pf-muted,.pf-main,.pf-head h1,.pf-card h2{overflow-wrap:anywhere;min-width:0}
+.pf-btns{flex-wrap:wrap;justify-content:flex-end;min-width:0}
+.pf-card-head{flex-wrap:wrap;row-gap:6px}
+.pf-card-head>h2{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.pf-card-head>:last-child{flex:0 0 auto}
+
+/* Tap targets: at least 40px tall everywhere */
+.pf-btn{min-height:40px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;line-height:1.2}
+.pf-link{min-height:40px;display:inline-flex;align-items:center;padding:0 4px;font-size:13px}
+.pf-search .q-input{min-height:44px}
+
+/* Phones */
+@media (max-width:520px){
+  .pf-wrap{padding:22px 16px 48px}
+  .pf-head h1{font-size:28px}
+  .pf-grid{margin-top:20px;gap:14px}
+  .pf-card{padding:14px 14px 6px;border-radius:10px}
+  .pf-item{flex-wrap:wrap;gap:10px;padding:12px 0}
+  /* Person rows (requests, search results, friends): name on its own line, actions full width underneath */
+  .pf-item>span.pf-main{flex:1 1 100%}
+  .pf-item>.pf-btns{flex:1 1 100%;width:100%;justify-content:stretch}
+  .pf-item>.pf-btns>.pf-btn{flex:1 1 0;min-width:0;padding:8px 10px}
+  .pf-item>.pf-btns>.pf-muted{align-self:center;margin-right:auto;padding-left:2px}
+  .pf-search .q-input{font-size:16px}
+  .pf-empty{font-size:13px;line-height:1.5}
+  .pf-foot{margin-top:22px}
+}
+@media (max-width:360px){
+  .pf-wrap{padding:20px 12px 40px}
+  .pf-card{padding:12px 12px 4px}
+  .pf-head h1{font-size:26px}
+}
