@@ -330,3 +330,9 @@
 .landing .sq-sc.hi{color:#60f400}
 .landing .soon-card .soon-footer{font:11px var(--mono,"JetBrains Mono",monospace);letter-spacing:.06em;text-transform:uppercase;color:#7d887a}
 .landing .soon-card .soon-footer:hover{color:#60f400}
+
+/* Section tags, style 05 "solid neon chip": black on green, the same treatment as the manifesto's "building" pill.
+   Covers the manifesto tag, every section eyebrow and the about tag; the hero badge keeps its own glass look. */
+.landing .section-eyebrow,.manifesto-eyebrow,.landing .about-section>.mono{display:inline-flex;align-items:center;gap:0;width:fit-content;padding:6px 11px;border:0;border-radius:7px;font-size:12px;font-weight:700;letter-spacing:.16em;line-height:1.2;color:#041200;background:linear-gradient(180deg,#8dff4a,#60f400 55%,#4fd600);box-shadow:0 0 18px #60f40059,inset 0 1px 0 #ffffff80;-webkit-backdrop-filter:none;backdrop-filter:none}
+.landing .section-eyebrow::before,.manifesto-eyebrow .badge-dot{display:none}
+@media (max-width:760px){.landing .section-eyebrow,.manifesto-eyebrow,.landing .about-section>.mono{font-size:11px;padding:5px 9px}}
