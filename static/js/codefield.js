@@ -61,12 +61,18 @@ function setup(canvas) {
     draw(0);
   }
 
+  // Performance: font changes are slow (the string is parsed every time), so sizes are rounded to whole pixels and
+  // items are drawn grouped by font, setting it only when it changes. shadowBlur is the slowest thing canvas can do,
+  // so the near items' glow is drawn once into a quarter-size canvas and stretched over the scene, which softens it.
+  const glow = mode === 'hero' ? document.createElement('canvas') : null, gctx = glow?.getContext('2d');
+  const drawn = [];
+  const fontOf = (code, px) => `${code ? 500 : 400} ${px}px "JetBrains Mono", Consolas, monospace`;
   function draw(dt) {
     ctx.clearRect(0, 0, w, h);
-    ctx.textBaseline = 'middle';
     const scale = mode === 'hero' ? 1 : .36;
     const z = Math.min(1, fly / .85), e = z * z; // fly-through amount, eased in
     const cx = w / 2, cy = h * .48;
+    drawn.length = 0;
     for (const p of items) {
       if (dt) {
         p.y -= p.speed * dt * (1 + e * 1.5);
@@ -84,21 +90,50 @@ function setup(canvas) {
       const edge = Math.min(1, (h - p.y) / 120, (p.y + 30) / 140); // fade in at the bottom, out at the top
       const a = Math.min(.95, p.alpha * scale * (1 + e * .9) * Math.max(0, edge) * calm(x, y, e));
       if (a < .01) continue;
-      ctx.globalAlpha = a;
-      ctx.font = `${p.code ? 500 : 400} ${size.toFixed(1)}px "JetBrains Mono", Consolas, monospace`;
-      ctx.fillStyle = p.color;
-      if (p.depth > .86 && mode === 'hero') { ctx.shadowColor = '#60f400'; ctx.shadowBlur = 10; } else ctx.shadowBlur = 0;
-      ctx.fillText(p.text, x, y);
+      p.dx = x; p.dy = y; p.da = a; p.px = Math.max(6, Math.round(size)); p.key = (p.code ? 1000 : 0) + p.px;
+      drawn.push(p);
     }
-    ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+    drawn.sort((a, b) => a.key - b.key);
+    if (gctx && w > 760) { // the glow layer: near items only, at quarter resolution (skipped on phones, where the
+      // full-screen blend costs more than the glow adds; near items already use the brightest greens)
+      const gw = Math.max(1, Math.round(w / 4)), gh = Math.max(1, Math.round(h / 4));
+      if (glow.width !== gw || glow.height !== gh) { glow.width = gw; glow.height = gh; }
+      gctx.setTransform(1, 0, 0, 1, 0, 0); gctx.clearRect(0, 0, gw, gh);
+      gctx.setTransform(gw / w, 0, 0, gh / h, 0, 0); gctx.textBaseline = 'middle'; gctx.fillStyle = '#60f400';
+      let font = '', any = false;
+      for (const p of drawn) {
+        if (p.depth <= .86) continue;
+        const f = fontOf(p.code, p.px);
+        if (f !== font) { gctx.font = f; font = f; }
+        gctx.globalAlpha = Math.min(1, p.da * 1.6); gctx.fillText(p.text, p.dx, p.dy); any = true;
+      }
+      if (any) {
+        ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = .6;
+        ctx.imageSmoothingEnabled = true; ctx.drawImage(glow, 0, 0, w, h);
+        ctx.globalCompositeOperation = 'source-over';
+      }
+    }
+    ctx.textBaseline = 'middle';
+    let font = '';
+    for (const p of drawn) {
+      const f = fontOf(p.code, p.px);
+      if (f !== font) { ctx.font = f; font = f; }
+      ctx.globalAlpha = p.da; ctx.fillStyle = p.color;
+      ctx.fillText(p.text, p.dx, p.dy);
+    }
+    ctx.globalAlpha = 1;
   }
 
   // Pin progress: 0 when the scene's top meets the viewport top, 1 when its bottom meets the viewport bottom.
+  // The scene's position is measured on resize only; reading it every frame would force a layout pass each frame.
   const sceneOn = () => pin && !reduce.matches && document.documentElement.classList.contains('hf-scene');
+  let pinTop = 0, pinH = 0;
+  function measurePin() { if (!pin) return; const r = pin.getBoundingClientRect(); pinTop = r.top + scrollY; pinH = r.height; }
+  if (pin) new ResizeObserver(measurePin).observe(pin);
   function progress() {
     if (!sceneOn()) return 0;
-    const r = pin.getBoundingClientRect(), d = r.height - innerHeight;
-    return d > 0 ? Math.min(1, Math.max(0, -r.top / d)) : 0;
+    const d = pinH - innerHeight;
+    return d > 0 ? Math.min(1, Math.max(0, (scrollY - pinTop) / d)) : 0;
   }
   function track() {
     const p = progress();
@@ -166,7 +201,12 @@ function setupPage(canvas) {
   const sx = p => w / 2 + p.X * (w / 2) / p.z, sy = p => h / 2 + p.Y * (h / 2) / p.z;
   const offscreen = p => { const x = sx(p), y = sy(p); return x < -360 || x > w + 60 || y < -60 || y > h + 60; };
   // The pinned hero scene covers the whole viewport until its last screen scrolls away; nothing to draw until then.
-  const covered = () => !!pin && pin.getBoundingClientRect().bottom >= innerHeight - 1;
+  // Its end is measured on resize only, so the per-frame check is plain arithmetic with no forced layout.
+  let pinEnd = 0;
+  const measurePin = () => { if (pin) { const r = pin.getBoundingClientRect(); pinEnd = r.bottom + scrollY; } };
+  if (pin) new ResizeObserver(measurePin).observe(pin);
+  measurePin();
+  const covered = () => !!pin && pinEnd - scrollY >= innerHeight - 1;
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
