@@ -16,13 +16,21 @@
 
 /* Copy */
 .hero-copy{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px}
-.hero-badge{position:relative;display:inline-flex;align-items:center;gap:calc(11 * var(--u));height:calc(43.9 * var(--u));padding:0 calc(20 * var(--u)) 0 calc(16 * var(--u));margin:calc(28 * var(--u)) 0 0;border-radius:999px;font-size:calc(15.6 * var(--u));font-weight:500;color:#bcbcbe;border:1px solid transparent;background:linear-gradient(#050904d9,#050904d9) padding-box,linear-gradient(32deg,#60f400 0%,#3fae0099 22%,#ffffff1f 55%,#ffffff12 100%) border-box;box-shadow:inset 0 0 calc(16 * var(--u)) #60f4001f,0 0 calc(24 * var(--u)) #60f40014;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.hero-badge::after{content:"";position:absolute;top:-1px;left:18%;right:18%;height:1px;background:linear-gradient(90deg,transparent,#ffffff8c,transparent)}
-.hero-badge span{color:#e8f5df;font-weight:650}
+.hero-badge{position:relative;display:inline-flex;align-items:center;gap:calc(11 * var(--u));height:calc(43.9 * var(--u));padding:0 calc(20 * var(--u)) 0 calc(16 * var(--u));margin:calc(28 * var(--u)) 0 0;border-radius:999px;font-size:calc(15.6 * var(--u));font-weight:500;color:#bcbcbe;border:0;background:#0a1407d9;box-shadow:inset 0 1px 0 #ffffff1f,inset 0 0 calc(18 * var(--u)) #60f40014,0 calc(10 * var(--u)) calc(34 * var(--u)) #60f40024;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* Outline option 01, borderless glass: no edge line; frosted dark glass, a lit top edge and a soft green glow under it */
+/* Badge 04: the source name rolls through the platforms (js/landing.js), then +N for the rest */
+.badge-text{display:inline-flex;align-items:center;gap:.42em}
+.badge-roll{display:inline-block;height:1.4em;line-height:1.4em;overflow:hidden;text-align:left}
+.badge-roll-track{display:block;transition:transform .6s cubic-bezier(.7,0,.3,1)}
+.badge-roll-track>span{display:block;height:1.4em;color:#e8f5df;font-weight:650;white-space:nowrap}
+.badge-more{color:#7fd94a;font-weight:600;opacity:0;transition:opacity .5s}
+.badge-more.on{opacity:1}
 .badge-dot{width:calc(8 * var(--u));height:calc(8 * var(--u));min-width:5px;min-height:5px;border-radius:50%;background:#60f400;box-shadow:0 0 0 calc(3 * var(--u)) #60f40026,0 0 calc(12 * var(--u)) #60f400}
 .eclipse-hero h1{margin:calc(30 * var(--u)) 0 0;font-size:calc(78.8 * var(--u));line-height:calc(81 * var(--u));font-weight:750;letter-spacing:-.035em;color:#fff}
 .hl{display:block}
-.hl-2{background:linear-gradient(100deg,#ffffff 0%,#d9ffc2 28%,#7dff2a 62%,#60f400 80%,#3fae00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.hl-2{color:#fff;padding-bottom:.06em}
+/* Only the green word carries the gradient; "hackathon" stays plain white */
+.hl-accent{background:linear-gradient(100deg,#b4ff7a 0%,#7dff2a 45%,#60f400 75%,#3fae00 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-sub{margin:calc(24 * var(--u)) 0 0;max-width:calc(760 * var(--u));font-size:calc(22.6 * var(--u));line-height:calc(36 * var(--u));letter-spacing:.031em;color:#bcbcbe;text-wrap:balance}
 .hero-sub #hero-count{color:#fff;font-weight:650;font-variant-numeric:tabular-nums}
 .hero-buttons{display:flex;gap:calc(14 * var(--u));margin-top:calc(40 * var(--u))}
@@ -50,6 +58,9 @@
 .eclipse>div{position:absolute;border-radius:50%}
 .eclipse-sphere{inset:calc(170 * var(--u));background:radial-gradient(60% 22% at 50% 1.5%,#123300 0%,#051200 45%,transparent 100%),radial-gradient(circle at 50% 30%,#030701 0%,#000 55%);box-shadow:0 0 0 calc(1.5 * var(--u)) #e1ffcadb,0 0 calc(8 * var(--u)) calc(2 * var(--u)) #c8ff9a,0 0 calc(26 * var(--u)) calc(6 * var(--u)) #60f400e6,0 0 calc(80 * var(--u)) calc(20 * var(--u)) #60f40073,0 0 calc(190 * var(--u)) calc(50 * var(--u)) #3fae0047,0 0 calc(380 * var(--u)) calc(110 * var(--u)) #1f5c0040,inset 0 calc(12 * var(--u)) calc(26 * var(--u)) calc(-8 * var(--u)) #b4ff7a8c,inset 0 calc(46 * var(--u)) calc(120 * var(--u)) calc(-24 * var(--u)) #60f40033}
 .eclipse-rays{inset:0;background:repeating-conic-gradient(from 0deg,#60f40000 0deg,#60f4002e .88deg,#60f40000 2.05deg,#7dff2a14 3.33deg,#60f40000 4.5deg);-webkit-mask-image:radial-gradient(closest-side,transparent 83%,#000 85.5%,#0008 91%,transparent 99%);mask-image:radial-gradient(closest-side,transparent 83%,#000 85.5%,#0008 91%,transparent 99%)}
+/* Hollow continent outlines over the sphere, drawn by js/globe.js on the visible cap only */
+.eclipse-globe{position:absolute;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.eclipse-globe.on{opacity:1}
 .eclipse-haze{left:12%;right:12%;top:calc(-120 * var(--u));height:calc(620 * var(--u));border-radius:50%;background:radial-gradient(ellipse 50% 45% at 50% 62%,#60f40026 0%,#3fae0012 45%,transparent 72%)}
 /* Performance: the eclipse is static. It used to breathe (a filter animation on the sphere) and its rays turned once
    every 140 s with a blur filter and a mask; both forced the browser to repaint or re-filter a huge layer every frame
@@ -179,7 +190,8 @@
 /* ==== Below the hero: the same code-field world, dark glass, hero typography ==== */
 .landing .codefield-ambient{z-index:0}
 .landing main>section:not(.eclipse-hero),.landing main>.browse-links,.landing .site-footer{position:relative;z-index:1}
-.landing .accent{background:linear-gradient(100deg,#ffffff 0%,#d9ffc2 25%,#7dff2a 65%,#60f400 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Green words only: the gradient stays inside greens; the words around it are plain white */
+.landing .accent{background:linear-gradient(100deg,#b4ff7a 0%,#7dff2a 50%,#60f400 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .landing .section-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.18em;color:#9fdc78}
 .landing .section-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:#60f400;box-shadow:0 0 10px #60f400}
 .section-title,.landing .overview-title,.landing .source-section .section-title{font-size:clamp(32px,4vw,58px);line-height:1.04;letter-spacing:-.035em;font-weight:750;color:#fff;margin:16px 0 0;text-wrap:balance}
@@ -203,7 +215,36 @@
 .how-section{max-width:1240px;margin:0 auto;padding:clamp(70px,8vw,120px) 0}
 .how-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .how-step{position:relative;display:flex;flex-direction:column;padding:30px 28px 28px;border-radius:22px;border:1px solid #60f40026;background:linear-gradient(180deg,#60f40010,#ffffff03 50%),#030602e6;box-shadow:inset 0 1px 0 #ffffff10}
-.how-step svg{width:30px;height:30px;color:#7dff2a;margin:18px 0 22px}
+/* How it works, variant D: each card shows its step happening above the copy */
+.how-step{padding:0;overflow:hidden}
+.step-art{display:flex;align-items:center;justify-content:center;height:184px;padding:0 24px;border-bottom:1px solid #1c2a15}
+.step-body{display:flex;flex-direction:column;flex:1;padding:24px 26px 28px}
+.step-body .step-num{margin-bottom:10px}
+.art-merge{display:flex;align-items:center;gap:22px}
+.art-chips{display:flex;flex-direction:column;align-items:center;gap:8px}
+.art-chips span{padding:5px 10px;border-radius:999px;border:1px solid #2c4320;background:#070d05;font-size:12px;color:#a9b8a2}
+.art-chips span:nth-child(1){transform:translateX(-18px)}.art-chips span:nth-child(2){transform:translateX(14px)}.art-chips span:nth-child(3){transform:translateX(-6px)}.art-chips span:nth-child(4){transform:translateX(20px)}
+.art-arrow{width:40px;height:12px;fill:none;stroke:#60f400;stroke-width:1.6}
+.art-entry{padding:8px 14px;border-radius:10px;background:#13290a;border:1px solid #60f40066;font-size:13px;font-weight:600;color:#b4ff7a}
+.art-score{position:relative;width:132px;height:132px}
+.art-score svg{width:132px;height:132px;transform:rotate(-90deg)}
+.ring-bg,.ring-fill{fill:none;stroke-width:9}.ring-bg{stroke:#1c2a15}
+.ring-fill{stroke:#60f400;stroke-linecap:round;stroke-dasharray:273 314;filter:drop-shadow(0 0 6px #60f400)}
+.art-score-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.art-score-num b{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1;color:#fff}
+.art-score-num span{font-size:9px;letter-spacing:.16em;color:#9fdc78}
+.art-map{position:relative;width:100%;height:132px;border-radius:12px;overflow:hidden;background-color:#030602;background-image:linear-gradient(#1c2a1566 1px,transparent 1px),linear-gradient(90deg,#1c2a1566 1px,transparent 1px);background-size:22px 22px}
+.art-map i{position:absolute;left:50%;top:50%;border-radius:50%}
+.art-map .ring-out{width:110px;height:110px;margin:-55px;border:1px dashed #60f40066}
+.art-map .ring-in,.art-map .ping{width:56px;height:56px;margin:-28px;border:1px solid #60f40066}.art-map .ring-in{background:#60f4001a}
+.art-map .spot{width:6px;height:6px;margin:0;background:#7dff2a}.art-map .s1{left:30%;top:30%}.art-map .s2{left:66%;top:62%}.art-map .s3{left:80%;top:22%;background:#2c4320}
+.art-pin{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-80%);color:#b4ff7a}
+@media (prefers-reduced-motion:no-preference){
+  .art-map .ping{animation:art-ping 2.6s ease-out infinite}
+  @supports (animation-timeline:view()){.ring-fill{animation:ring-fill linear both;animation-timeline:view();animation-range:entry 20% cover 45%}}
+}
+@keyframes art-ping{from{transform:scale(1);opacity:1}to{transform:scale(2.2);opacity:0}}
+@keyframes ring-fill{from{stroke-dasharray:0 314}}
 .step-num{color:#8fc76c;font-size:11px;letter-spacing:.18em}
 .how-step h3{margin:0 0 10px;font-size:22px;font-weight:700;letter-spacing:-.02em;color:#fff}
 .how-step p{margin:0;color:#bcc4b8;font-size:15px;line-height:1.65}
@@ -239,7 +280,7 @@
 @media (max-width:860px){.how-steps{grid-template-columns:1fr}}
 @media (max-width:760px){
   .how-section{margin:0 22px;padding:60px 0}
-  .how-step{padding:24px 22px}
+  .step-body{padding:22px 22px 24px}
   .landing .interest-panel,.landing .topic-strip{margin-left:22px;margin-right:22px;padding:28px 20px}
   .landing .source-section{margin:0 22px}
   .landing .about-section .pill-button{flex:1 1 220px}
@@ -289,3 +330,9 @@
 .landing .sq-sc.hi{color:#60f400}
 .landing .soon-card .soon-footer{font:11px var(--mono,"JetBrains Mono",monospace);letter-spacing:.06em;text-transform:uppercase;color:#7d887a}
 .landing .soon-card .soon-footer:hover{color:#60f400}
+
+/* Section tags, style 05 "solid neon chip" set in Unbounded (font option 09): black on green, the same treatment as the manifesto's "building" pill.
+   Covers the manifesto tag, every section eyebrow and the about tag; the hero badge keeps its own glass look. */
+.landing .section-eyebrow,.manifesto-eyebrow,.landing .about-section>.mono{display:inline-flex;align-items:center;gap:0;width:fit-content;padding:6px 11px;border:0;border-radius:7px;font-family:Unbounded,Inter,system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:.14em;line-height:1.2;color:#041200;background:linear-gradient(180deg,#8dff4a,#60f400 55%,#4fd600);box-shadow:0 0 18px #60f40059,inset 0 1px 0 #ffffff80;-webkit-backdrop-filter:none;backdrop-filter:none}
+.landing .section-eyebrow::before,.manifesto-eyebrow .badge-dot{display:none}
+@media (max-width:760px){.landing .section-eyebrow,.manifesto-eyebrow,.landing .about-section>.mono{font-size:10px;padding:5px 9px}}

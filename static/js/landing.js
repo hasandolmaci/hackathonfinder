@@ -5,6 +5,15 @@ const $=id=>document.getElementById(id);let events=[],forYou=[],selectedFormat='
 preserveMockLinks();
 if(isMock)$('hero-search')?.insertAdjacentHTML('beforeend','<input type="hidden" name="mock" value="1">');
 $('platforms').innerHTML=sourceInfo.map(s=>`<span class="platform">${favicon(s.id)}${esc(s.name)}</span>`).join('');
+// Hero badge: the source name rolls through the bigger platforms every 2.4 s. The last row repeats the first,
+// so after it the track jumps back to the top without a transition. Reduced motion keeps the first name.
+(function rollSources(){const track=$('badge-roll');if(!track)return;const pick=['devpost','mlh','devfolio','luma','ethglobal','kaggle','devfolio'];
+const names=[...new Set(pick.map(id=>sourceInfo.find(s=>s.id===id)?.name).filter(Boolean))];if(names.length<2)return;
+track.innerHTML=[...names,names[0]].map(n=>`<span>${esc(n)}</span>`).join('');
+const roll=track.parentElement;roll.style.width=`${Math.max(...[...track.children].map(c=>c.scrollWidth))}px`;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;let i=0;
+setInterval(()=>{if(document.hidden)return;i++;track.style.transition='';track.style.transform=`translateY(${-1.4*i}em)`;
+if(i===names.length)setTimeout(()=>{track.style.transition='none';track.style.transform='translateY(0)';i=0;},700);},2400);})();
 function animateCount(value){if(value===lastCount)return;const from=lastCount||0;lastCount=value;if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('hero-count').textContent=number(value);return;}const start=performance.now();function frame(time){const progress=Math.min((time-start)/900,1);$('hero-count').textContent=number(Math.round(from+(value-from)*(1-(1-progress)**3)));if(progress<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}
 // Statistic tiles count up from zero the first time they scroll into view.
 const seen=new WeakSet(),pending=new Map(),statIO='IntersectionObserver' in window?new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){seen.add(e.target);statIO.unobserve(e.target);if(pending.has(e.target)){runCount(e.target,pending.get(e.target));pending.delete(e.target);}}},{threshold:.6}):null;
@@ -26,11 +35,10 @@ const regionChips=r=>{const nl=r?.countries?.find(c=>c.code==='NL'),list=r?Objec
 regionChips(null);api('/api/regions?kinds=hackathon&days=all').then(regionChips).catch(()=>{});
 renderInterests();
 document.querySelectorAll('[data-format]').forEach(button=>button.addEventListener('click',()=>{selectedFormat=button.dataset.format;document.querySelectorAll('[data-format]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});renderSoon();}));
-async function load(){try{const [stats,result]=await Promise.all([api('/api/stats'),api('/api/hackathons?days=all&kinds=hackathon&sort=start&order=asc&per_page=500')]);events=result.events;animateCount(stats.total);for(const [id,value] of Object.entries({'source-pill':stats.sources,'total-count':stats.total}))$(id).textContent=number(value);for(const [id,value] of Object.entries({'stat-open':stats.open_now,'stat-soon':stats.start_48h,'stat-new':stats.new_this_week,'stat-sources':stats.sources}))countUp($(id),value);document.querySelectorAll('[data-stat=sources-inline]').forEach(n=>n.textContent=number(stats.sources));await loadForYou();renderSoon();$('landing-status').textContent=stats.updated_at?`Updated ${timeAgo(stats.updated_at)} · All times in your timezone`:'No data updates yet.';}catch(error){$('landing-status').textContent='Data is temporarily unavailable. Please try again shortly.';if(!events.length)$('soon-events').innerHTML='<div class="empty-state"><h2>Taking a moment to connect.</h2><p>Please reload to try loading opportunities again.</p></div>';}}
+async function load(){try{const [stats,result]=await Promise.all([api('/api/stats'),api('/api/hackathons?days=all&kinds=hackathon&sort=start&order=asc&per_page=500')]);events=result.events;animateCount(stats.total);for(const [id,value] of Object.entries({'source-pill':stats.sources,'total-count':stats.total}))$(id).textContent=number(value);if(stats.sources>1){$('badge-more').textContent=`+${number(stats.sources-1)}`;$('badge-more').classList.add('on');}for(const [id,value] of Object.entries({'stat-open':stats.open_now,'stat-soon':stats.start_48h,'stat-new':stats.new_this_week,'stat-sources':stats.sources}))countUp($(id),value);document.querySelectorAll('[data-stat=sources-inline]').forEach(n=>n.textContent=number(stats.sources));await loadForYou();renderSoon();$('landing-status').textContent=stats.updated_at?`Updated ${timeAgo(stats.updated_at)} · All times in your timezone`:'No data updates yet.';}catch(error){$('landing-status').textContent='Data is temporarily unavailable. Please try again shortly.';if(!events.length)$('soon-events').innerHTML='<div class="empty-state"><h2>Taking a moment to connect.</h2><p>Please reload to try loading opportunities again.</p></div>';}}
 load();
 
 const place=savedLocation();
-if(place)api(`/api/hackathons?${new URLSearchParams({lat:place.lat,lon:place.lon,radius_km:100,sort:'distance',kinds:'hackathon',per_page:1})}`).then(r=>{$('near-link').textContent=`Near me · ${number(r.total)} within 100 km`;}).catch(()=>{});
 
 // Scroll reveals for browsers without CSS scroll-driven animations (html.rv-io is set in <head>).
 document.querySelector('main>.browse-links')?.classList.add('rv');
