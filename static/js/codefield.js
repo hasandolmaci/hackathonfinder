@@ -1,7 +1,10 @@
 // Floating binary digits and code snippets in neon green, drawn on a <canvas data-codefield>.
 // data-codefield="hero": animated (drifts upward), dims behind the headline, pauses when off screen or the tab is hidden.
 //   Inside a [data-pin] scroll scene it also flies forward as the pin scrolls: items part outward past the camera.
-// data-codefield="ambient": one quiet static frame (the landing page's backdrop below the hero), redrawn only on resize.
+// data-codefield="ambient": the landing page's fixed backdrop below the hero. With the scroll scene on (html.hf-scene)
+//   it keeps the hero's fly-through going for the whole page: scrolling moves a camera through the field (down is
+//   forward, up is back), the field brightens while it moves and drifts slowly when idle. Elsewhere it is one quiet
+//   static frame, redrawn only on resize.
 // prefers-reduced-motion: every canvas gets a single static frame, no animation and no fly-through.
 const GREENS = ['#60f400', '#7dff2a', '#3fae00', '#2f8a00', '#b4ff7a'];
 const SNIPPETS = ['git push origin main', 'npm run dev', 'const team = [you];', 'if (idea) ship();', 'await deploy();',
@@ -139,4 +142,108 @@ function setup(canvas) {
   update();
 }
 
-document.querySelectorAll('canvas[data-codefield]').forEach(setup);
+// Whole-page fly-through for the fixed ambient canvas. Each item sits at a depth z (ZMIN near .. ZFAR far) and is
+// projected from the screen centre, so lowering z spreads it outward and grows it, like moving forward through it.
+function setupPage(canvas) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const pin = document.querySelector('[data-pin]');
+  const ZMIN = .12, ZFAR = 1;
+  let w = 0, h = 0, dpr = 1, items = [], raf = 0, running = false, prev = 0, last = 0;
+  let lastY = scrollY, owed = 0, speed = 0, blank = false;
+
+  function make(z, fromEdge) {
+    const code = Math.random() < .26;
+    let X = rand(-1.15, 1.15), Y = rand(-1.15, 1.15);
+    if (fromEdge) { const a = rand(0, Math.PI * 2); X = Math.cos(a) * 1.1 * z; Y = Math.sin(a) * 1.1 * z; } // just off screen
+    return {
+      code, text: code ? pick(SNIPPETS) : bits(), X, Y, z,
+      base: code ? rand(10, 12.5) : rand(11, 16), color: pick(GREENS),
+      alpha: (code ? .1 : .08) + Math.random() * (code ? .22 : .24),
+      flip: rand(.4, 2.5), fresh: 0,
+    };
+  }
+  const sx = p => w / 2 + p.X * (w / 2) / p.z, sy = p => h / 2 + p.Y * (h / 2) / p.z;
+  const offscreen = p => { const x = sx(p), y = sy(p); return x < -360 || x > w + 60 || y < -60 || y > h + 60; };
+  // The pinned hero scene covers the whole viewport until its last screen scrolls away; nothing to draw until then.
+  const covered = () => !!pin && pin.getBoundingClientRect().bottom >= innerHeight - 1;
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    w = Math.max(1, rect.width); h = Math.max(1, rect.height);
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.round(Math.min(150, (w * h) / 13000));
+    items = Array.from({length: count}, () => Object.assign(make(rand(ZMIN + .1, ZFAR)), {fresh: 1}));
+    blank = false;
+    draw();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    ctx.textBaseline = 'middle';
+    const glow = Math.min(.5, speed * .9); // brighter while the camera moves
+    for (const p of items) {
+      const x = sx(p), y = sy(p);
+      if (x < -360 || x > w + 40 || y < -40 || y > h + 40) continue;
+      const far = Math.min(1, (ZFAR - p.z) / .22), near = Math.min(1, (p.z - ZMIN) / .1); // fade in far, out at the camera
+      const a = Math.min(.9, p.alpha * (.42 + glow) * Math.max(0, far) * Math.max(0, near) * p.fresh);
+      if (a < .01) continue;
+      const size = Math.min(56, p.base * Math.pow(.55 / p.z, .85));
+      ctx.globalAlpha = a;
+      ctx.font = `${p.code ? 500 : 400} ${size.toFixed(1)}px "JetBrains Mono", Consolas, monospace`;
+      ctx.fillStyle = p.color;
+      ctx.fillText(p.text, x, y);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function frame(time) {
+    raf = 0;
+    if (!running) return;
+    const dt = prev ? Math.min(.1, (time - prev) / 1000) : 0;
+    prev = time;
+    const y = scrollY, dy = y - lastY;
+    lastY = y;
+    const hidden = covered();
+    // Scrolling one screen moves the camera about .4 of the field's depth; a jump (anchor link) is capped.
+    owed = hidden ? 0 : Math.max(-1.2, Math.min(1.2, owed + dy / (h * 2.4)));
+    const take = dt ? owed * (1 - Math.pow(.002, dt)) : 0; // ease the travel in over a few frames
+    owed -= take;
+    const move = take + dt * .01; // plus a slow forward drift
+    speed += ((dt ? Math.abs(take) / dt : 0) - speed) * Math.min(1, dt * 6);
+    for (const p of items) {
+      p.z -= move;
+      p.fresh = Math.min(1, p.fresh + dt * 1.6);
+      if (!p.code && (p.flip -= dt) < 0) { p.text = bits(); p.flip = rand(.6, 3); }
+      if (p.z < ZMIN || (move > 0 && offscreen(p))) Object.assign(p, make(rand(.85, ZFAR)));
+      else if (p.z > ZFAR + .05) Object.assign(p, make(rand(.35, .6), true));
+    }
+    if (hidden) {
+      if (!blank) { ctx.clearRect(0, 0, w, h); blank = true; }
+    } else if (Math.abs(take) > .0004 || !last || time - last >= 33) { // every frame while moving, ~30 fps idle
+      blank = false;
+      draw();
+      last = time;
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function update() {
+    const animate = !reduce.matches && !document.hidden;
+    if (animate && !running) { running = true; prev = 0; last = 0; lastY = scrollY; owed = 0; raf = requestAnimationFrame(frame); }
+    else if (!animate && running) { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+  }
+
+  let timer = 0;
+  new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(resize, 120); }).observe(canvas);
+  document.addEventListener('visibilitychange', update);
+  reduce.addEventListener?.('change', update);
+  resize();
+  (document.fonts?.ready || Promise.resolve()).then(() => { if (!covered()) draw(); });
+  update();
+}
+
+const pageScroll = () => !reduce.matches && document.documentElement.classList.contains('hf-scene');
+document.querySelectorAll('canvas[data-codefield]').forEach(c =>
+  (c.dataset.codefield === 'ambient' && pageScroll() ? setupPage : setup)(c));

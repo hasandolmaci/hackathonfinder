@@ -244,10 +244,14 @@
 
 /* ==== Scroll reveals: fade + rise + slight scale, children staggered ==== */
 @keyframes rv-in{from{opacity:0;transform:translateY(46px) scale(.97)}to{opacity:1;transform:none}}
+/* ...and lift away as they leave past the top, like the hero copy. Fill is forwards only, so before its range it has no
+   effect and rv-in governs. The range starts at exit 45%: a block taller than the screen only fades once its bottom
+   edge is in the top half, so text still being read is never dimmed. */
+@keyframes rv-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-64px) scale(.96)}}
 .rv-kids>:nth-child(2){--k:1}.rv-kids>:nth-child(3){--k:2}.rv-kids>:nth-child(4){--k:3}.rv-kids>:nth-child(5){--k:4}.rv-kids>:nth-child(6){--k:5}.rv-kids>:nth-child(n+7){--k:6}
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
-    .rv,.rv-kids>*{animation:rv-in linear both;animation-timeline:view();animation-range:entry calc(var(--k,0) * 5%) entry calc(60% + var(--k,0) * 5%)}
+    .rv,.rv-kids>*{animation:rv-in linear both,rv-out linear forwards;animation-timeline:view(),view();animation-range:entry calc(var(--k,0) * 5%) entry calc(60% + var(--k,0) * 5%),exit 45% exit 100%}
   }
 }
 @media (prefers-reduced-motion:no-preference){
