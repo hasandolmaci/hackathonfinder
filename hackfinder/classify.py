@@ -48,6 +48,15 @@ def classify(event: Event, source_meta: dict) -> Event:
         }
         event.tags = [tag for tag, pattern in rules.items() if re.search(pattern, text)]
     title = _text(event.title)
+    # Create With city pages include general events. The shared JSON-LD parser
+    # supplies a generic kind, even for social events. Recheck stored rows too.
+    if event.source == "createwith" and event.classified_by == "source" and event.kind == "hackathon":
+        event.kind = "unknown"
+        source_meta = {**source_meta, "default_kind": "mixed"}
+    if (event.source in {"createwith", "meetup"} and
+            re.search(r"\b(coffee club|(?:holiday|christmas|launch|after) party)\b", title) and
+            not re.search(r"\b(hackathon|buildathon|datathon|game jam|build night|ctf)\b", title)):
+        return event.model_copy(update=dict(kind="meetup", confidence=0.9, classified_by="keyword"))
     pre = re.search(PRE_EVENT, title)
     if event.classified_by == "source" and event.kind != "unknown":
         if pre and re.search(PRE_STRONG, title):

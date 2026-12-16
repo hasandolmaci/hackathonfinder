@@ -27,24 +27,6 @@ ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "static"
 
 
-def _supabase() -> tuple[str, str]:
-    """Supabase project URL and publishable key for browser sign-in. Both are public by design.
-    On Vercel they are environment variables; locally they may sit in .env.local (only these two
-    keys are read from it, so a local run never switches to the production DATABASE_URL)."""
-    values = {k: os.getenv(k, "") for k in ("SUPABASE_URL", "SUPABASE_ANON_KEY")}
-    local = ROOT / ".env.local"
-    if not all(values.values()) and local.exists():
-        for line in local.read_text(encoding="utf-8-sig").splitlines():
-            key, _, value = line.partition("=")
-            if key.strip() in values and not values[key.strip()]:
-                values[key.strip()] = value.strip().strip('"').strip("'")
-    url = values["SUPABASE_URL"].rstrip("/")
-    if not url.startswith("https://") or "\n" in url or " " in url:
-        url = ""
-    return url, values["SUPABASE_ANON_KEY"]
-
-
-SUPABASE_URL, SUPABASE_KEY = _supabase()
 CACHE_SECONDS = float(os.getenv("HF_API_CACHE_SECONDS", "30"))
 CDN_CACHE = "public, s-maxage=60, stale-while-revalidate=300"
 HIDDEN_KINDS = {"other", "unknown"}
@@ -199,9 +181,29 @@ def _foryou(row: dict, interests: tuple) -> float:
 def _listing(kinds: tuple, format: str | None, q: str, days: str, sort: str, order: str,
              page: int, per_page: int, min_score=None, lat=None, lon=None, radius_km=100,
              categories: tuple = (), types: tuple = (), interests: tuple = (),
-             regions: tuple = (), countries: tuple = (), brands: tuple = ()) -> dict:
+             regions: tuple = (), countries: tuple = (), brands: tuple = (),
+             source=None, min_prize=None, phase=None, month=None) -> dict:
     now = utcnow()
     where, params = _upcoming_where(now, list(kinds))
+    if source:
+        where += " AND source = ?"
+        params.append(source)
+    if min_prize is not None:
+        where += " AND prize_usd >= ?"
+        params.append(min_prize)
+    if phase == "upcoming":
+        where += " AND start_at >= ?"
+        params.append(_iso(now))
+    elif phase == "running":
+        where += " AND start_at <= ? AND end_at >= ?"
+        params.extend([_iso(now), _iso(now)])
+    elif phase == "closing":
+        where += " AND deadline_at BETWEEN ? AND ?"
+        params.extend([_iso(now), _iso(now + timedelta(days=7))])
+    if month:
+        # Dates are stored as ISO timestamps in UTC. Exclude unknown starts from the calendar.
+        where += " AND substr(start_at, 1, 7) = ?"
+        params.append(month)
     if brands:  # any of the chosen sponsors
         where += " AND (" + " OR ".join(_has("sponsors", b) for b in brands) + ")"
     if categories:
@@ -257,8 +259,8 @@ def _listing(kinds: tuple, format: str | None, q: str, days: str, sort: str, ord
     elif sort in {"distance", "foryou"}:
         order_by, order_params = "key", []
     else:
-        column = {"prize": "prize_usd", "participants": "participants", "score": "score", "new": "first_seen"}[sort]
-        order_by = f"({column} IS NULL), {column} {direction}, start_at ASC, key"
+        column = {"source": "source", "format": "format", "deadline": "deadline_at", "title": "LOWER(title)", "prize": "prize_usd", "participants": "participants", "score": "score", "new": "first_seen"}[sort]
+        order_by = f"({column} IS NULL), {column} {direction}, (start_at IS NULL), start_at ASC, key"
         order_params = []
     with db.connect() as conn:
         total = int(conn.fetchone(f"SELECT COUNT(*) AS n FROM events WHERE {where}", params)["n"])
@@ -309,7 +311,7 @@ def _listing(kinds: tuple, format: str | None, q: str, days: str, sort: str, ord
 def hackathons(response: Response, kinds: str = "hackathon",
                format: str | None = Query(None, pattern="^(online|in-person|hybrid)$"),
                q: str = "", days: str = Query("all", pattern="^(7|30|all)$"),
-               sort: str | None = Query(None, pattern="^(start|prize|participants|score|new|distance|foryou)$"),
+               sort: str | None = Query(None, pattern="^(start|source|format|deadline|title|prize|participants|score|new|distance|foryou)$"),
                order: str | None = Query(None, pattern="^(asc|desc)$"),
                page: int = Query(1, ge=1), per_page: int = Query(100, ge=1, le=500),
                min_score: int | None = Query(None, ge=0, le=100),
@@ -317,7 +319,11 @@ def hackathons(response: Response, kinds: str = "hackathon",
                lon: float | None = Query(None, ge=-180, le=180),
                radius_km: float = Query(100, gt=0, le=2000),
                categories: str = "", types: str = "", interests: str = "",
-               region: str = "", country: str = "", sponsors: str = ""):
+               region: str = "", country: str = "", sponsors: str = "",
+               source: str | None = Query(None, pattern="^[a-z0-9_-]{1,80}$"),
+               min_prize: int | None = Query(None, ge=0, le=1000000000),
+               phase: str | None = Query(None, pattern="^(upcoming|running|closing)$"),
+               month: str | None = Query(None, pattern=r"^[1-9][0-9]{3}-(0[1-9]|1[0-2])$")):
     response.headers["Cache-Control"] = CDN_CACHE
     if (lat is None) != (lon is None) or (sort == "distance" and lat is None):
         raise HTTPException(422, "Distance search requires both lat and lon")
@@ -328,9 +334,9 @@ def hackathons(response: Response, kinds: str = "hackathon",
     regs, brands = _ids(region, REGIONS), _ids(sponsors, SPONSORS)
     codes = tuple(sorted({c.strip().upper() for c in country.split(",") if c.strip().upper() in COUNTRIES}))
     key = ("hackathons", selected, format, q, days, sort, order, page, per_page, min_score, lat, lon, radius_km,
-           cats, kinds_on, likes if sort == "foryou" else (), regs, codes, brands)
+           cats, kinds_on, likes if sort == "foryou" else (), regs, codes, brands, source, min_prize, phase, month)
     return _cached(key, lambda: _listing(selected, format, q, days, sort, order, page, per_page, min_score, lat, lon,
-                                         radius_km, cats, kinds_on, likes, regs, codes, brands))
+                                         radius_km, cats, kinds_on, likes, regs, codes, brands, source, min_prize, phase, month))
 
 
 def _category_counts(kinds: tuple, days: str) -> dict:
@@ -482,7 +488,7 @@ def _directory(request: Request, slug: str | None, page: int) -> HTMLResponse:
     canonical = base + path + (f"?page={page}" if page > 1 else "")
     html = seo.with_head(_page("hackathons"), seo.head(title, text, canonical, ld + preset,
                                                        noindex=bool(slug) and total < seo.MIN_EVENTS))
-    h1 = escape(heading) if slug else "Hackathon queue"
+    h1 = escape(heading) if slug else "Hackathon database"
     html = html.replace('<h1>Hackathon queue</h1><p class="q-intro">Upcoming hackathons, game jams and CTFs from every source, in one list.</p>',
                         f'<h1>{h1}</h1><p class="q-intro">{escape(text)}</p>')
     html = html.replace('<tbody id="events-body"></tbody>', f'<tbody id="events-body">{seo.rows(events, _source_names())}</tbody>')
@@ -492,19 +498,20 @@ def _directory(request: Request, slug: str | None, page: int) -> HTMLResponse:
     return _html(html)
 
 
-@app.get("/")
+@app.get("/about")
 def landing(request: Request):
     base = seo.site_url(str(request.base_url))
-    ld = seo.json_ld({"@context": "https://schema.org", "@type": "WebSite", "name": seo.SITE_NAME, "url": base + "/",
+    ld = seo.json_ld({"@context": "https://schema.org", "@type": "WebSite", "name": seo.SITE_NAME, "url": base + "/about",
                       "description": seo.TAGLINE})
     html = seo.with_head(_page("index"), seo.head(
         f"{seo.SITE_NAME}: {seo.TAGLINE}",
         "Hackfinder lists upcoming hackathons, game jams and buildathons worldwide, online and near you, "
-        "with filters for country, topic and sponsor and an open score for every event.", base + "/", ld))
+        "with filters for country, topic and sponsor and an open score for every event.", base + "/about", ld))
     html = html.replace("</main>", seo.browse_links(_landing_counts()) + "</main>", 1)
     return _html(html)
 
 
+@app.get("/")
 @app.get("/hackathons")
 def listing(request: Request, page: int = Query(1, ge=1, le=1000)):
     return _directory(request, None, page)
@@ -544,7 +551,7 @@ _STATIC_PAGES = {"index.html": "/", "hackathons.html": "/hackathons", "near.html
 _CSP = ("default-src 'self'; img-src 'self' https://www.google.com https://*.gstatic.com data:; "
         "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com; "
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://*.gstatic.com; "
-        f"connect-src 'self' https://vitals.vercel-insights.com{' ' + SUPABASE_URL if SUPABASE_URL else ''}; object-src 'none'; "
+        "connect-src 'self' https://vitals.vercel-insights.com; object-src 'none'; "
         "base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
 _SECURITY_HEADERS = {
     "Content-Security-Policy": _CSP,
@@ -601,23 +608,12 @@ def near(request: Request):
         base + "/near")))
 
 
-@app.get("/api/auth-config")
-def auth_config(response: Response):
-    """Public sign-in settings for the browser (the publishable key is meant to be public)."""
-    response.headers["Cache-Control"] = "public, max-age=300"
-    return {"url": SUPABASE_URL or None, "key": SUPABASE_KEY or None}
-
-
 @app.get("/signin")
-def signin_page():
-    """Sign in / create account screen (Supabase Auth in the browser); noindex."""
-    return _html(_page("signin"))
-
-
+@app.get("/signup")
 @app.get("/profile")
-def profile_page():
-    """Saved hackathons and friends of the signed-in person (Supabase in the browser); noindex."""
-    return _html(_page("profile"))
+def former_account_page():
+    """Keep old bookmarks useful while the site runs without accounts."""
+    return RedirectResponse("/hackathons", status_code=307)
 
 
 @app.get("/methodology")

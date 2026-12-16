@@ -1,6 +1,6 @@
 # Hackfinder
 
-Hackfinder is a free hackathon finder that collects listings from **91 sources**: hackathon platforms (Devpost, Devfolio, Unstop, MLH, DoraHacks, ...), general event sites (Luma, Meetup, Eventbrite), country hackathon sites (UK, US, Germany, India, ...) and organizer/university sites. It needs no login: "Upcoming hackathons" opens the list directly.
+Hackfinder is a free hackathon finder that collects listings from **109 registered sources**: hackathon platforms (Devpost, Devfolio, Unstop, MLH, DoraHacks, ...), general event sites (Luma, Meetup, Eventbrite), country hackathon sites (UK, US, Germany, India, ...) and organizer/university sites. It needs no login: "Upcoming hackathons" opens the list directly.
 
 Features:
 - **Hackfinder Score** (0-100): a quick rating of each event.
@@ -13,6 +13,12 @@ It runs entirely on free plans (see [DEPLOY.md](DEPLOY.md)):
 - **Database**: Neon Postgres.
 - **Crawler**: GitHub Actions on a public repository.
 
+## Discovery dashboard
+
+Open `/` or `/hackathons` for the sortable table or monthly calendar. The section menu also opens searchable topic and sponsor directories. Directory counts cover the full hackathon list. Select a directory entry to open its events, or use Back to events to resume your previous search. The calendar groups events by known UTC start date. Running events can appear earlier in the month. Switch to Table to include undated listings. Click a row for details or use Enter. Favorites, saved searches and column preferences live in the current browser. CSV fetches every matching page without sign-in. Account pages are inactive.
+
+The listing API accepts `source` (primary collector ID), `min_prize` (whole USD), `phase=upcoming|running|closing` and `month=YYYY-MM`. Closing requires a known registration deadline in the next seven days. Sort by `title`, `source`, `format` or `deadline` in addition to the existing keys. Unknown deadlines sort last.
+
 ## How data flows
 - The crawler (`python -m hackfinder.worker --pass quick|browser|full`) runs the collectors and writes to the database. The website never crawls.
 - The page loads the latest data from the database when it opens; the **Refresh** button loads it again. There is no live stream and no polling.
@@ -20,10 +26,10 @@ It runs entirely on free plans (see [DEPLOY.md](DEPLOY.md)):
 
 | Pass | Schedule (UTC) | Sources |
 |---|---|---|
-| `quick` | every 3 h at :17 | 42 fast sources: the main platforms, Luma's main searches, and NL/DE organizer sites |
-| `browser` | every 6 h at :47 | sources that need a real browser: ETHGlobal, Kaggle, itch.io, Hackathon.com, lablab, DoraHacks, Encode Club, WeMakeDevs, AI Tinkerers |
-| `full` | daily at 03:17 | every source and every scope, including Meetup, the country sites and Luma's full expansion |
-| `local` | manual | Eventbrite and Global Game Jam, from your own computer (see below) |
+| `quick` | every 3 h at :17 | 52 fast sources: the main platforms, Luma's main searches, and NL/DE organizer sites |
+| `browser` | every 6 h at :47 | 14 browser sources including ETHGlobal, Kaggle, itch.io and public social pages |
+| `full` | daily at 03:17 | 104 hosted sources including Meetup, country sites and Luma's full expansion |
+| `local` | manual | Eventbrite, Global Game Jam, Reddit, X and Threads from your own computer (see below) |
 
 The pass lists live in `PASSES` in `hackfinder/worker.py`; `full` runs every registered collector (`COLLECTOR_IDS` in `hackfinder/collectors/__init__.py`).
 
@@ -81,7 +87,7 @@ Crawl locally:
 - `store.py`: display cleanup, per-source upserts, lifecycle rules, and rebuilding the merged `events` table.
 - `worker.py`: the crawler passes.
 - `app.py`: the read-only FastAPI app. It must not import collectors or scraping libraries.
-- `static/`: landing page (`index.html`), list page (`hackathons.html`), near me (`near.html`) and sign in (`signin.html`, not connected yet). Add `?mock=1` to see the UI with sample data.
+- `static/`: dashboard (`hackathons.html`), near me (`near.html`) and the optional about page (`index.html` at `/about`). Add `?mock=1` to see the UI with sample data.
 - `.github/workflows/crawl-*.yml`: the scheduled crawls. `vercel.json`, `.vercelignore` and `pyproject.toml`: the Vercel setup.
 
 ## Tests

@@ -68,12 +68,21 @@ export async function api(path, options = {}) {
         format: u.searchParams.get('format') || '', q: u.searchParams.get('q') || ''
     };
     let matching=mockFilter(filterEvents(events,state),u.searchParams);
+    const source=u.searchParams.get('source'),month=u.searchParams.get('month'),phase=u.searchParams.get('phase');
+    if(source)matching=matching.filter(e=>e.source===source);
+    if(month)matching=matching.filter(e=>e.start?.startsWith(month));
+    if(phase==='upcoming')matching=matching.filter(e=>Date.parse(e.start)>=now);
+    if(phase==='running')matching=matching.filter(e=>Date.parse(e.start)<=now&&Date.parse(e.end)>=now);
+    if(phase==='closing')matching=matching.filter(e=>Date.parse(e.registration_deadline)>=now&&Date.parse(e.registration_deadline)<=now+168*hour);
+    if(u.searchParams.has('min_prize'))matching=matching.filter(e=>e.prize_usd!=null&&e.prize_usd>=Number(u.searchParams.get('min_prize')));
     if(u.searchParams.has('min_score'))matching=matching.filter(e=>e.score!=null&&e.score>=Number(u.searchParams.get('min_score')));
     const nearby=u.searchParams.has('lat')&&u.searchParams.has('lon');
     if(nearby)matching=matching.filter(e=>e.lat!=null&&e.lon!=null&&e.format!=='online').map(e=>({...e,distance_km:distance(Number(u.searchParams.get('lat')),Number(u.searchParams.get('lon')),e.lat,e.lon)})).filter(e=>e.distance_km<=Number(u.searchParams.get('radius_km')||100));
     const sort=u.searchParams.get('sort')||(nearby?'distance':'start');
     let all;
     if(sort==='foryou'){const mine=(u.searchParams.get('interests')||'').split(',').filter(Boolean),pts=e=>(e.score??45)+Math.min(24,12*e.categories.filter(c=>mine.includes(c)).length);all=sortEvents(matching,'start','asc').sort((a,b)=>pts(b)-pts(a));}
+    else if(['title','source','format'].includes(sort))all=matching.sort((a,b)=>a[sort].localeCompare(b[sort])*(u.searchParams.get('order')==='desc'?-1:1));
+    else if(sort==='deadline')all=sortEvents(matching.map(e=>({...e,deadline:Date.parse(e.registration_deadline)})),sort,u.searchParams.get('order'));
     else all=sortEvents(matching,sort,u.searchParams.get('order')||(['score','new'].includes(sort)?'desc':'asc'));
     const page = Math.max(1, Number(u.searchParams.get('page')) || 1);
     const per_page = Math.min(500, Math.max(1, Number(u.searchParams.get('per_page')) || 100));

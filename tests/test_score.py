@@ -298,9 +298,14 @@ def test_geo_api():
             assert client.get('/api/methodology').status_code == 404
             assert client.get('/api/hackathons?sort=new').status_code == 200
             assert client.get('/near').status_code == 200
-            assert client.get('/signin').status_code == 200
-            assert client.get('/profile').status_code == 200
-            assert set(client.get('/api/auth-config').json()) == {'url', 'key'}
+            assert client.get('/api/auth-config').status_code == 404
+            for path in ('/signin', '/signup', '/profile'):
+                redirect = client.get(path, follow_redirects=False)
+                assert redirect.status_code == 307 and redirect.headers['location'] == '/hackathons'
+            for path in ('/', '/hackathons', '/near', '/about'):
+                html = client.get(path).text
+                assert '/signin' not in html and 'account.js' not in html
+            assert 'id="events-body"' in client.get('/').text
             gone = client.get('/methodology', follow_redirects=False)
             assert gone.status_code == 301 and gone.headers['location'] == '/hackathons'
             assert set(result['events'][0]['score_detail']) == {'lenses'}

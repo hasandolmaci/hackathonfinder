@@ -1,6 +1,6 @@
 import {scoreBadge} from './score.js';
 import {api,isMock} from './mock.js';
-import {esc,safeURL,favicon,sourceInfo,formatName,sortEvents,timeUntil,number,timeAgo,preserveMockLinks,savedLocation,categoryNames,savedInterests,saveInterests,regionNames,flagEmoji} from './shared.js';
+import {esc,safeURL,favicon,sourceInfo,formatName,sortEvents,timeUntil,number,timeAgo,preserveMockLinks,savedLocation,categoryNames,savedInterests,saveInterests,regionNames,flagEmoji} from './shared.js?v=icons1';
 const $=id=>document.getElementById(id);let events=[],forYou=[],selectedFormat='',selectedSort='start',lastCount=null,interests=savedInterests(),topics=Object.keys(categoryNames),showMore=false;
 preserveMockLinks();
 if(isMock)$('hero-search')?.insertAdjacentHTML('beforeend','<input type="hidden" name="mock" value="1">');
