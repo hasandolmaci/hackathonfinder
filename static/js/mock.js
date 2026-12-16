@@ -81,7 +81,7 @@ export async function api(path, options = {}) {
     const sort=u.searchParams.get('sort')||(nearby?'distance':'start');
     let all;
     if(sort==='foryou'){const mine=(u.searchParams.get('interests')||'').split(',').filter(Boolean),pts=e=>(e.score??45)+Math.min(24,12*e.categories.filter(c=>mine.includes(c)).length);all=sortEvents(matching,'start','asc').sort((a,b)=>pts(b)-pts(a));}
-    else if(sort==='title')all=matching.sort((a,b)=>a.title.localeCompare(b.title)*(u.searchParams.get('order')==='desc'?-1:1));
+    else if(['title','source','format'].includes(sort))all=matching.sort((a,b)=>a[sort].localeCompare(b[sort])*(u.searchParams.get('order')==='desc'?-1:1));
     else if(sort==='deadline')all=sortEvents(matching.map(e=>({...e,deadline:Date.parse(e.registration_deadline)})),sort,u.searchParams.get('order'));
     else all=sortEvents(matching,sort,u.searchParams.get('order')||(['score','new'].includes(sort)?'desc':'asc'));
     const page = Math.max(1, Number(u.searchParams.get('page')) || 1);

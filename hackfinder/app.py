@@ -277,8 +277,8 @@ def _listing(kinds: tuple, format: str | None, q: str, days: str, sort: str, ord
     elif sort in {"distance", "foryou"}:
         order_by, order_params = "key", []
     else:
-        column = {"deadline": "deadline_at", "title": "LOWER(title)", "prize": "prize_usd", "participants": "participants", "score": "score", "new": "first_seen"}[sort]
-        order_by = f"({column} IS NULL), {column} {direction}, start_at ASC, key"
+        column = {"source": "source", "format": "format", "deadline": "deadline_at", "title": "LOWER(title)", "prize": "prize_usd", "participants": "participants", "score": "score", "new": "first_seen"}[sort]
+        order_by = f"({column} IS NULL), {column} {direction}, (start_at IS NULL), start_at ASC, key"
         order_params = []
     with db.connect() as conn:
         total = int(conn.fetchone(f"SELECT COUNT(*) AS n FROM events WHERE {where}", params)["n"])
@@ -329,7 +329,7 @@ def _listing(kinds: tuple, format: str | None, q: str, days: str, sort: str, ord
 def hackathons(response: Response, kinds: str = "hackathon",
                format: str | None = Query(None, pattern="^(online|in-person|hybrid)$"),
                q: str = "", days: str = Query("all", pattern="^(7|30|all)$"),
-               sort: str | None = Query(None, pattern="^(start|deadline|title|prize|participants|score|new|distance|foryou)$"),
+               sort: str | None = Query(None, pattern="^(start|source|format|deadline|title|prize|participants|score|new|distance|foryou)$"),
                order: str | None = Query(None, pattern="^(asc|desc)$"),
                page: int = Query(1, ge=1), per_page: int = Query(100, ge=1, le=500),
                min_score: int | None = Query(None, ge=0, le=100),

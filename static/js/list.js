@@ -81,9 +81,18 @@ function readState() {
           .split(',')
           .filter((c) => c in categoryNames)
       : savedInterests(),
-    sort: ['start', 'title', 'deadline', 'prize', 'participants', 'score', 'new', 'foryou'].includes(
-      p.get('sort'),
-    )
+    sort: [
+      'start',
+      'title',
+      'source',
+      'format',
+      'deadline',
+      'prize',
+      'participants',
+      'score',
+      'new',
+      'foryou',
+    ].includes(p.get('sort'))
       ? p.get('sort')
       : 'start',
     min_score: ['0', '40', '60', '80'].includes(p.get('min_score')) ? p.get('min_score') : '',
@@ -110,10 +119,7 @@ function syncControls() {
   pick('days-filter', state.days);
   pick('format-filter', state.format);
   $('search').value = state.q;
-  const fy = $('sort').querySelector('[value^="foryou"]');
-  fy.disabled = !state.interests.length;
-  fy.textContent = state.interests.length ? 'For you' : 'For you (pick interests on the home page)';
-  $('sort').value = state.sort;
+  refreshPickers();
   renderFacets();
   renderRegions();
   $('order').innerHTML =
@@ -199,11 +205,6 @@ $('search').addEventListener('input', (e) => {
   updateURL();
   clearTimeout(timer);
   timer = setTimeout(load, 300);
-});
-$('sort').addEventListener('change', (e) => {
-  state.sort = e.target.value;
-  state.order = ['start', 'deadline', 'title'].includes(state.sort) ? 'asc' : 'desc';
-  change();
 });
 $('order').addEventListener('click', () => {
   state.order = state.order === 'asc' ? 'desc' : 'asc';
@@ -587,9 +588,9 @@ const q = initQueue({
 
 const icon = (name) => `<svg class="ico" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 const columns = [
-  ['src', 'Platform', 76],
+  ['src', 'Platform', 82, 'source'],
   ['ev', 'Title', 240, 'title'],
-  ['fm', 'Format', 120],
+  ['fm', 'Format', 120, 'format'],
   ['dt', 'Start date', 143, 'start'],
   ['people', 'Participants', 120, 'participants'],
   ['pz', 'Prize pool', 138, 'prize'],
@@ -666,7 +667,7 @@ function sourceOptions() {
 const shortcuts = [...document.querySelectorAll('[data-quick]')];
 function syncDashboard() {
   sourceOptions();
-  $('range').value = state.days;
+
   $('min_prize').value = state.min_prize;
   $('phase').value = state.phase;
   $('table-view').setAttribute('aria-pressed', !state.month);
@@ -722,6 +723,7 @@ function syncDashboard() {
 }
 for (const btn of shortcuts)
   btn.onclick = () => {
+    if (section !== 'events') switchSection('events', false);
     state.types = toggle(state.types, btn.dataset.quick);
     change();
   };
@@ -742,7 +744,7 @@ for (const btn of document.querySelectorAll('[data-sort]'))
         ? state.order === 'desc'
           ? 'asc'
           : 'desc'
-        : ['title', 'start', 'deadline'].includes(key)
+        : ascendingFirst.includes(key)
           ? 'asc'
           : 'desc';
     state.sort = key;
@@ -918,11 +920,6 @@ $('detail').onclose = () =>
   document.querySelectorAll('tr[aria-current]').forEach((tr) => tr.removeAttribute('aria-current'));
 $('first').onclick = () => move(1 - page);
 $('last').onclick = () => move(Math.ceil(total / pageSize) - page);
-$('range').onchange = () => {
-  state.days = $('range').value;
-  loadFacets();
-  change();
-};
 $('done').onclick = () => q.drawer(false);
 $('filter-drawer').onclose = () => $('filters-open').setAttribute('aria-expanded', 'false');
 function nav(open) {
@@ -938,13 +935,6 @@ $('nav-open').onclick = () => nav(true);
 $('nav-shade').onclick = $('nav-close').onclick = () => nav(false);
 matchMedia('(max-width:900px)').onchange = () => nav(false);
 for (const button of shortcuts) button.addEventListener('click', () => nav(false));
-for (const button of document.querySelectorAll('[data-section]'))
-  button.onclick = () => {
-    nav(false);
-    q.drawer(true);
-    const scroller = document.querySelector('.filter-scroll');
-    scroller.scrollTop = $(button.dataset.section).parentNode.offsetTop - 12;
-  };
 $('open-saved').onclick = $('save-current').onclick = () => {
   nav(false);
   $('saved').showModal();
@@ -970,7 +960,7 @@ document.addEventListener('keydown', (e) => {
     !$('main').inert
   ) {
     e.preventDefault();
-    $('search').focus();
+    $(section === 'events' ? 'search' : 'directory-search').focus();
   }
 });
 const compact = matchMedia('(max-width:760px)');
@@ -980,6 +970,257 @@ function positionActions() {
 }
 compact.onchange = positionActions;
 positionActions();
+// Keep section, date and sort choices anchored to their triggers, even in a short viewport.
+const ascendingFirst = ['title', 'start', 'deadline', 'source', 'format'];
+const sortNames = {
+  start: 'Start date',
+  title: 'Title',
+  source: 'Platform',
+  format: 'Format',
+  participants: 'Participants',
+  prize: 'Prize pool',
+  score: 'Score',
+  deadline: 'Apply by',
+  new: 'Date added',
+};
+if (state.interests.length) sortNames.foryou = 'For you';
+const periods = {
+  all: 'All events',
+  7: 'Next 7 days',
+  30: 'Next 30 days',
+  upcoming: 'Upcoming',
+  running: 'Ongoing',
+  closing: 'Closing soon',
+};
+const sections = { events: 'Hackathons', categories: 'Topics', sponsors: 'Sponsors' };
+const heading = document.querySelector('.q-head h1');
+const initialHeading = heading.textContent;
+const sectionButton = document.createElement('button');
+sectionButton.id = 'section-picker';
+sectionButton.className = 'picker';
+heading.replaceChildren(sectionButton);
+let section = 'events';
+const periodKey = () => state.phase || state.days;
+function refreshPickers() {
+  sectionButton.textContent =
+    section === 'events' && initialHeading !== 'Hackathon database' ? initialHeading : sections[section];
+  $('range').textContent = periods[periodKey()];
+  $('range').setAttribute('aria-label', 'Date range: ' + $('range').textContent);
+  $('sort').innerHTML = icon('sort') + '<span>' + esc(sortNames[state.sort]) + '</span>';
+  $('sort').setAttribute('aria-label', 'Sort by ' + sortNames[state.sort]);
+}
+function picker(trigger, items, current, choose) {
+  const menu = document.createElement('div');
+  menu.className = 'picker-list';
+  menu.id = trigger.id + '-menu';
+  menu.popover = 'auto';
+  menu.setAttribute('role', 'menu');
+  menu.setAttribute('aria-labelledby', trigger.id);
+  document.body.append(menu);
+  trigger.setAttribute('aria-haspopup', 'menu');
+  trigger.setAttribute('aria-controls', menu.id);
+  trigger.setAttribute('aria-expanded', 'false');
+  for (const [key, label] of items) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('role', 'menuitemradio');
+    button.tabIndex = -1;
+    button.textContent = label;
+    button.value = key;
+    button.onclick = () => {
+      menu.hidePopover();
+      trigger.focus({ preventScroll: true });
+      if (key !== current() || (trigger.id === 'range' && state.days !== 'all' && state.phase)) choose(key);
+    };
+    menu.append(button);
+  }
+  function place() {
+    const r = trigger.getBoundingClientRect();
+    const below = innerHeight - r.bottom - 12,
+      above = r.top - 12;
+    const up = below < menu.scrollHeight && above > below;
+    menu.style.maxHeight = Math.max(80, up ? above : below) + 'px';
+    menu.style.left = Math.max(8, Math.min(innerWidth - menu.offsetWidth - 8, r.left)) + 'px';
+    menu.style.top = (up ? r.top - menu.offsetHeight - 5 : r.bottom + 5) + 'px';
+  }
+  const buttons = [...menu.children];
+  function show() {
+    if (menu.matches(':popover-open')) {
+      menu.hidePopover();
+      return;
+    }
+    for (const btn of buttons) btn.setAttribute('aria-checked', btn.value === current());
+    menu.showPopover();
+    place();
+    trigger.setAttribute('aria-expanded', 'true');
+    (buttons.find((b) => b.value === current()) || buttons[0]).focus({ preventScroll: true });
+  }
+  trigger.onclick = show;
+  trigger.onkeydown = (e) => {
+    if (['ArrowDown', 'ArrowUp'].includes(e.key)) {
+      e.preventDefault();
+      show();
+    }
+  };
+  menu.ontoggle = () => trigger.setAttribute('aria-expanded', menu.matches(':popover-open'));
+  menu.onkeydown = (e) => {
+    const index = buttons.indexOf(document.activeElement);
+    const target = {
+      Home: 0,
+      End: buttons.length - 1,
+      ArrowDown: (index + 1) % buttons.length,
+      ArrowUp: (index + buttons.length - 1) % buttons.length,
+    }[e.key];
+    if (target != null) {
+      e.preventDefault();
+      buttons[target].focus();
+    }
+    if (e.key === 'Tab' || e.key === 'Escape') {
+      menu.hidePopover();
+      trigger.focus({ preventScroll: true });
+    }
+  };
+  window.addEventListener('resize', () => {
+    if (menu.matches(':popover-open')) place();
+  });
+  window.addEventListener('scroll', () => {
+    if (menu.matches(':popover-open')) menu.hidePopover();
+  });
+}
+picker(
+  $('range'),
+  ['all', '7', '30', 'upcoming', 'running', 'closing'].map((k) => [k, periods[k]]),
+  periodKey,
+  (key) => {
+    state.days = ['7', '30'].includes(key) ? key : 'all';
+    state.phase = ['upcoming', 'running', 'closing'].includes(key) ? key : '';
+    if (state.month && key !== 'all') state.month = '';
+    loadFacets();
+    change();
+  },
+);
+picker(
+  $('sort'),
+  Object.entries(sortNames),
+  () => state.sort,
+  (key) => {
+    state.sort = key;
+    state.order = ascendingFirst.includes(key) ? 'asc' : 'desc';
+    change();
+  },
+);
+picker(
+  sectionButton,
+  Object.entries(sections),
+  () => section,
+  (key) => switchSection(key),
+);
+
+// These directories count all listed hackathons. The originating list stays mounted underneath.
+let directoryData = null,
+  byCount = true,
+  requestId = 0;
+function renderDirectory() {
+  if (!directoryData || section === 'events') return;
+  const term = $('directory-search').value.trim().toLowerCase();
+  const rows = directoryData[section].filter(
+    (item) => item.count > 0 && item.name.toLowerCase().includes(term),
+  );
+  rows.sort((a, b) => (byCount ? b.count - a.count : 0) || a.name.localeCompare(b.name));
+  const root = $('directory-rows');
+  root.replaceChildren();
+  for (const item of rows) {
+    const link = document.createElement('a');
+    const search = new URLSearchParams({ [section]: item.id });
+    if (isMock) search.set('mock', '1');
+    link.href = '/hackathons?' + search;
+    link.innerHTML = `<span>${icon(section === 'categories' ? 'layers' : 'building')}${esc(item.name)}</span><span>${number(item.count)}${icon('arrow')}</span>`;
+    root.append(link);
+  }
+  if (!rows.length)
+    root.textContent = term ? 'No matches. Try a shorter search.' : 'No entries for current hackathons.';
+}
+async function loadDirectory() {
+  const id = ++requestId;
+  $('directory-rows').textContent = 'Loading…';
+  try {
+    const result = await api('/api/categories?kinds=hackathon&days=all');
+    if (id !== requestId) return;
+    directoryData = result;
+    renderDirectory();
+  } catch {
+    if (id !== requestId) return;
+    const retry = document.createElement('button');
+    retry.textContent = 'Retry loading directory';
+    retry.onclick = loadDirectory;
+    $('directory-rows').replaceChildren(retry);
+  }
+}
+function switchSection(key, record = true) {
+  nav(false);
+  section = key;
+  const browsing = key === 'events';
+  $('main').classList.toggle('directory-mode', !browsing);
+  $('columns').open = false;
+  $('directory').hidden = browsing;
+  for (const btn of document.querySelectorAll('#browse,[data-section]')) {
+    if ((btn.dataset.section || 'events') === key) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
+  }
+  refreshPickers();
+  if (record && location.hash !== (browsing ? '' : '#' + key))
+    history.pushState(null, '', location.pathname + location.search + (browsing ? '' : '#' + key));
+  if (!browsing) {
+    $('directory-title').textContent = sections[key];
+    $('directory-search').value = '';
+    $('directory-search').placeholder = 'Search ' + sections[key].toLowerCase();
+    $('directory-search').setAttribute('aria-label', $('directory-search').placeholder);
+    document.querySelector('.directory-table').scrollTop = 0;
+    if (directoryData) renderDirectory();
+    else loadDirectory();
+  }
+}
+for (const button of document.querySelectorAll('[data-section]'))
+  button.onclick = () => switchSection(button.dataset.section);
+$('browse').onclick = (e) => {
+  if (!e.metaKey && !e.ctrlKey) {
+    e.preventDefault();
+    switchSection('events');
+  }
+};
+$('back-list').onclick = () => switchSection('events');
+$('directory-search').oninput = renderDirectory;
+$('dir-sort').onclick = () => {
+  byCount = !byCount;
+  $('dir-sort').textContent = byCount ? 'Most events ↓' : 'Name A–Z';
+  renderDirectory();
+};
+$('refresh').addEventListener('click', () => {
+  directoryData = null;
+  if (section !== 'events') loadDirectory();
+});
+function fromHash() {
+  const key = location.hash.slice(1);
+  switchSection(['categories', 'sponsors'].includes(key) ? key : 'events', false);
+}
+window.addEventListener('popstate', fromHash);
+fromHash();
+
+const tips = [
+  'Press / to search by city or event name.',
+  'Click a column heading twice to reverse the order.',
+  'Use Closing soon to see deadlines in the next 7 days.',
+  'Save a search to reuse your filters on this device.',
+];
+let tipIndex = 0;
+function tip(step) {
+  tipIndex = (tipIndex + step + tips.length) % tips.length;
+  $('tip-copy').textContent = tips[tipIndex];
+}
+$('tip-prev').onclick = () => tip(-1);
+$('tip-next').onclick = () => tip(1);
+tip(0);
+
 document.getElementById('ssr-pages')?.remove();
 renderSaved();
 syncControls();

@@ -15,9 +15,9 @@ It runs entirely on free plans (see [DEPLOY.md](DEPLOY.md)):
 
 ## Discovery dashboard
 
-Open `/hackathons` for the sortable table or monthly calendar. The calendar groups events by known UTC start date. Running events can appear earlier in the month. Switch to Table to include undated listings. Click a row for details or use Enter. Saved searches and column preferences live in the current browser. CSV requires sign-in and fetches every matching page.
+Open `/hackathons` for the sortable table or monthly calendar. The section menu also opens searchable topic and sponsor directories. Directory counts cover the full hackathon list. Select a directory entry to open its events, or use Back to events to resume your previous search. The calendar groups events by known UTC start date. Running events can appear earlier in the month. Switch to Table to include undated listings. Click a row for details or use Enter. Saved searches and column preferences live in the current browser. CSV requires sign-in and fetches every matching page.
 
-The listing API accepts `source` (primary collector ID), `min_prize` (whole USD), `phase=upcoming|running|closing` and `month=YYYY-MM`. Closing requires a known registration deadline in the next seven days. Sort by `title` or `deadline` in addition to the existing keys. Unknown deadlines sort last.
+The listing API accepts `source` (primary collector ID), `min_prize` (whole USD), `phase=upcoming|running|closing` and `month=YYYY-MM`. Closing requires a known registration deadline in the next seven days. Sort by `title`, `source`, `format` or `deadline` in addition to the existing keys. Unknown deadlines sort last.
 
 ## How data flows
 - The crawler (`python -m hackfinder.worker --pass quick|browser|full`) runs the collectors and writes to the database. The website never crawls.

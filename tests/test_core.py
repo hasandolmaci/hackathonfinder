@@ -259,6 +259,9 @@ def test_app():
             assert matches(phase="upcoming") == titles[:3]
             assert matches(month=future.strftime("%Y-%m"), min_prize=1000) == ["AI Build Night"]
             assert matches(sort="title", order="desc") == sorted(titles, reverse=True)
+            assert matches(sort="source", source="luma", per_page=1) == ["Ongoing Hackathon"]
+            formats = client.get("/api/hackathons", params={"sort": "format"}).json()["events"]
+            assert [e["format"] for e in formats] == sorted(e["format"] for e in formats)
             assert matches(sort="deadline", per_page=1) == ["AI Build Night"]
             for bad in [{"month": "2027-13"}, {"min_prize": -1}, {"phase": "invalid"}, {"source": "'"}]:
                 assert client.get("/api/hackathons", params=bad).status_code == 422
