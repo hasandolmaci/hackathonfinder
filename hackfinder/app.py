@@ -199,9 +199,29 @@ def _foryou(row: dict, interests: tuple) -> float:
 def _listing(kinds: tuple, format: str | None, q: str, days: str, sort: str, order: str,
              page: int, per_page: int, min_score=None, lat=None, lon=None, radius_km=100,
              categories: tuple = (), types: tuple = (), interests: tuple = (),
-             regions: tuple = (), countries: tuple = (), brands: tuple = ()) -> dict:
+             regions: tuple = (), countries: tuple = (), brands: tuple = (),
+             source=None, min_prize=None, phase=None, month=None) -> dict:
     now = utcnow()
     where, params = _upcoming_where(now, list(kinds))
+    if source:
+        where += " AND source = ?"
+        params.append(source)
+    if min_prize is not None:
+        where += " AND prize_usd >= ?"
+        params.append(min_prize)
+    if phase == "upcoming":
+        where += " AND start_at >= ?"
+        params.append(_iso(now))
+    elif phase == "running":
+        where += " AND start_at <= ? AND end_at >= ?"
+        params.extend([_iso(now), _iso(now)])
+    elif phase == "closing":
+        where += " AND deadline_at BETWEEN ? AND ?"
+        params.extend([_iso(now), _iso(now + timedelta(days=7))])
+    if month:
+        # Dates are stored as ISO timestamps in UTC. Exclude unknown starts from the calendar.
+        where += " AND substr(start_at, 1, 7) = ?"
+        params.append(month)
     if brands:  # any of the chosen sponsors
         where += " AND (" + " OR ".join(_has("sponsors", b) for b in brands) + ")"
     if categories:
@@ -257,7 +277,7 @@ def _listing(kinds: tuple, format: str | None, q: str, days: str, sort: str, ord
     elif sort in {"distance", "foryou"}:
         order_by, order_params = "key", []
     else:
-        column = {"prize": "prize_usd", "participants": "participants", "score": "score", "new": "first_seen"}[sort]
+        column = {"deadline": "deadline_at", "title": "LOWER(title)", "prize": "prize_usd", "participants": "participants", "score": "score", "new": "first_seen"}[sort]
         order_by = f"({column} IS NULL), {column} {direction}, start_at ASC, key"
         order_params = []
     with db.connect() as conn:
@@ -309,7 +329,7 @@ def _listing(kinds: tuple, format: str | None, q: str, days: str, sort: str, ord
 def hackathons(response: Response, kinds: str = "hackathon",
                format: str | None = Query(None, pattern="^(online|in-person|hybrid)$"),
                q: str = "", days: str = Query("all", pattern="^(7|30|all)$"),
-               sort: str | None = Query(None, pattern="^(start|prize|participants|score|new|distance|foryou)$"),
+               sort: str | None = Query(None, pattern="^(start|deadline|title|prize|participants|score|new|distance|foryou)$"),
                order: str | None = Query(None, pattern="^(asc|desc)$"),
                page: int = Query(1, ge=1), per_page: int = Query(100, ge=1, le=500),
                min_score: int | None = Query(None, ge=0, le=100),
@@ -317,7 +337,11 @@ def hackathons(response: Response, kinds: str = "hackathon",
                lon: float | None = Query(None, ge=-180, le=180),
                radius_km: float = Query(100, gt=0, le=2000),
                categories: str = "", types: str = "", interests: str = "",
-               region: str = "", country: str = "", sponsors: str = ""):
+               region: str = "", country: str = "", sponsors: str = "",
+               source: str | None = Query(None, pattern="^[a-z0-9_-]{1,80}$"),
+               min_prize: int | None = Query(None, ge=0, le=1000000000),
+               phase: str | None = Query(None, pattern="^(upcoming|running|closing)$"),
+               month: str | None = Query(None, pattern=r"^[1-9][0-9]{3}-(0[1-9]|1[0-2])$")):
     response.headers["Cache-Control"] = CDN_CACHE
     if (lat is None) != (lon is None) or (sort == "distance" and lat is None):
         raise HTTPException(422, "Distance search requires both lat and lon")
@@ -328,9 +352,9 @@ def hackathons(response: Response, kinds: str = "hackathon",
     regs, brands = _ids(region, REGIONS), _ids(sponsors, SPONSORS)
     codes = tuple(sorted({c.strip().upper() for c in country.split(",") if c.strip().upper() in COUNTRIES}))
     key = ("hackathons", selected, format, q, days, sort, order, page, per_page, min_score, lat, lon, radius_km,
-           cats, kinds_on, likes if sort == "foryou" else (), regs, codes, brands)
+           cats, kinds_on, likes if sort == "foryou" else (), regs, codes, brands, source, min_prize, phase, month)
     return _cached(key, lambda: _listing(selected, format, q, days, sort, order, page, per_page, min_score, lat, lon,
-                                         radius_km, cats, kinds_on, likes, regs, codes, brands))
+                                         radius_km, cats, kinds_on, likes, regs, codes, brands, source, min_prize, phase, month))
 
 
 def _category_counts(kinds: tuple, days: str) -> dict:
@@ -482,7 +506,7 @@ def _directory(request: Request, slug: str | None, page: int) -> HTMLResponse:
     canonical = base + path + (f"?page={page}" if page > 1 else "")
     html = seo.with_head(_page("hackathons"), seo.head(title, text, canonical, ld + preset,
                                                        noindex=bool(slug) and total < seo.MIN_EVENTS))
-    h1 = escape(heading) if slug else "Hackathon queue"
+    h1 = escape(heading) if slug else "Hackathon database"
     html = html.replace('<h1>Hackathon queue</h1><p class="q-intro">Upcoming hackathons, game jams and CTFs from every source, in one list.</p>',
                         f'<h1>{h1}</h1><p class="q-intro">{escape(text)}</p>')
     html = html.replace('<tbody id="events-body"></tbody>', f'<tbody id="events-body">{seo.rows(events, _source_names())}</tbody>')

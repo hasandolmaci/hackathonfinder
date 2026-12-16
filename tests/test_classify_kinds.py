@@ -14,6 +14,15 @@ def kind(title, description="", source="eventbrite", meta=None, **extra):
     return classify(event, meta or {"id": source, "default_kind": "mixed"}).kind
 
 
+def test_mixed_city_listings():
+    raw = dict(source="createwith", classified_by="source", kind="hackathon")
+    assert kind("OpenUK Christmas Party 2026", **raw) == "meetup"
+    assert kind("AI Coffee Club", **raw) == "meetup"
+    assert kind("AWS AI in Practice", **raw) == "unknown"
+    assert kind("Berlin AI Hackathon", **raw) == "hackathon"
+    assert kind("Applied AI Holiday Party", "Last year's hackathon", source="meetup") == "meetup"
+
+
 def test_live_examples():
     assert kind("Pre-Hackathon: OneGov #3 | Leer de challenges kennen & vind je team") == "info_session"
     assert kind("Leiden.dev • Running your own hackathon • HTTP Query method", source="meetup") == "talk"

@@ -7,7 +7,7 @@ from ._organizer_util import fetch
 from ._platforms_util import client
 
 SOURCE = {"id": "createwith", "name": "Create With", "url": "https://createwith.com/hackathons",
-          "method": "scrape", "default_kind": "hackathon"}
+          "method": "scrape", "default_kind": "mixed"}
 BASE = "https://createwith.com"
 
 

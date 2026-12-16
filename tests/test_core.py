@@ -249,6 +249,19 @@ def test_app():
             titles = [e["title"] for e in result["events"]]
             assert titles == ["Soon 100% Hackathon", "AI Build Night", "Future Hackathon", "Ongoing Hackathon",
                               "Mystery Hackathon"], titles
+            def matches(**params):
+                return [e["title"] for e in client.get("/api/hackathons", params=params).json()["events"]]
+
+            assert matches(source="luma", min_prize=1500) == ["Future Hackathon"]
+            assert matches(source="devpost") == []
+            assert matches(phase="closing") == ["AI Build Night"]
+            assert matches(phase="running") == ["Ongoing Hackathon"]
+            assert matches(phase="upcoming") == titles[:3]
+            assert matches(month=future.strftime("%Y-%m"), min_prize=1000) == ["AI Build Night"]
+            assert matches(sort="title", order="desc") == sorted(titles, reverse=True)
+            assert matches(sort="deadline", per_page=1) == ["AI Build Night"]
+            for bad in [{"month": "2027-13"}, {"min_prize": -1}, {"phase": "invalid"}, {"source": "'"}]:
+                assert client.get("/api/hackathons", params=bad).status_code == 422
             assert result["total"] == 5 and result["page"] == 1 and result["per_page"] == 100
             assert result["events"][0]["first_seen"] and result["events"][0]["last_seen"]
             assert all(isinstance(e["categories"], list) and isinstance(e["flags"], list) for e in result["events"])

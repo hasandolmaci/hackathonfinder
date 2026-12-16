@@ -1,47 +1,861 @@
-import {api,isMock} from './mock.js';
-import {session} from './account.js?v=5';
-import {rowHtml,initQueue,setSourceNames,skeletonRows} from './queue.js?v=6';
-import {kinds,kindLabels,kindGroups,kindToggleHtml,kindsFrom,hiddenKinds,sourceInfo,sourceName,esc,safeURL,favicon,formatName,number,dateLabel,timeAgo,preserveMockLinks,categoryNames,typeNames,tagsHtml,savedInterests,regionNames,flagEmoji} from './shared.js';
-const $=id=>document.getElementById(id), allKinds=[...Object.keys(kinds),...hiddenKinds], perFetch=500;let hintSeq=0,loaded=[],total=0,sources=new Map(sourceInfo.map(s=>[s.id,{...s}])),updatedAt=null,page=window.HF_PAGE||1,pageSize=25,loading=true,ssrRows=!!document.querySelector('#events-body [data-ssr]'),seq=0,timer=null,facets=null,regionFacets=null,showAllTopics=false,showAllSponsors=false,facetSeq=0;
-function readState(){const p=new URLSearchParams(location.search);for(const [k,v] of Object.entries(window.HF_PRESET||{}))if(!p.has(k))p.set(k,v);return {days:['7','30','all'].includes(p.get('days'))?p.get('days'):'all',kinds:p.has('kinds')?p.get('kinds').split(',').filter(k=>allKinds.includes(k)):['hackathon'],format:['online','in-person','hybrid'].includes(p.get('format'))?p.get('format'):'',q:p.get('q')||'',categories:(p.get('categories')||'').split(',').filter(c=>c in categoryNames),types:(p.get('types')||'').split(',').filter(t=>t in typeNames),regions:(p.get('region')||'').split(',').filter(r=>r in regionNames),countries:(p.get('country')||'').split(',').map(c=>c.trim().toUpperCase()).filter(c=>/^[A-Z]{2}$/.test(c)),sponsors:(p.get('sponsors')||'').split(',').filter(s=>/^[a-z0-9]+$/.test(s)),interests:(p.get('interests')?p.get('interests').split(',').filter(c=>c in categoryNames):savedInterests()),sort:['start','prize','participants','score','new','foryou'].includes(p.get('sort'))?p.get('sort'):'start',min_score:['0','40','60','80'].includes(p.get('min_score'))?p.get('min_score'):'',order:p.has('order')?(p.get('order')==='desc'?'desc':'asc'):['score','new','foryou'].includes(p.get('sort'))?'desc':'asc'};}
-let state=readState();if(state.sort==='foryou'&&!state.interests.length)state.sort='start',state.order='asc';
-$('kind-filters').innerHTML=kindToggleHtml();
-function syncControls(){document.querySelectorAll('#kind-filters input').forEach(input=>input.checked=input.dataset.kinds.split(',').every(k=>state.kinds.includes(k)));pick('min-score',state.min_score);$('score-heading').setAttribute('aria-sort',state.sort==='score'?(state.order==='desc'?'descending':'ascending'):'none');pick('days-filter',state.days);pick('format-filter',state.format);$('search').value=state.q;const fy=$('sort').querySelector('[value^="foryou"]');fy.disabled=!state.interests.length;fy.textContent=state.interests.length?'For you':'For you (pick interests on the home page)';$('sort').value=`${state.sort}:${state.order}`;if(!$('sort').value){const o=$('sort').querySelector(`[value^="${state.sort}:"]`);if(o)$('sort').value=o.value;}renderFacets();renderRegions();$('order').innerHTML=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${state.order==='asc'?'M8 13V3M4 7l4-4 4 4':'M8 3v10M4 9l4 4 4-4'}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;$('order').setAttribute('aria-label',`Sort ${state.order==='asc'?'descending':'ascending'}`);$('order').title=`Currently ${state.order==='asc'?'ascending':'descending'}; click to reverse`;$('sort-label').textContent=$('sort').selectedOptions[0]?.textContent.replace(/ \(.*/,'').toUpperCase()||'DATE: SOONEST FIRST';const n=state.regions.length+state.countries.length+state.categories.length+state.types.length+state.sponsors.length+!!state.format+!!state.min_score+(state.days!=='all')+(state.kinds.join()!=='hackathon');$('filters-label').textContent=n?`Filters (${n})`:'Filters';}
-function pick(id,value){$(id).querySelectorAll('input').forEach(i=>i.checked=i.value===value);}
-function updateURL(){const p=new URLSearchParams({days:state.days,kinds:state.kinds.join(','),q:state.q,sort:state.sort,order:state.order});if(state.min_score!=='')p.set('min_score',state.min_score);if(state.format)p.set('format',state.format);if(state.categories.length)p.set('categories',state.categories.join(','));if(state.types.length)p.set('types',state.types.join(','));if(state.regions.length)p.set('region',state.regions.join(','));if(state.countries.length)p.set('country',state.countries.join(','));if(state.sponsors.length)p.set('sponsors',state.sponsors.join(','));if(state.sort==='foryou')p.set('interests',state.interests.join(','));if(isMock)p.set('mock','1');history.replaceState(null,'',`${location.pathname}?${p}`);}
-function change(){page=1;syncControls();updateURL();load();}
-document.querySelectorAll('#kind-filters input').forEach(input=>input.addEventListener('change',()=>{state.kinds=kindsFrom('#kind-filters input');loadFacets();change();}));
-for(const [id,key] of [['days-filter','days'],['format-filter','format'],['min-score','min_score']])$(id).addEventListener('change',e=>{state[key]=e.target.value;if(key==='days'||key==='format')loadFacets();change();});
-$('search').addEventListener('input',e=>{state.q=e.target.value;page=1;updateURL();clearTimeout(timer);timer=setTimeout(load,300);});$('sort').addEventListener('change',e=>{const [sort,order]=e.target.value.split(':');state.sort=sort;state.order=order||'asc';change();});$('order').addEventListener('click',()=>{state.order=state.order==='asc'?'desc':'asc';change();});
-function reset(){state={days:'all',kinds:['hackathon'],format:'',q:'',min_score:'',categories:[],types:[],regions:[],countries:[],sponsors:[],interests:state.interests,sort:'start',order:'asc'};loadFacets();change();}
-$('reset-filters').addEventListener('click',reset);$('empty-reset').addEventListener('click',reset);$('refresh').addEventListener('click',()=>load({manual:true}));$('page-size').addEventListener('change',e=>{pageSize=Number(e.target.value);page=1;render();});$('previous').addEventListener('click',()=>{page--;render();});$('next').addEventListener('click',()=>{page++;if(page*pageSize>loaded.length&&loaded.length<total)loadMore();else render();});window.addEventListener('popstate',()=>{state=readState();syncControls();loadFacets();load();});
-function toggle(list,id){return list.includes(id)?list.filter(x=>x!==id):[...list,id];}
-function renderRegions(){const counts=new Map((regionFacets?.regions||[]).map(r=>[r.id,r.count])),cnt=id=>counts.has(id)?`<span class="count">${number(counts.get(id))}</span>`:'';$('region-filters').innerHTML=Object.entries(regionNames).map(([id,name])=>`<button type="button" class="chip" data-region="${esc(id)}" aria-pressed="${state.regions.includes(id)}">${esc(name)}${cnt(id)}</button>`).join('');const q=$('country-search').value.trim().toLowerCase(),all=regionFacets?.countries||[],byCode=new Map(all.map(c=>[c.code,c])),list=all.filter(c=>state.countries.includes(c.code)||((!state.regions.length||state.regions.includes(c.region))&&(!q||c.name.toLowerCase().includes(q)||c.code.toLowerCase()===q))),extra=state.countries.filter(c=>!byCode.has(c)).map(code=>({code,name:code,count:0})),rows=[...extra,...list].sort((a,b)=>(state.countries.includes(b.code)-state.countries.includes(a.code))||b.count-a.count||a.name.localeCompare(b.name));$('country-filters').innerHTML=rows.map(c=>`<label class="kind-option"><input type="checkbox" value="${esc(c.code)}"${state.countries.includes(c.code)?' checked':''}><span aria-hidden="true">${flagEmoji(c.code)}</span>${esc(c.name)}<span class="count">${number(c.count)}</span></label>`).join('')||`<span class="muted small">${regionFacets?'No matching countries':'Loading…'}</span>`;}
-$('region-filters').addEventListener('click',e=>{const b=e.target.closest('[data-region]');if(!b)return;const id=b.dataset.region;state.regions=toggle(state.regions,id);change();$('region-filters').querySelector(`[data-region="${id}"]`)?.focus();});
-$('country-filters').addEventListener('change',e=>{const id=e.target.value;state.countries=toggle(state.countries,id);change();[...$('country-filters').querySelectorAll('input')].find(i=>i.value===id)?.focus();});
-$('country-search').addEventListener('input',renderRegions);
-function renderFacets(){const cats=facets?.categories||Object.entries(categoryNames).map(([id,name])=>({id,name,count:null})),types=Object.keys(typeNames).map(id=>({id,name:typeNames[id],count:facets?.types?.find(t=>t.id===id)?.count})),shown=cats.filter((c,i)=>showAllTopics||i<8||state.categories.includes(c.id)),cnt=n=>n==null?'':`<span class="count">${number(n)}</span>`;$('topic-filters').innerHTML=shown.map(c=>`<button type="button" class="chip" data-category="${esc(c.id)}" aria-pressed="${state.categories.includes(c.id)}">${esc(categoryNames[c.id]||c.name)}${cnt(c.count)}</button>`).join('');$('topics-more').hidden=cats.length<=8;$('topics-more').textContent=showAllTopics?'Fewer topics':`More topics (${cats.length-8})`;renderSponsors();$('type-filters').innerHTML=types.map(t=>`<label class="kind-option"><input type="checkbox" value="${esc(t.id)}"${state.types.includes(t.id)?' checked':''}>${esc(t.name)}${cnt(t.count)}</label>`).join('');}
-$('topic-filters').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;const id=b.dataset.category;state.categories=toggle(state.categories,id);change();$('topic-filters').querySelector(`[data-category="${id}"]`)?.focus();});
-$('topics-more').addEventListener('click',()=>{showAllTopics=!showAllTopics;renderFacets();});
-const sponsorName=id=>facets?.sponsors?.find(s=>s.id===id)?.name||id;
-function renderSponsors(){const all=(facets?.sponsors||[]).filter(s=>s.count>0||state.sponsors.includes(s.id)),shown=all.filter((s,i)=>showAllSponsors||i<8||state.sponsors.includes(s.id));$('sponsor-filters').innerHTML=shown.map(s=>`<button type="button" class="chip" data-sponsor="${esc(s.id)}" aria-pressed="${state.sponsors.includes(s.id)}">${esc(s.name)}<span class="count">${number(s.count)}</span></button>`).join('')||`<span class="muted small">${facets?'No sponsors found':'Loading…'}</span>`;$('sponsors-more').hidden=all.length<=8;$('sponsors-more').textContent=showAllSponsors?'Fewer sponsors':`More sponsors (${all.length-8})`;}
-$('sponsor-filters').addEventListener('click',e=>{const b=e.target.closest('[data-sponsor]');if(!b)return;const id=b.dataset.sponsor;state.sponsors=toggle(state.sponsors,id);change();$('sponsor-filters').querySelector(`[data-sponsor="${id}"]`)?.focus();});
-$('sponsors-more').addEventListener('click',()=>{showAllSponsors=!showAllSponsors;renderSponsors();});
-$('type-filters').addEventListener('change',e=>{const id=e.target.value;state.types=toggle(state.types,id);change();[...$('type-filters').querySelectorAll('input')].find(i=>i.value===id)?.focus();});
-async function loadFacets(){const id=++facetSeq,p=new URLSearchParams({kinds:state.kinds.join(','),days:state.days});try{const r=await api(`/api/categories?${p}`);if(id!==facetSeq)return;facets=r;}catch{if(id!==facetSeq)return;facets=null;}try{const r=await api(`/api/regions?${new URLSearchParams({kinds:state.kinds.join(','),days:state.days,...(state.format&&{format:state.format})})}`);if(id!==facetSeq)return;regionFacets=r;}catch{if(id!==facetSeq)return;regionFacets=null;}renderFacets();renderRegions();}
-function renderSources(){const values=[...sources.values()];setSourceNames(values);const t=updatedAt?new Date(updatedAt):null;$('sync-readout').innerHTML=`SYNC ${t?t.toISOString().slice(11,16):'--:--'} UTC · <span id="sources-number">${values.length}</span> SOURCES`;$('sync-readout').title=updatedAt?`Data updated ${timeAgo(updatedAt)}`:'No data updates yet';$('source-list').innerHTML=values.map(s=>`<div class="source-item" title="${esc(s.error||s.status)}">${favicon(s.id)}<span>${esc(s.name)}</span><span class="count">${s.status==='never'?'':number(s.count)}</span><i class="status-dot ${esc(s.status)}"></i><span class="sr-only">${esc(s.status)}</span></div>`).join('');}
-function render(){if(ssrRows&&loading&&!loaded.length)return;ssrRows=false;const pages=Math.max(1,Math.ceil(total/pageSize));page=Math.min(Math.max(page,1),pages);const offset=(page-1)*pageSize,rows=loaded.slice(offset,offset+pageSize);$('result-count').textContent=number(total);$('range-label').textContent=state.days==='all'?'· all upcoming':`· next ${state.days} days`;$('events-body').innerHTML=rows.map(e=>rowHtml(e,{selected:q.selected})).join('');if(loading&&!loaded.length)$('events-body').innerHTML=skeletonRows(9);$('empty-state').hidden=loading||total>0;$('page-summary').textContent=total?`Showing ${offset+1}–${Math.min(offset+rows.length,total)} of ${number(total)}`:loading?'Loading opportunities…':'0 opportunities';$('page-number').textContent=`${page} / ${pages}`;$('previous').disabled=page===1;$('next').disabled=loading||page===pages;$('export').disabled=!loaded.length;$('export').title=session()?'Download this list as CSV':'Sign in to download this list as CSV';if(!loading||loaded.length){const keep=rows.find(e=>e.url===q.selected);q.select(keep||rows[0],false);}else q.select(null);}
-const query=(n,extra={})=>`/api/hackathons?${new URLSearchParams({days:state.days,kinds:state.kinds.join(','),q:state.q.trim(),sort:state.sort,order:state.order,page:n,per_page:perFetch,...(state.min_score!==''&&{min_score:state.min_score}),...(state.format&&{format:state.format}),...(state.categories.length&&{categories:state.categories.join(',')}),...(state.types.length&&{types:state.types.join(',')}),...(state.regions.length&&{region:state.regions.join(',')}),...(state.countries.length&&{country:state.countries.join(',')}),...(state.sponsors.length&&{sponsors:state.sponsors.join(',')}),...(state.sort==='foryou'&&{interests:state.interests.join(',')}),...extra})}`;
-function hint(){const el=$('hidden-hint'),off=kindGroups.filter(([,ids])=>!ids.every(k=>state.kinds.includes(k)));if(!off.length){el.hidden=true;return;}const ids=off.flatMap(g=>g[1]),id=++hintSeq,p=new URLSearchParams({days:state.days,kinds:ids.join(','),q:state.q.trim(),per_page:1,...(state.min_score!==''&&{min_score:state.min_score}),...(state.format&&{format:state.format}),...(state.categories.length&&{categories:state.categories.join(',')}),...(state.types.length&&{types:state.types.join(',')}),...(state.regions.length&&{region:state.regions.join(',')}),...(state.countries.length&&{country:state.countries.join(',')}),...(state.sponsors.length&&{sponsors:state.sponsors.join(',')})});api(`/api/hackathons?${p}`).then(r=>{if(id!==hintSeq)return;const n=r.total||0,label=off.map(g=>g[0].toLowerCase()).join(' & ');el.hidden=!n;el.innerHTML=`${number(n)} ${esc(label)} hidden · <button type="button" class="text-button" id="show-hidden">show</button>`;}).catch(()=>{if(id===hintSeq)el.hidden=true;});}
-$('hidden-hint').addEventListener('click',e=>{if(!e.target.closest('#show-hidden'))return;state.kinds=[...new Set([...state.kinds,...kindGroups.flatMap(g=>g[1])])];loadFacets();change();});
-function error(message){$('error-message').textContent=message;$('error-message').hidden=!message;}
-function setRefresh(busy,text='Refresh'){$('refresh').disabled=busy;$('refresh').querySelector('.spinner').hidden=!busy;$('refresh-label').textContent=text;}
-async function load({manual=false}={}){const id=++seq,options=manual?{cache:'no-store'}:{};loading=true;if(manual)setRefresh(true,'Refreshing…');render();try{const [result,list]=await Promise.all([api(query(1),options),api('/api/sources',options).catch(()=>null)]);if(id!==seq)return;loaded=result.events||[];total=result.total??loaded.length;updatedAt=result.updated_at||null;const rows=list||result.sources;if(rows?.length)sources=new Map(rows.map(s=>[s.id,s]));error('');loading=false;if(manual){setRefresh(false,'Updated');setTimeout(()=>setRefresh(false),2000);}}catch(e){if(id!==seq)return;loaded=[];total=0;loading=false;error('Unable to load opportunities right now. Please try Refresh in a moment.');if(manual)setRefresh(false);}renderSources();render();hint();}
-async function loadMore(){const id=seq,n=Math.floor(loaded.length/perFetch)+1;loading=true;render();try{const result=await api(query(n));if(id!==seq)return;loaded=loaded.concat(result.events||[]);total=result.total??total;}catch(e){page--;error('Unable to load more results. Please try again.');}loading=false;render();}
-$('export').addEventListener('click',()=>{if(!session()){location.href=`/signin?next=${encodeURIComponent(location.pathname+location.search)}`;return;}const fields=['title','url','source','kind','format','start','end','location','country_code','region','participants','prize','score','score_confidence','categories','flags','sponsors'];const cell=value=>'"'+String(value??'').replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"';const csv='\uFEFF'+[fields.map(cell).join(','),...loaded.map(e=>fields.map(f=>cell(e[f])).join(','))].join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download='hackfinder-events.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-
-$('score-sort').addEventListener('click',()=>{state.order=state.sort==='score'&&state.order==='desc'?'asc':'desc';state.sort='score';change();});
-
+import { api, isMock } from './mock.js?v=2';
+import { session } from './account.js?v=5';
+import { rowHtml, initQueue, setSourceNames, skeletonRows } from './queue.js?v=7';
+import {
+  kinds,
+  kindLabels,
+  kindGroups,
+  kindToggleHtml,
+  kindsFrom,
+  hiddenKinds,
+  sourceInfo,
+  esc,
+  favicon,
+  formatName,
+  number,
+  timeAgo,
+  preserveMockLinks,
+  categoryNames,
+  typeNames,
+  savedInterests,
+  regionNames,
+  flagEmoji,
+} from './shared.js';
+const $ = (id) => document.getElementById(id),
+  allKinds = [...Object.keys(kinds), ...hiddenKinds],
+  perFetch = 500;
+let hintSeq = 0,
+  loaded = [],
+  total = 0,
+  sources = new Map(sourceInfo.map((s) => [s.id, { ...s }])),
+  updatedAt = null,
+  page = window.HF_PAGE || 1,
+  pageSize = 25,
+  loading = true,
+  ssrRows = !!document.querySelector('#events-body [data-ssr]'),
+  seq = 0,
+  timer = null,
+  facets = null,
+  regionFacets = null,
+  showAllTopics = false,
+  showAllSponsors = false,
+  facetSeq = 0;
+function readState() {
+  const p = new URLSearchParams(location.search);
+  for (const [k, v] of Object.entries(window.HF_PRESET || {})) if (!p.has(k)) p.set(k, v);
+  return {
+    source: /^[a-z0-9_-]{1,80}$/.test(p.get('source') || '') ? p.get('source') : '',
+    phase: ['upcoming', 'running', 'closing'].includes(p.get('phase')) ? p.get('phase') : '',
+    min_prize:
+      /^[0-9]{1,10}$/.test(p.get('min_prize')) && +p.get('min_prize') <= 1e9 ? p.get('min_prize') : '',
+    month: /^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(p.get('month')) ? p.get('month') : '',
+    days: ['7', '30', 'all'].includes(p.get('days')) ? p.get('days') : 'all',
+    kinds: p.has('kinds')
+      ? p
+          .get('kinds')
+          .split(',')
+          .filter((k) => allKinds.includes(k))
+      : ['hackathon'],
+    format: ['online', 'in-person', 'hybrid'].includes(p.get('format')) ? p.get('format') : '',
+    q: p.get('q') || '',
+    categories: (p.get('categories') || '').split(',').filter((c) => c in categoryNames),
+    types: (p.get('types') || '').split(',').filter((t) => t in typeNames),
+    regions: (p.get('region') || '').split(',').filter((r) => r in regionNames),
+    countries: (p.get('country') || '')
+      .split(',')
+      .map((c) => c.trim().toUpperCase())
+      .filter((c) => /^[A-Z]{2}$/.test(c)),
+    sponsors: (p.get('sponsors') || '').split(',').filter((s) => /^[a-z0-9]+$/.test(s)),
+    interests: p.get('interests')
+      ? p
+          .get('interests')
+          .split(',')
+          .filter((c) => c in categoryNames)
+      : savedInterests(),
+    sort: ['start', 'title', 'deadline', 'prize', 'participants', 'score', 'new', 'foryou'].includes(
+      p.get('sort'),
+    )
+      ? p.get('sort')
+      : 'start',
+    min_score: ['0', '40', '60', '80'].includes(p.get('min_score')) ? p.get('min_score') : '',
+    order: p.has('order')
+      ? p.get('order') === 'desc'
+        ? 'desc'
+        : 'asc'
+      : ['score', 'new', 'foryou'].includes(p.get('sort'))
+        ? 'desc'
+        : 'asc',
+  };
+}
+let state = readState();
+if (state.sort === 'foryou' && !state.interests.length) ((state.sort = 'start'), (state.order = 'asc'));
+$('kind-filters').innerHTML = kindToggleHtml();
+function syncControls() {
+  document
+    .querySelectorAll('#kind-filters input')
+    .forEach(
+      (input) => (input.checked = input.dataset.kinds.split(',').every((k) => state.kinds.includes(k))),
+    );
+  pick('min-score', state.min_score);
+  syncDashboard();
+  pick('days-filter', state.days);
+  pick('format-filter', state.format);
+  $('search').value = state.q;
+  const fy = $('sort').querySelector('[value^="foryou"]');
+  fy.disabled = !state.interests.length;
+  fy.textContent = state.interests.length ? 'For you' : 'For you (pick interests on the home page)';
+  $('sort').value = `${state.sort}:${state.order}`;
+  if (!$('sort').value) {
+    const o = $('sort').querySelector(`[value^="${state.sort}:"]`);
+    if (o) $('sort').value = o.value;
+  }
+  renderFacets();
+  renderRegions();
+  $('order').innerHTML =
+    `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${state.order === 'asc' ? 'M8 13V3M4 7l4-4 4 4' : 'M8 3v10M4 9l4 4 4-4'}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  $('order').setAttribute('aria-label', `Sort ${state.order === 'asc' ? 'descending' : 'ascending'}`);
+  $('order').title = `Currently ${state.order === 'asc' ? 'ascending' : 'descending'}; click to reverse`;
+  $('order').disabled = state.sort === 'foryou';
+  const n =
+    +!!state.source +
+    !!state.phase +
+    !!state.min_prize +
+    state.regions.length +
+    state.countries.length +
+    state.categories.length +
+    state.types.length +
+    state.sponsors.length +
+    !!state.format +
+    !!state.min_score +
+    (state.days !== 'all') +
+    (state.kinds.join() !== 'hackathon');
+  $('filters-label').textContent = n ? `Filters (${n})` : 'Filters';
+}
+function pick(id, value) {
+  $(id)
+    .querySelectorAll('input')
+    .forEach((i) => (i.checked = i.value === value));
+}
+function params() {
+  const p = new URLSearchParams({
+    days: state.days,
+    kinds: state.kinds.join(','),
+    q: state.q,
+    sort: state.sort,
+    order: state.order,
+  });
+  if (state.min_score !== '') p.set('min_score', state.min_score);
+  if (state.format) p.set('format', state.format);
+  if (state.categories.length) p.set('categories', state.categories.join(','));
+  if (state.types.length) p.set('types', state.types.join(','));
+  if (state.regions.length) p.set('region', state.regions.join(','));
+  if (state.countries.length) p.set('country', state.countries.join(','));
+  if (state.sponsors.length) p.set('sponsors', state.sponsors.join(','));
+  if (state.sort === 'foryou') p.set('interests', state.interests.join(','));
+  if (isMock) p.set('mock', '1');
+  for (const k of ['source', 'phase', 'min_prize', 'month']) if (state[k]) p.set(k, state[k]);
+  return p;
+}
+function updateURL() {
+  history.replaceState(null, '', '/hackathons?' + params());
+}
+function change() {
+  document.querySelector('.q-table-wrap').scrollTop = 0;
+  page = 1;
+  syncControls();
+  updateURL();
+  load();
+}
+document.querySelectorAll('#kind-filters input').forEach((input) =>
+  input.addEventListener('change', () => {
+    state.kinds = kindsFrom('#kind-filters input');
+    loadFacets();
+    change();
+  }),
+);
+for (const [id, key] of [
+  ['days-filter', 'days'],
+  ['format-filter', 'format'],
+  ['min-score', 'min_score'],
+])
+  $(id).addEventListener('change', (e) => {
+    state[key] = e.target.value;
+    if (key === 'days' || key === 'format') loadFacets();
+    change();
+  });
+$('search').addEventListener('input', (e) => {
+  state.q = e.target.value;
+  page = 1;
+  seq++;
+  $('export').disabled = true;
+  document.querySelector('.q-table-wrap').scrollTop = 0;
+  updateURL();
+  clearTimeout(timer);
+  timer = setTimeout(load, 300);
+});
+$('sort').addEventListener('change', (e) => {
+  const [sort, order] = e.target.value.split(':');
+  state.sort = sort;
+  state.order = order || 'asc';
+  change();
+});
+$('order').addEventListener('click', () => {
+  state.order = state.order === 'asc' ? 'desc' : 'asc';
+  change();
+});
+function reset() {
+  state = {
+    source: '',
+    min_prize: '',
+    phase: '',
+    month: '',
+    days: 'all',
+    kinds: ['hackathon'],
+    format: '',
+    q: '',
+    min_score: '',
+    categories: [],
+    types: [],
+    regions: [],
+    countries: [],
+    sponsors: [],
+    interests: state.interests,
+    sort: 'start',
+    order: 'asc',
+  };
+  loadFacets();
+  change();
+}
+$('reset-filters').addEventListener('click', reset);
+$('empty-reset').addEventListener('click', reset);
+$('refresh').addEventListener('click', () => load({ manual: true }));
+$('page-size').onchange = () => {
+  pageSize = Number($('page-size').value);
+  change();
+};
+$('previous').onclick = () => move(-1);
+$('next').onclick = () => move(1);
+function move(step) {
+  document.querySelector('.q-table-wrap').scrollTop = 0;
+  page += step;
+  load();
+  document.querySelector('.tools').scrollIntoView({ block: 'start' });
+}
+function toggle(list, id) {
+  return list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
+}
+function renderRegions() {
+  const counts = new Map((regionFacets?.regions || []).map((r) => [r.id, r.count])),
+    cnt = (id) => (counts.has(id) ? `<span class="count">${number(counts.get(id))}</span>` : '');
+  $('region-filters').innerHTML = Object.entries(regionNames)
+    .map(
+      ([id, name]) =>
+        `<button type="button" class="chip" data-region="${esc(id)}" aria-pressed="${state.regions.includes(id)}">${esc(name)}${cnt(id)}</button>`,
+    )
+    .join('');
+  const q = $('country-search').value.trim().toLowerCase(),
+    all = regionFacets?.countries || [],
+    byCode = new Map(all.map((c) => [c.code, c])),
+    list = all.filter(
+      (c) =>
+        state.countries.includes(c.code) ||
+        ((!state.regions.length || state.regions.includes(c.region)) &&
+          (!q || c.name.toLowerCase().includes(q) || c.code.toLowerCase() === q)),
+    ),
+    extra = state.countries.filter((c) => !byCode.has(c)).map((code) => ({ code, name: code, count: 0 })),
+    rows = [...extra, ...list].sort(
+      (a, b) =>
+        state.countries.includes(b.code) - state.countries.includes(a.code) ||
+        b.count - a.count ||
+        a.name.localeCompare(b.name),
+    );
+  $('country-filters').innerHTML =
+    rows
+      .map(
+        (c) =>
+          `<label class="kind-option"><input type="checkbox" value="${esc(c.code)}"${state.countries.includes(c.code) ? ' checked' : ''}><span aria-hidden="true">${flagEmoji(c.code)}</span>${esc(c.name)}<span class="count">${number(c.count)}</span></label>`,
+      )
+      .join('') || `<span class="muted small">${regionFacets ? 'No matching countries' : 'Loading…'}</span>`;
+}
+$('region-filters').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-region]');
+  if (!b) return;
+  const id = b.dataset.region;
+  state.regions = toggle(state.regions, id);
+  change();
+  $('region-filters').querySelector(`[data-region="${id}"]`)?.focus();
+});
+$('country-filters').addEventListener('change', (e) => {
+  const id = e.target.value;
+  state.countries = toggle(state.countries, id);
+  change();
+  [...$('country-filters').querySelectorAll('input')].find((i) => i.value === id)?.focus();
+});
+$('country-search').addEventListener('input', renderRegions);
+function renderFacets() {
+  const cats =
+      facets?.categories || Object.entries(categoryNames).map(([id, name]) => ({ id, name, count: null })),
+    types = Object.keys(typeNames).map((id) => ({
+      id,
+      name: typeNames[id],
+      count: facets?.types?.find((t) => t.id === id)?.count,
+    })),
+    shown = cats.filter((c, i) => showAllTopics || i < 8 || state.categories.includes(c.id)),
+    cnt = (n) => (n == null ? '' : `<span class="count">${number(n)}</span>`);
+  $('topic-filters').innerHTML = shown
+    .map(
+      (c) =>
+        `<button type="button" class="chip" data-category="${esc(c.id)}" aria-pressed="${state.categories.includes(c.id)}">${esc(categoryNames[c.id] || c.name)}${cnt(c.count)}</button>`,
+    )
+    .join('');
+  $('topics-more').hidden = cats.length <= 8;
+  $('topics-more').textContent = showAllTopics ? 'Fewer topics' : `More topics (${cats.length - 8})`;
+  renderSponsors();
+  $('type-filters').innerHTML = types
+    .map(
+      (t) =>
+        `<label class="kind-option"><input type="checkbox" value="${esc(t.id)}"${state.types.includes(t.id) ? ' checked' : ''}>${esc(t.name)}${cnt(t.count)}</label>`,
+    )
+    .join('');
+}
+$('topic-filters').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-category]');
+  if (!b) return;
+  const id = b.dataset.category;
+  state.categories = toggle(state.categories, id);
+  change();
+  $('topic-filters').querySelector(`[data-category="${id}"]`)?.focus();
+});
+$('topics-more').addEventListener('click', () => {
+  showAllTopics = !showAllTopics;
+  renderFacets();
+});
+const sponsorName = (id) => facets?.sponsors?.find((s) => s.id === id)?.name || id;
+function renderSponsors() {
+  const all = (facets?.sponsors || []).filter((s) => s.count > 0 || state.sponsors.includes(s.id)),
+    shown = all.filter((s, i) => showAllSponsors || i < 8 || state.sponsors.includes(s.id));
+  $('sponsor-filters').innerHTML =
+    shown
+      .map(
+        (s) =>
+          `<button type="button" class="chip" data-sponsor="${esc(s.id)}" aria-pressed="${state.sponsors.includes(s.id)}">${esc(s.name)}<span class="count">${number(s.count)}</span></button>`,
+      )
+      .join('') || `<span class="muted small">${facets ? 'No sponsors found' : 'Loading…'}</span>`;
+  $('sponsors-more').hidden = all.length <= 8;
+  $('sponsors-more').textContent = showAllSponsors ? 'Fewer sponsors' : `More sponsors (${all.length - 8})`;
+}
+$('sponsor-filters').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-sponsor]');
+  if (!b) return;
+  const id = b.dataset.sponsor;
+  state.sponsors = toggle(state.sponsors, id);
+  change();
+  $('sponsor-filters').querySelector(`[data-sponsor="${id}"]`)?.focus();
+});
+$('sponsors-more').addEventListener('click', () => {
+  showAllSponsors = !showAllSponsors;
+  renderSponsors();
+});
+$('type-filters').addEventListener('change', (e) => {
+  const id = e.target.value;
+  state.types = toggle(state.types, id);
+  change();
+  [...$('type-filters').querySelectorAll('input')].find((i) => i.value === id)?.focus();
+});
+async function loadFacets() {
+  const id = ++facetSeq,
+    p = new URLSearchParams({ kinds: state.kinds.join(','), days: state.days });
+  try {
+    const r = await api(`/api/categories?${p}`);
+    if (id !== facetSeq) return;
+    facets = r;
+  } catch {
+    if (id !== facetSeq) return;
+    facets = null;
+  }
+  try {
+    const r = await api(
+      `/api/regions?${new URLSearchParams({ kinds: state.kinds.join(','), days: state.days, ...(state.format && { format: state.format }) })}`,
+    );
+    if (id !== facetSeq) return;
+    regionFacets = r;
+  } catch {
+    if (id !== facetSeq) return;
+    regionFacets = null;
+  }
+  renderFacets();
+  renderRegions();
+}
+function renderSources() {
+  const values = [...sources.values()];
+  setSourceNames(values);
+  const t = updatedAt ? new Date(updatedAt) : null;
+  $('sync-readout').textContent =
+    (t ? 'Updated ' + timeAgo(updatedAt) : 'Waiting for updates') + ' · ' + values.length + ' sources';
+  sourceOptions();
+  $('sync-readout').title = updatedAt ? `Data updated ${timeAgo(updatedAt)}` : 'No data updates yet';
+  $('source-list').innerHTML = values
+    .map(
+      (s) =>
+        `<div class="source-item" title="${esc(s.error || s.status)}">${favicon(s.id)}<span>${esc(s.name)}</span><span class="count">${s.status === 'never' ? '' : number(s.count)}</span><i class="status-dot ${esc(s.status)}"></i><span class="sr-only">${esc(s.status)}</span></div>`,
+    )
+    .join('');
+}
+function render() {
+  if (ssrRows && loading && !loaded.length && !state.month && !location.search) return;
+  ssrRows = false;
+  const pages = Math.max(1, Math.ceil(total / pageSize)),
+    offset = (page - 1) * pageSize;
+  $('result-count').textContent = loading ? '…' : number(total);
+  $('range-label').textContent = state.days === 'all' ? '' : `· next ${state.days} days`;
+  $('events-body').innerHTML = loading
+    ? skeletonRows(13)
+    : state.month
+      ? ''
+      : loaded.map(databaseRow).join('');
+  if (state.month) renderCalendar();
+  $('empty-state').hidden = loading || total > 0 || !$('error-message').hidden;
+  $('page-summary').textContent = loading
+    ? 'Loading…'
+    : total
+      ? `Showing ${offset + 1}–${offset + loaded.length} of ${number(total)}`
+      : '0 events';
+  $('page-number').textContent = `${page} / ${pages}`;
+  $('previous').disabled = loading || page === 1;
+  $('next').disabled = loading || page >= pages;
+  $('export').disabled = loading || !loaded.length;
+  $('export').title = session() ? 'Download all matches' : 'Sign in to download all matches';
+}
+const query = (n, size) =>
+  '/api/hackathons?' + new URLSearchParams({ ...Object.fromEntries(params()), page: n, per_page: size });
+async function allMatches(id, first, options) {
+  const rows = [...first.events];
+  for (let n = 2; rows.length < first.total; n++) {
+    if (id !== seq) return [];
+    const batch = await api(query(n, perFetch), options);
+    if (batch.total !== first.total || !batch.events.length) throw Error('Results changed');
+    rows.push(...batch.events);
+  }
+  if (rows.length !== first.total || new Set(rows.map((e) => e.url)).size !== rows.length)
+    throw Error('Results changed');
+  return rows;
+}
+function hint() {
+  const el = $('hidden-hint'),
+    off = kindGroups.filter(([, ids]) => !ids.every((k) => state.kinds.includes(k))),
+    id = ++hintSeq;
+  el.hidden = true;
+  if (!off.length) return;
+  const p = params();
+  p.set('kinds', off.flatMap((g) => g[1]).join(','));
+  p.set('per_page', 1);
+  api('/api/hackathons?' + p)
+    .then((r) => {
+      if (id !== hintSeq || !r.total) return;
+      el.hidden = false;
+      el.innerHTML =
+        number(r.total) +
+        ' ' +
+        esc(off.map((g) => g[0].toLowerCase()).join(' & ')) +
+        ' hidden · <button type="button" class="text-button" id="show-hidden">show</button>';
+    })
+    .catch(() => {});
+}
+$('hidden-hint').addEventListener('click', (e) => {
+  if (!e.target.closest('#show-hidden')) return;
+  state.kinds = [...new Set([...state.kinds, ...kindGroups.flatMap((g) => g[1])])];
+  loadFacets();
+  change();
+});
+function error(message) {
+  $('error-message').textContent = message;
+  $('error-message').hidden = !message;
+}
+function setRefresh(busy, text = 'Refresh') {
+  $('refresh').disabled = busy;
+  $('refresh').querySelector('.spinner').hidden = !busy;
+  $('refresh-label').textContent = text;
+}
+async function load({ manual = false } = {}) {
+  clearTimeout(timer);
+  const id = ++seq,
+    options = manual ? { cache: 'no-store' } : {};
+  loading = true;
+  setRefresh(true, manual ? 'Refreshing…' : 'Refresh');
+  render();
+  try {
+    const result = await api(query(page, state.month ? perFetch : pageSize), options);
+    if (id !== seq) return;
+    const rows = state.month ? await allMatches(id, result, options) : result.events;
+    if (id !== seq) return;
+    if (page > 1 && !rows.length) {
+      page = 1;
+      return load();
+    }
+    loaded = rows;
+    total = result.total;
+    updatedAt = result.updated_at;
+    if (result.sources?.length) sources = new Map(result.sources.map((s) => [s.id, s]));
+    error('');
+  } catch (e) {
+    if (id !== seq) return;
+    loaded = [];
+    total = 0;
+    error('Unable to load events. Try Refresh.');
+  }
+  loading = false;
+  setRefresh(false);
+  renderSources();
+  render();
+  hint();
+}
+$('export').addEventListener('click', async () => {
+  if (!session()) {
+    location.href = '/signin?next=' + encodeURIComponent(location.pathname + location.search);
+    return;
+  }
+  const id = seq;
+  $('export').disabled = true;
+  try {
+    const first = await api(query(1, perFetch));
+    if (id !== seq) return;
+    const rows = await allMatches(id, first, {});
+    if (id !== seq) return;
+    const fields = [
+      'title',
+      'url',
+      'source',
+      'kind',
+      'format',
+      'start',
+      'end',
+      'registration_deadline',
+      'first_seen',
+      'location',
+      'country_code',
+      'region',
+      'participants',
+      'prize',
+      'prize_usd',
+      'score',
+      'score_confidence',
+      'categories',
+      'flags',
+      'sponsors',
+    ];
+    const cell = (value) =>
+      '"' +
+      String(value ?? '')
+        .replace(/^[=+@\-\t\r]/, "'$&")
+        .replaceAll('"', '""') +
+      '"';
+    const csv =
+      '\uFEFF' +
+      [fields.map(cell).join(','), ...rows.map((e) => fields.map((f) => cell(e[f])).join(','))].join('\r\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'hackfinder-events.csv';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch {
+    error('Could not export all results. Refresh and retry.');
+  } finally {
+    if (id === seq) $('export').disabled = false;
+  }
+});
 // Queue rows, detail panel, bottom sheet and filter drawer live in queue.js (shared with /near).
-const q=initQueue({find:url=>loaded.find(e=>e.url===url),sponsorName,empty:()=>loading?'Loading events':'No event selected'});
-document.getElementById('ssr-pages')?.remove();syncControls();preserveMockLinks();updateURL();renderSources();loadFacets();load();setInterval(renderSources,60000);
+const q = initQueue({
+  find: (url) => loaded.find((e) => e.url === url),
+  sponsorName,
+  empty: () => (loading ? 'Loading events' : 'No event selected'),
+});
+
+const headers = [...document.querySelectorAll('.q-table th')];
+const day = (value) =>
+  value
+    ? new Date(value).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+    : '—';
+function databaseRow(e) {
+  const extras = [
+    ['people', e.participants == null ? '—' : number(e.participants)],
+    ['deadline', day(e.registration_deadline)],
+    ['added', day(e.first_seen)],
+    ['sponsors', e.sponsors?.map(sponsorName).join(', ') || '—'],
+  ];
+  return rowHtml(e).replace(
+    '</tr>',
+    extras.map(([name, value]) => `<td class="c-${name}" title="${esc(value)}">${esc(value)}</td>`).join('') +
+      '</tr>',
+  );
+}
+function sourceOptions() {
+  const items = [...sources.values()].sort((a, b) => a.name.localeCompare(b.name));
+  if (state.source && !sources.has(state.source)) items.unshift({ id: state.source, name: state.source });
+  $('source').replaceChildren(new Option('All platforms', ''), ...items.map((s) => new Option(s.name, s.id)));
+  $('source').value = state.source;
+}
+const shortcuts = [...document.querySelectorAll('[data-quick]')];
+function syncDashboard() {
+  sourceOptions();
+  $('min_prize').value = state.min_prize;
+  $('phase').value = state.phase;
+  $('table-view').setAttribute('aria-pressed', !state.month);
+  $('calendar-view').setAttribute('aria-pressed', !!state.month);
+  $('calendar').hidden = !state.month;
+  for (const el of document.querySelectorAll('.q-table-wrap,.pagination,#columns')) el.hidden = !!state.month;
+  for (const btn of shortcuts) btn.setAttribute('aria-pressed', state.types.includes(btn.dataset.quick));
+  for (const btn of document.querySelectorAll('[data-sort]')) {
+    btn
+      .closest('th')
+      .setAttribute(
+        'aria-sort',
+        state.sort !== btn.dataset.sort ? 'none' : state.order === 'desc' ? 'descending' : 'ascending',
+      );
+  }
+  const box = $('active');
+  box.replaceChildren();
+  function chip(label, remove) {
+    const button = document.createElement('button');
+    button.textContent = label + ' ×';
+    button.setAttribute('aria-label', 'Remove ' + label);
+    button.onclick = () => {
+      remove();
+      change();
+      loadFacets();
+    };
+    box.append(button);
+  }
+  for (const [key, labels] of Object.entries({
+    categories: categoryNames,
+    types: typeNames,
+    regions: regionNames,
+    countries: {},
+    sponsors: {},
+  })) {
+    for (const id of state[key])
+      chip(
+        key === 'sponsors' ? sponsorName(id) : labels[id] || id,
+        () => (state[key] = toggle(state[key], id)),
+      );
+  }
+  if (state.days !== 'all') chip('Next ' + state.days + ' days', () => (state.days = 'all'));
+  if (state.kinds.join() !== 'hackathon')
+    chip(
+      state.kinds.map((k) => kindLabels[k]).join(', ') || 'No event kinds',
+      () => (state.kinds = ['hackathon']),
+    );
+  if (state.min_score) chip('Score ≥ ' + state.min_score, () => (state.min_score = ''));
+  if (state.min_prize) chip('≥ $' + number(+state.min_prize), () => (state.min_prize = ''));
+  if (state.format) chip(formatName(state.format), () => (state.format = ''));
+  if (state.phase) chip($('phase').selectedOptions[0].text, () => (state.phase = ''));
+  if (state.source) chip($('source').selectedOptions[0].text, () => (state.source = ''));
+}
+for (const btn of shortcuts)
+  btn.onclick = () => {
+    state.types = toggle(state.types, btn.dataset.quick);
+    change();
+  };
+for (const key of ['source', 'phase', 'min_prize'])
+  $(key).onchange = (e) => {
+    if (!e.target.reportValidity()) {
+      e.target.value = state[key];
+      return;
+    }
+    state[key] = e.target.value === '' ? '' : key === 'min_prize' ? String(+e.target.value) : e.target.value;
+    change();
+  };
+for (const btn of document.querySelectorAll('[data-sort]'))
+  btn.onclick = () => {
+    const key = btn.dataset.sort;
+    state.order =
+      state.sort === key
+        ? state.order === 'desc'
+          ? 'asc'
+          : 'desc'
+        : ['title', 'start', 'deadline'].includes(key)
+          ? 'asc'
+          : 'desc';
+    state.sort = key;
+    change();
+  };
+function setMonth(value) {
+  state.month = value;
+  change();
+}
+function thisMonth() {
+  setMonth(new Date().toISOString().slice(0, 7));
+}
+$('table-view').onclick = () => setMonth('');
+$('calendar-view').onclick = () => {
+  if (!state.month) thisMonth();
+};
+$('today').onclick = thisMonth;
+function shiftMonth(delta) {
+  const d = new Date(state.month + '-01T00:00Z');
+  d.setUTCMonth(d.getUTCMonth() + delta);
+  if (d.getUTCFullYear() >= 1000 && d.getUTCFullYear() <= 9999) setMonth(d.toISOString().slice(0, 7));
+}
+$('prev-month').onclick = () => shiftMonth(-1);
+$('next-month').onclick = () => shiftMonth(1);
+function renderCalendar() {
+  const start = new Date(state.month + '-01T00:00Z');
+  $('month-label').textContent = start.toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  const grid = $('grid');
+  grid.replaceChildren();
+  if (loading) {
+    grid.textContent = 'Loading dates…';
+    return;
+  }
+  if (!loaded.length) return;
+  const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  for (const label of weekdays) {
+    const el = document.createElement('b');
+    el.textContent = label;
+    grid.append(el);
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  const groups = new Map();
+  for (const event of loaded) {
+    if (!event.start) continue;
+    const key = new Date(event.start).toISOString().slice(0, 10);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(event);
+  }
+  for (let d = start; d.toISOString().slice(0, 7) === state.month; d.setUTCDate(d.getUTCDate() + 1)) {
+    const key = d.toISOString().slice(0, 10),
+      items = groups.get(key) || [],
+      cell = document.createElement('section');
+    const index = (d.getUTCDay() + 6) % 7;
+    if (d.getUTCDate() === 1) cell.style.gridColumnStart = index + 1;
+    cell.classList.toggle('no-events', !items.length);
+    if (today === key) cell.classList.add('today');
+    cell.innerHTML = `<strong><span>${weekdays[index]} </span>${d.getUTCDate()}</strong>`;
+    for (const event of items) {
+      const b = document.createElement('button');
+      b.textContent = event.title;
+      b.title = event.title;
+      b.onclick = () => q.select(event, true);
+      cell.append(b);
+    }
+    if (items.length > 3) {
+      const more = document.createElement('button');
+      more.className = 'expand';
+      more.textContent = '+' + (items.length - 3) + ' more';
+      more.onclick = () => {
+        more.textContent = cell.classList.toggle('expanded')
+          ? 'Show fewer'
+          : '+' + (items.length - 3) + ' more';
+      };
+      cell.append(more);
+    }
+    grid.append(cell);
+  }
+}
+function readLocal(key, fallback) {
+  try {
+    const a = JSON.parse(localStorage.getItem('hf:' + key));
+    if (Array.isArray(a)) return a;
+  } catch {}
+  return fallback;
+}
+function saveLocal(key, value) {
+  try {
+    localStorage.setItem('hf:' + key, JSON.stringify(value));
+    return true;
+  } catch {
+    error('Browser storage is unavailable. Changes apply to this tab only.');
+    return false;
+  }
+}
+const hidden = new Set(readLocal('columns', ['c-id', 'c-deadline', 'c-added', 'c-sponsors']));
+const columnStyle = document.createElement('style');
+document.head.append(columnStyle);
+function applyColumns() {
+  const cols = headers.filter((h) => h.className !== 'c-ev' && hidden.has(h.className));
+  columnStyle.textContent = cols.map((h) => '.database .q-table .' + h.className + '{display:none}').join('');
+  const width = headers
+    .filter((h) => !cols.includes(h) && !['c-st', 'c-ev'].includes(h.className))
+    .reduce(
+      (n, h) => n + ({ 'c-dt': 170, 'c-pl': 140, 'c-sc': 75, 'c-sponsors': 158 }[h.className] || 102),
+      290,
+    );
+  document.querySelector('.q-table').style.minWidth = width + 'px';
+}
+for (const h of headers) {
+  const name = h.className;
+  if (['c-st', 'c-ev'].includes(name)) continue;
+  const label = document.createElement('label'),
+    input = document.createElement('input');
+  input.type = 'checkbox';
+  input.checked = !hidden.has(name);
+  input.onchange = () => {
+    if (input.checked) hidden.delete(name);
+    else hidden.add(name);
+    applyColumns();
+    saveLocal('columns', [...hidden]);
+  };
+  label.append(input, h.textContent);
+  $('column-options').append(label);
+}
+applyColumns();
+let views = readLocal('searches', []);
+function renderSaved() {
+  $('saved-list').replaceChildren();
+  for (const item of views) {
+    const row = document.createElement('div'),
+      link = document.createElement('a'),
+      remove = document.createElement('button');
+    link.href = '/hackathons?' + new URLSearchParams(item.query);
+    link.textContent = item.name;
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', 'Delete ' + item.name);
+    remove.onclick = () => {
+      views = views.filter((v) => v !== item);
+      saveLocal('searches', views);
+      renderSaved();
+    };
+    row.append(link, remove);
+    $('saved-list').append(row);
+  }
+}
+$('save-form').onsubmit = (e) => {
+  e.preventDefault();
+  const name = $('view-name').value.trim();
+  if (!name) return;
+  views = [{ name, query: params().toString() }, ...views.filter((v) => v.name !== name)];
+  saveLocal('searches', views);
+  $('view-name').value = '';
+  renderSaved();
+};
+document.addEventListener('click', (e) => {
+  for (const menu of document.querySelectorAll('.tools details'))
+    if (!menu.contains(e.target)) menu.open = false;
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape')
+    for (const menu of document.querySelectorAll('.tools details[open]')) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+});
+$('detail').onclick = (e) => {
+  if (e.target === $('detail') && e.clientX < $('detail').getBoundingClientRect().left) q.sheet(false);
+};
+$('detail').onclose = () =>
+  document.querySelectorAll('tr[aria-current]').forEach((tr) => tr.removeAttribute('aria-current'));
+document.getElementById('ssr-pages')?.remove();
+renderSaved();
+syncControls();
+preserveMockLinks();
+renderSources();
+loadFacets();
+load();
+setInterval(() => {
+  if (updatedAt)
+    $('sync-readout').textContent = 'Updated ' + timeAgo(updatedAt) + ' · ' + sources.size + ' sources';
+}, 60000);
