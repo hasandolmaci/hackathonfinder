@@ -305,7 +305,10 @@ def test_geo_api():
             for path in ('/', '/hackathons', '/near', '/about'):
                 html = client.get(path).text
                 assert '/signin' not in html and 'account.js' not in html
-            assert 'id="events-body"' in client.get('/').text
+            home = client.get('/').text
+            assert 'id="hero-heading"' in home and 'id="events-body"' not in home
+            assert 'href="/hackathons">Browse</a>' in home
+            assert 'id="events-body"' in client.get('/hackathons').text
             gone = client.get('/methodology', follow_redirects=False)
             assert gone.status_code == 301 and gone.headers['location'] == '/hackathons'
             assert set(result['events'][0]['score_detail']) == {'lenses'}

@@ -498,20 +498,20 @@ def _directory(request: Request, slug: str | None, page: int) -> HTMLResponse:
     return _html(html)
 
 
+@app.get("/")
 @app.get("/about")
 def landing(request: Request):
     base = seo.site_url(str(request.base_url))
-    ld = seo.json_ld({"@context": "https://schema.org", "@type": "WebSite", "name": seo.SITE_NAME, "url": base + "/about",
+    ld = seo.json_ld({"@context": "https://schema.org", "@type": "WebSite", "name": seo.SITE_NAME, "url": base + "/",
                       "description": seo.TAGLINE})
     html = seo.with_head(_page("index"), seo.head(
         f"{seo.SITE_NAME}: {seo.TAGLINE}",
         "Hackfinder lists upcoming hackathons, game jams and buildathons worldwide, online and near you, "
-        "with filters for country, topic and sponsor and an open score for every event.", base + "/about", ld))
+        "with filters for country, topic and sponsor and an open score for every event.", base + "/", ld))
     html = html.replace("</main>", seo.browse_links(_landing_counts()) + "</main>", 1)
     return _html(html)
 
 
-@app.get("/")
 @app.get("/hackathons")
 def listing(request: Request, page: int = Query(1, ge=1, le=1000)):
     return _directory(request, None, page)
