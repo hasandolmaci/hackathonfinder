@@ -39,10 +39,17 @@ export function initQueue({find,sponsorName,empty=()=>'No event selected'}){
       return;
     }
     d.classList.toggle('open',open);$('sheet-backdrop').hidden=!open;document.body.classList.toggle('q-locked',open);if(open){d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');requestAnimationFrame(()=>$('detail-close').focus());}else{d.removeAttribute('role');d.removeAttribute('aria-modal');lastRow?.focus();}}
-  function drawer(open,focus){$('filter-drawer').classList.toggle('open',open);$('drawer-backdrop').hidden=!open;$('filters-open').setAttribute('aria-expanded',String(open));document.body.classList.toggle('q-locked',open);requestAnimationFrame(()=>(focus||(open?$('filters-close'):$('filters-open'))).focus());}
+  function drawer(open,focus){
+    const panel=$('filter-drawer');
+    if(panel.showModal){
+      $('filters-open').setAttribute('aria-expanded',String(open));
+      if(open){panel.showModal();panel.querySelector('.filter-scroll').scrollTop=0;}else panel.close();
+      return;
+    }
+    $('filter-drawer').classList.toggle('open',open);$('drawer-backdrop').hidden=!open;$('filters-open').setAttribute('aria-expanded',String(open));document.body.classList.toggle('q-locked',open);requestAnimationFrame(()=>(focus||(open?$('filters-close'):$('filters-open'))).focus());}
   const pick=(tr,open)=>{lastRow=tr;select(find(tr.dataset.url),open);};
-  body.addEventListener('click',e=>{const tr=e.target.closest('tr[data-url]');if(tr)pick(tr,true);});
-  body.addEventListener('keydown',e=>{const tr=e.target.closest('tr[data-url]');if(!tr)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(tr,true);}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const next=e.key==='ArrowDown'?tr.nextElementSibling:tr.previousElementSibling;if(next?.dataset.url){next.focus();pick(next,false);}}});
+  body.addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr[data-url]');if(tr)pick(tr,true);});
+  body.addEventListener('keydown',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr[data-url]');if(!tr)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(tr,true);}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const next=e.key==='ArrowDown'?tr.nextElementSibling:tr.previousElementSibling;if(next?.dataset.url){next.focus();pick(next,false);}}});
   async function markSaved(e){const b=$('detail-body').querySelector('[data-save]');if(!b)return;const on=session()?(await savedUrls()).has(e.url):false;if(selected!==e.url)return;b.setAttribute('aria-pressed',String(on));b.textContent=on?'Saved':'Save';}
   $('detail-body').addEventListener('click',async ev=>{const b=ev.target.closest('[data-save]');if(!b||!selected)return;const e=find(selected),note=$('detail-body').querySelector('.q-save-note');
     if(!session()){note.innerHTML='<a href="/signin">Sign in</a> to save hackathons to your profile.';return;}

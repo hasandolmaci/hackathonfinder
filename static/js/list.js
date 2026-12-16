@@ -1,6 +1,14 @@
 import { api, isMock } from './mock.js?v=2';
 import { session } from './account.js?v=5';
-import { rowHtml, initQueue, setSourceNames, skeletonRows } from './queue.js?v=7';
+import {
+  shortId,
+  sourceLabel,
+  dateRange,
+  prizeLabel,
+  initQueue,
+  setSourceNames,
+  skeletonRows,
+} from './queue.js?v=8';
 import {
   kinds,
   kindLabels,
@@ -9,6 +17,7 @@ import {
   kindsFrom,
   hiddenKinds,
   sourceInfo,
+  safeURL,
   esc,
   favicon,
   formatName,
@@ -104,18 +113,15 @@ function syncControls() {
   const fy = $('sort').querySelector('[value^="foryou"]');
   fy.disabled = !state.interests.length;
   fy.textContent = state.interests.length ? 'For you' : 'For you (pick interests on the home page)';
-  $('sort').value = `${state.sort}:${state.order}`;
-  if (!$('sort').value) {
-    const o = $('sort').querySelector(`[value^="${state.sort}:"]`);
-    if (o) $('sort').value = o.value;
-  }
+  $('sort').value = state.sort;
   renderFacets();
   renderRegions();
   $('order').innerHTML =
     `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${state.order === 'asc' ? 'M8 13V3M4 7l4-4 4 4' : 'M8 3v10M4 9l4 4 4-4'}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  $('order').append(state.order === 'asc' ? 'Asc' : 'Desc');
   $('order').setAttribute('aria-label', `Sort ${state.order === 'asc' ? 'descending' : 'ascending'}`);
   $('order').title = `Currently ${state.order === 'asc' ? 'ascending' : 'descending'}; click to reverse`;
-  $('order').disabled = state.sort === 'foryou';
+  $('order').hidden = state.sort === 'foryou';
   const n =
     +!!state.source +
     !!state.phase +
@@ -129,6 +135,7 @@ function syncControls() {
     !!state.min_score +
     (state.days !== 'all') +
     (state.kinds.join() !== 'hackathon');
+  $('filters-open').classList.toggle('filtered', n > 0);
   $('filters-label').textContent = n ? `Filters (${n})` : 'Filters';
 }
 function pick(id, value) {
@@ -194,9 +201,8 @@ $('search').addEventListener('input', (e) => {
   timer = setTimeout(load, 300);
 });
 $('sort').addEventListener('change', (e) => {
-  const [sort, order] = e.target.value.split(':');
-  state.sort = sort;
-  state.order = order || 'asc';
+  state.sort = e.target.value;
+  state.order = ['start', 'deadline', 'title'].includes(state.sort) ? 'asc' : 'desc';
   change();
 });
 $('order').addEventListener('click', () => {
@@ -239,7 +245,7 @@ function move(step) {
   document.querySelector('.q-table-wrap').scrollTop = 0;
   page += step;
   load();
-  document.querySelector('.tools').scrollIntoView({ block: 'start' });
+  if (matchMedia('(max-width:760px)').matches) window.scrollTo(0, 0);
 }
 function toggle(list, id) {
   return list.includes(id) ? list.filter((x) => x !== id) : [...list, id];
@@ -402,14 +408,19 @@ function renderSources() {
     .join('');
 }
 function render() {
-  if (ssrRows && loading && !loaded.length && !state.month && !location.search) return;
+  $('main').setAttribute('aria-busy', loading);
+  if (loading && loaded.length && !ssrRows) {
+    for (const id of ['previous', 'first', 'last', 'next', 'export']) $(id).disabled = true;
+    $('done').textContent = 'Updating…';
+    return;
+  }
   ssrRows = false;
   const pages = Math.max(1, Math.ceil(total / pageSize)),
     offset = (page - 1) * pageSize;
   $('result-count').textContent = loading ? '…' : number(total);
-  $('range-label').textContent = state.days === 'all' ? '' : `· next ${state.days} days`;
+
   $('events-body').innerHTML = loading
-    ? skeletonRows(13)
+    ? skeletonRows(columns.length)
     : state.month
       ? ''
       : loaded.map(databaseRow).join('');
@@ -421,6 +432,9 @@ function render() {
       ? `Showing ${offset + 1}–${offset + loaded.length} of ${number(total)}`
       : '0 events';
   $('page-number').textContent = `${page} / ${pages}`;
+  $('first').disabled = loading || page === 1;
+  $('last').disabled = loading || page >= pages;
+  $('done').textContent = loading ? 'Updating…' : 'Show ' + number(total) + ' results';
   $('previous').disabled = loading || page === 1;
   $('next').disabled = loading || page >= pages;
   $('export').disabled = loading || !loaded.length;
@@ -571,23 +585,77 @@ const q = initQueue({
   empty: () => (loading ? 'Loading events' : 'No event selected'),
 });
 
-const headers = [...document.querySelectorAll('.q-table th')];
+const icon = (name) => `<svg class="ico" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const columns = [
+  ['src', 'Platform', 76],
+  ['ev', 'Title', 240, 'title'],
+  ['fm', 'Format', 120],
+  ['dt', 'Start date', 143, 'start'],
+  ['people', 'Participants', 120, 'participants'],
+  ['pz', 'Prize pool', 138, 'prize'],
+  ['sc', 'Score', 83, 'score'],
+  ['site', 'Website', 80],
+  ['pl', 'Location', 155],
+  ['sponsors', 'Sponsors', 160],
+  ['travel', 'Travel support', 128],
+  ['deadline', 'Apply by', 116, 'deadline'],
+  ['added', 'Added', 110, 'new'],
+  ['id', 'ID', 90],
+];
+const header = document.querySelector('.q-table thead tr');
+header.innerHTML = columns
+  .map(
+    ([key, label, width, sort]) =>
+      `<th scope="col" class="c-${key}" ${key === 'ev' ? '' : `style="width:${width}px"`}>${sort ? `<button class="q-th-btn" data-sort="${sort}">${label}</button>` : label}</th>`,
+  )
+  .join('');
+const headers = [...header.children];
 const day = (value) =>
   value
-    ? new Date(value).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+    ? new Date(value).toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+        timeZone: 'UTC',
+      })
     : '—';
+const platformColors = ['#84c4ff', '#ad99fc', '#63d4bb', '#ffb27b', '#fd96be', '#addd78', '#ffda7d'];
 function databaseRow(e) {
-  const extras = [
-    ['people', e.participants == null ? '—' : number(e.participants)],
-    ['deadline', day(e.registration_deadline)],
-    ['added', day(e.first_seen)],
-    ['sponsors', e.sponsors?.map(sponsorName).join(', ') || '—'],
-  ];
-  return rowHtml(e).replace(
-    '</tr>',
-    extras.map(([name, value]) => `<td class="c-${name}" title="${esc(value)}">${esc(value)}</td>`).join('') +
-      '</tr>',
-  );
+  const src = sourceLabel(e.source),
+    start = day(e.start),
+    format = formatName(e.format),
+    prize = prizeLabel(e) || '—';
+  const color =
+    platformColors[Array.from(src).reduce((a, c) => a + c.charCodeAt(0), 0) % platformColors.length];
+  const abbrev = src
+    .split(/[ .-]/)
+    .filter(Boolean)
+    .map((s) => s[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+  const sponsor = e.sponsors?.map(sponsorName).join(', ') || '—';
+  const fields = {
+    src: `<span class="platform-mark" title="${esc(src)}" aria-label="${esc(src)}" style="color:${color}">${esc(abbrev)}</span>`,
+    ev: `<span class="q-ev" title="${esc(e.title)}">${esc(e.title)}</span><span class="q-sub">${esc([start, e.location || format, prize === '—' ? '' : prize].filter(Boolean).join(' · '))}</span>`,
+    fm: `<span class="mode">${icon(e.format === 'online' ? 'globe' : 'pin')}${esc(format)}</span>`,
+    dt: e.start ? `<span class="datum" title="${esc(dateRange(e))}">${icon('calendar')}${start}</span>` : '—',
+    people:
+      e.participants == null ? '—' : `<span class="datum">${icon('people')}${number(e.participants)}</span>`,
+    pz: `<span title="${esc(prize)}">${esc(prize)}</span>`,
+    sc:
+      e.score == null
+        ? '—'
+        : `<span class="rating ${e.score >= 70 ? 'high' : ''}" title="Score out of 100 · ${esc(e.score_confidence || 'low')} confidence">${e.score_confidence === 'low' ? '~' : ''}${esc(e.score)}</span>`,
+    site: `<a href="${esc(safeURL(e.url))}" target="_blank" rel="noopener noreferrer" title="Open website" aria-label="Open ${esc(e.title)} website">${icon('out')}</a>`,
+    pl: esc(e.location || '—'),
+    sponsors: `<span title="${esc(sponsor)}">${esc(sponsor)}</span>`,
+    travel: e.flags?.includes('travel') ? 'Covered' : '—',
+    deadline: day(e.registration_deadline),
+    added: day(e.first_seen),
+    id: shortId(e),
+  };
+  return `<tr tabindex="0" data-url="${esc(e.url)}" aria-controls="detail">${columns.map(([key]) => `<td class="c-${key}">${fields[key]}</td>`).join('')}</tr>`;
 }
 function sourceOptions() {
   const items = [...sources.values()].sort((a, b) => a.name.localeCompare(b.name));
@@ -598,6 +666,7 @@ function sourceOptions() {
 const shortcuts = [...document.querySelectorAll('[data-quick]')];
 function syncDashboard() {
   sourceOptions();
+  $('range').value = state.days;
   $('min_prize').value = state.min_prize;
   $('phase').value = state.phase;
   $('table-view').setAttribute('aria-pressed', !state.month);
@@ -639,7 +708,7 @@ function syncDashboard() {
         () => (state[key] = toggle(state[key], id)),
       );
   }
-  if (state.days !== 'all') chip('Next ' + state.days + ' days', () => (state.days = 'all'));
+
   if (state.kinds.join() !== 'hackathon')
     chip(
       state.kinds.map((k) => kindLabels[k]).join(', ') || 'No event kinds',
@@ -772,18 +841,18 @@ function saveLocal(key, value) {
     return false;
   }
 }
-const hidden = new Set(readLocal('columns', ['c-id', 'c-deadline', 'c-added', 'c-sponsors']));
+const hidden = new Set(
+  readLocal('columns', ['c-id', 'c-deadline', 'c-added', 'c-sponsors', 'c-travel', 'c-pl']),
+);
 const columnStyle = document.createElement('style');
 document.head.append(columnStyle);
 function applyColumns() {
   const cols = headers.filter((h) => h.className !== 'c-ev' && hidden.has(h.className));
   columnStyle.textContent = cols.map((h) => '.database .q-table .' + h.className + '{display:none}').join('');
-  const width = headers
-    .filter((h) => !cols.includes(h) && !['c-st', 'c-ev'].includes(h.className))
-    .reduce(
-      (n, h) => n + ({ 'c-dt': 170, 'c-pl': 140, 'c-sc': 75, 'c-sponsors': 158 }[h.className] || 102),
-      290,
-    );
+  const width = columns.reduce(
+    (sum, [key, , width]) => sum + (key !== 'ev' && hidden.has('c-' + key) ? 0 : width),
+    0,
+  );
   document.querySelector('.q-table').style.minWidth = width + 'px';
 }
 for (const h of headers) {
@@ -806,6 +875,7 @@ applyColumns();
 let views = readLocal('searches', []);
 function renderSaved() {
   $('saved-list').replaceChildren();
+  if (!views.length) $('saved-list').textContent = 'No saved searches yet.';
   for (const item of views) {
     const row = document.createElement('div'),
       link = document.createElement('a'),
@@ -830,6 +900,7 @@ $('save-form').onsubmit = (e) => {
   views = [{ name, query: params().toString() }, ...views.filter((v) => v.name !== name)];
   saveLocal('searches', views);
   $('view-name').value = '';
+  $('saved').close();
   renderSaved();
 };
 document.addEventListener('click', (e) => {
@@ -843,11 +914,72 @@ document.addEventListener('keydown', (e) => {
       menu.querySelector('summary').focus();
     }
 });
-$('detail').onclick = (e) => {
-  if (e.target === $('detail') && e.clientX < $('detail').getBoundingClientRect().left) q.sheet(false);
-};
 $('detail').onclose = () =>
   document.querySelectorAll('tr[aria-current]').forEach((tr) => tr.removeAttribute('aria-current'));
+$('first').onclick = () => move(1 - page);
+$('last').onclick = () => move(Math.ceil(total / pageSize) - page);
+$('range').onchange = () => {
+  state.days = $('range').value;
+  loadFacets();
+  change();
+};
+$('done').onclick = () => q.drawer(false);
+$('filter-drawer').onclose = () => $('filters-open').setAttribute('aria-expanded', 'false');
+function nav(open) {
+  const hadFocus = $('rail').classList.contains('visible');
+  $('nav-open').setAttribute('aria-expanded', open);
+  $('rail').classList.toggle('visible', open);
+  $('nav-shade').hidden = !open;
+  $('main').inert = open;
+  if (open) $('nav-close').focus();
+  else if (hadFocus && matchMedia('(max-width:900px)').matches) $('nav-open').focus();
+}
+$('nav-open').onclick = () => nav(true);
+$('nav-shade').onclick = $('nav-close').onclick = () => nav(false);
+matchMedia('(max-width:900px)').onchange = () => nav(false);
+for (const button of shortcuts) button.addEventListener('click', () => nav(false));
+for (const button of document.querySelectorAll('[data-section]'))
+  button.onclick = () => {
+    nav(false);
+    q.drawer(true);
+    const scroller = document.querySelector('.filter-scroll');
+    scroller.scrollTop = $(button.dataset.section).parentNode.offsetTop - 12;
+  };
+$('open-saved').onclick = $('save-current').onclick = () => {
+  nav(false);
+  $('saved').showModal();
+  $('view-name').focus();
+};
+$('saved-close').onclick = () => $('saved').close();
+for (const dialog of document.querySelectorAll('dialog'))
+  dialog.onclick = (e) => {
+    if (e.target !== dialog) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+      dialog.close();
+  };
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('rail').classList.contains('visible')) nav(false);
+  if (
+    e.key === '/' &&
+    !e.metaKey &&
+    !e.ctrlKey &&
+    !e.altKey &&
+    !document.querySelector('dialog[open]') &&
+    !e.target.matches('input,textarea,select') &&
+    !$('main').inert
+  ) {
+    e.preventDefault();
+    $('search').focus();
+  }
+});
+const compact = matchMedia('(max-width:760px)');
+function positionActions() {
+  const parent = document.querySelector(compact.matches ? '.q-head' : '.tools');
+  parent.append($('export'), $('save-current'));
+}
+compact.onchange = positionActions;
+positionActions();
 document.getElementById('ssr-pages')?.remove();
 renderSaved();
 syncControls();
