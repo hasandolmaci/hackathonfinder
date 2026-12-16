@@ -29,7 +29,7 @@ import {
   savedInterests,
   regionNames,
   flagEmoji,
-} from './shared.js';
+} from './shared.js?v=icons1';
 const $ = (id) => document.getElementById(id),
   allKinds = [...Object.keys(kinds), ...hiddenKinds],
   perFetch = 500;
@@ -404,7 +404,7 @@ function renderSources() {
   $('source-list').innerHTML = values
     .map(
       (s) =>
-        `<div class="source-item" title="${esc(s.error || s.status)}">${favicon(s.id)}<span>${esc(s.name)}</span><span class="count">${s.status === 'never' ? '' : number(s.count)}</span><i class="status-dot ${esc(s.status)}"></i><span class="sr-only">${esc(s.status)}</span></div>`,
+        `<div class="source-item" title="${esc(s.error || s.status)}">${favicon(s.id, null, s.name)}<span>${esc(s.name)}</span><span class="count">${s.status === 'never' ? '' : number(s.count)}</span><i class="status-dot ${esc(s.status)}"></i><span class="sr-only">${esc(s.status)}</span></div>`,
     )
     .join('');
 }
@@ -620,24 +620,14 @@ const day = (value) =>
         timeZone: 'UTC',
       })
     : '—';
-const platformColors = ['#84c4ff', '#ad99fc', '#63d4bb', '#ffb27b', '#fd96be', '#addd78', '#ffda7d'];
 function databaseRow(e) {
   const src = sourceLabel(e.source),
     start = day(e.start),
     format = formatName(e.format),
     prize = prizeLabel(e) || '—';
-  const color =
-    platformColors[Array.from(src).reduce((a, c) => a + c.charCodeAt(0), 0) % platformColors.length];
-  const abbrev = src
-    .split(/[ .-]/)
-    .filter(Boolean)
-    .map((s) => s[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
   const sponsor = e.sponsors?.map(sponsorName).join(', ') || '—';
   const fields = {
-    src: `<span class="platform-mark" title="${esc(src)}" aria-label="${esc(src)}" style="color:${color}">${esc(abbrev)}</span>`,
+    src: `<span class="platform-mark" role="img" aria-label="${esc(src)}">${favicon(e.source, e.url, src)}</span>`,
     ev: `<span class="q-ev" title="${esc(e.title)}">${esc(e.title)}</span><span class="q-sub">${esc([start, e.location || format, prize === '—' ? '' : prize].filter(Boolean).join(' · '))}</span>`,
     fm: `<span class="mode">${icon(e.format === 'online' ? 'globe' : 'pin')}${esc(format)}</span>`,
     dt: e.start ? `<span class="datum" title="${esc(dateRange(e))}">${icon('calendar')}${start}</span>` : '—',
@@ -1134,7 +1124,7 @@ function renderDirectory() {
     const search = new URLSearchParams({ [section]: item.id });
     if (isMock) search.set('mock', '1');
     link.href = '/hackathons?' + search;
-    link.innerHTML = `<span>${icon(section === 'categories' ? 'layers' : 'building')}${esc(item.name)}</span><span>${number(item.count)}${icon('arrow')}</span>`;
+    link.innerHTML = `<span>${section === 'categories' ? icon('layers') : favicon(item.id, null, item.name)}${esc(item.name)}</span><span>${number(item.count)}${icon('arrow')}</span>`;
     root.append(link);
   }
   if (!rows.length)
