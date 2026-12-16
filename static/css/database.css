@@ -226,7 +226,6 @@
 }
 .rail-logo,
 .wordmark,
-.user,
 #rail nav > *:not(h2),
 #refresh,
 .tools,
@@ -290,8 +289,7 @@
   height: 18px;
 }
 #rail nav > *:hover:not(h2),
-#refresh:hover,
-.user:hover {
+#refresh:hover {
   background: #1b201d;
 }
 #rail nav [aria-current='page'],
@@ -317,32 +315,7 @@
 #sync-readout {
   font-size: 11px;
   color: var(--q-muted);
-  padding: 4px 12px 17px;
-  border-bottom: 1px solid var(--q-line);
-}
-.user {
-  position: relative;
-  gap: 10px;
-  padding: 12px;
-  margin: 6px 0 0;
-  border-radius: 8px;
-}
-.user .ico:first-child {
-  width: 31px;
-  height: 31px;
-  border-radius: 50%;
-  background: #29312c;
-  color: #b9d1c1;
-  padding: 6px;
-}
-.user .ico:last-child {
-  margin-left: auto;
-  color: var(--q-muted);
-}
-.user a:after {
-  content: '';
-  position: absolute;
-  inset: 0;
+  padding: 4px 12px 5px;
 }
 .database .q-main {
   margin-left: var(--rail);
@@ -618,7 +591,8 @@
   gap: 6px;
   vertical-align: middle;
 }
-.platform-mark, #directory-rows .favicon {
+.platform-mark,
+#directory-rows .favicon {
   width: 22px;
   height: 22px;
   flex: none;
@@ -633,7 +607,15 @@
   width: 100%;
   height: 100%;
 }
-.database .favicon:is([src$="/amd.com.png"], [src$="/hackathons.techeurope.io.ico"], [src$="/eventornado.com.png"], [src$="/aanmelder.nl.png"], [src$="/www.aanmelder.nl.png"], [src$="/eubic-ms.org.png"]) {
+.database
+  .favicon:is(
+    [src$='/amd.com.png'],
+    [src$='/hackathons.techeurope.io.ico'],
+    [src$='/eventornado.com.png'],
+    [src$='/aanmelder.nl.png'],
+    [src$='/www.aanmelder.nl.png'],
+    [src$='/eubic-ms.org.png']
+  ) {
   background: #f3f5f4;
   padding: 2px;
 }
@@ -1508,4 +1490,59 @@
 }
 #directory {
   animation: reveal 0.16s ease-out;
+}
+#favorites {
+  width: min(520px, 94vw);
+  max-height: 80dvh;
+  background: #141815;
+  color: var(--q-text);
+  border: 1px solid var(--q-line-2);
+  border-radius: 15px;
+  padding: 0;
+}
+#favorites .dialog-head {
+  position: sticky;
+  top: 0;
+  background: #141815;
+}
+#favorites button {
+  padding: 7px 10px;
+  font-size: 13px;
+  background: var(--panel);
+  border-color: var(--q-line-2);
+}
+#favorites #favorites-close {
+  font-size: 20px;
+  line-height: 1;
+}
+#favorites .storage-note,
+#favorite-status,
+#favorite-items {
+  margin: 16px 21px;
+  color: var(--q-muted);
+  font-size: 13px;
+}
+#favorite-items > div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--q-line);
+}
+#favorite-items a {
+  flex: 1;
+  overflow-wrap: anywhere;
+  color: var(--q-text);
+  font-size: 14px;
+  font-weight: 550;
+}
+#favorite-items a:hover {
+  color: var(--green);
+}
+#favorite-items small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--q-muted);
+  font-weight: 400;
 }

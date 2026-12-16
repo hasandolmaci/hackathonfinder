@@ -27,24 +27,6 @@ ROOT = Path(__file__).resolve().parent.parent
 STATIC = ROOT / "static"
 
 
-def _supabase() -> tuple[str, str]:
-    """Supabase project URL and publishable key for browser sign-in. Both are public by design.
-    On Vercel they are environment variables; locally they may sit in .env.local (only these two
-    keys are read from it, so a local run never switches to the production DATABASE_URL)."""
-    values = {k: os.getenv(k, "") for k in ("SUPABASE_URL", "SUPABASE_ANON_KEY")}
-    local = ROOT / ".env.local"
-    if not all(values.values()) and local.exists():
-        for line in local.read_text(encoding="utf-8-sig").splitlines():
-            key, _, value = line.partition("=")
-            if key.strip() in values and not values[key.strip()]:
-                values[key.strip()] = value.strip().strip('"').strip("'")
-    url = values["SUPABASE_URL"].rstrip("/")
-    if not url.startswith("https://") or "\n" in url or " " in url:
-        url = ""
-    return url, values["SUPABASE_ANON_KEY"]
-
-
-SUPABASE_URL, SUPABASE_KEY = _supabase()
 CACHE_SECONDS = float(os.getenv("HF_API_CACHE_SECONDS", "30"))
 CDN_CACHE = "public, s-maxage=60, stale-while-revalidate=300"
 HIDDEN_KINDS = {"other", "unknown"}
@@ -516,19 +498,20 @@ def _directory(request: Request, slug: str | None, page: int) -> HTMLResponse:
     return _html(html)
 
 
-@app.get("/")
+@app.get("/about")
 def landing(request: Request):
     base = seo.site_url(str(request.base_url))
-    ld = seo.json_ld({"@context": "https://schema.org", "@type": "WebSite", "name": seo.SITE_NAME, "url": base + "/",
+    ld = seo.json_ld({"@context": "https://schema.org", "@type": "WebSite", "name": seo.SITE_NAME, "url": base + "/about",
                       "description": seo.TAGLINE})
     html = seo.with_head(_page("index"), seo.head(
         f"{seo.SITE_NAME}: {seo.TAGLINE}",
         "Hackfinder lists upcoming hackathons, game jams and buildathons worldwide, online and near you, "
-        "with filters for country, topic and sponsor and an open score for every event.", base + "/", ld))
+        "with filters for country, topic and sponsor and an open score for every event.", base + "/about", ld))
     html = html.replace("</main>", seo.browse_links(_landing_counts()) + "</main>", 1)
     return _html(html)
 
 
+@app.get("/")
 @app.get("/hackathons")
 def listing(request: Request, page: int = Query(1, ge=1, le=1000)):
     return _directory(request, None, page)
@@ -568,7 +551,7 @@ _STATIC_PAGES = {"index.html": "/", "hackathons.html": "/hackathons", "near.html
 _CSP = ("default-src 'self'; img-src 'self' https://www.google.com https://*.gstatic.com data:; "
         "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com; "
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://*.gstatic.com; "
-        f"connect-src 'self' https://vitals.vercel-insights.com{' ' + SUPABASE_URL if SUPABASE_URL else ''}; object-src 'none'; "
+        "connect-src 'self' https://vitals.vercel-insights.com; object-src 'none'; "
         "base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
 _SECURITY_HEADERS = {
     "Content-Security-Policy": _CSP,
@@ -625,23 +608,12 @@ def near(request: Request):
         base + "/near")))
 
 
-@app.get("/api/auth-config")
-def auth_config(response: Response):
-    """Public sign-in settings for the browser (the publishable key is meant to be public)."""
-    response.headers["Cache-Control"] = "public, max-age=300"
-    return {"url": SUPABASE_URL or None, "key": SUPABASE_KEY or None}
-
-
 @app.get("/signin")
-def signin_page():
-    """Sign in / create account screen (Supabase Auth in the browser); noindex."""
-    return _html(_page("signin"))
-
-
+@app.get("/signup")
 @app.get("/profile")
-def profile_page():
-    """Saved hackathons and friends of the signed-in person (Supabase in the browser); noindex."""
-    return _html(_page("profile"))
+def former_account_page():
+    """Keep old bookmarks useful while the site runs without accounts."""
+    return RedirectResponse("/hackathons", status_code=307)
 
 
 @app.get("/methodology")

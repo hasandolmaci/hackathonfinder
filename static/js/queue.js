@@ -1,7 +1,7 @@
 // Shared queue table, row and detail-panel code for /hackathons (list.js) and /near (near.js).
 // Both pages use the same markup ids: events-body, detail, detail-id, detail-body, detail-close, sheet-backdrop,
 // filter-drawer, drawer-backdrop, filters-open, filters-close.
-import {session,savedUrls,saveEvent,unsaveEvent} from './account.js?v=5';
+import {favorites,setFavorite} from './favorites.js';
 import {kindLabels,sourceName,esc,safeURL,formatName,number,preserveMockLinks,categoryNames} from './shared.js';
 const $=id=>document.getElementById(id);
 const lensNames={prizes:'Prizes',career:'Career',learning:'Learning',beginner:'Beginner'};
@@ -50,12 +50,32 @@ export function initQueue({find,sponsorName,empty=()=>'No event selected'}){
   const pick=(tr,open)=>{lastRow=tr;select(find(tr.dataset.url),open);};
   body.addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr[data-url]');if(tr)pick(tr,true);});
   body.addEventListener('keydown',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr[data-url]');if(!tr)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(tr,true);}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const next=e.key==='ArrowDown'?tr.nextElementSibling:tr.previousElementSibling;if(next?.dataset.url){next.focus();pick(next,false);}}});
-  async function markSaved(e){const b=$('detail-body').querySelector('[data-save]');if(!b)return;const on=session()?(await savedUrls()).has(e.url):false;if(selected!==e.url)return;b.setAttribute('aria-pressed',String(on));b.textContent=on?'Saved':'Save';}
-  $('detail-body').addEventListener('click',async ev=>{const b=ev.target.closest('[data-save]');if(!b||!selected)return;const e=find(selected),note=$('detail-body').querySelector('.q-save-note');
-    if(!session()){note.innerHTML='<a href="/signin">Sign in</a> to save hackathons to your profile.';return;}
-    const on=b.getAttribute('aria-pressed')==='true';b.disabled=true;note.textContent='';
-    try{if(on)await unsaveEvent(e.url);else await saveEvent(e);b.setAttribute('aria-pressed',String(!on));b.textContent=on?'Save':'Saved';note.innerHTML=on?'':'Saved to your <a href="/profile">profile</a>.';}
-    catch(err){note.textContent=err.message;}finally{b.disabled=false;}});
+  let currentEvent;
+  function markSaved(event) {
+    currentEvent = event;
+    const button = $('detail-body').querySelector('[data-save]');
+    if (!button) return;
+    let on = false;
+    try { on = favorites().some(item => item.url === event.url); } catch {}
+    button.setAttribute('aria-pressed', String(on));
+    button.textContent = on ? 'Saved' : 'Save';
+    button.title = on ? 'Remove from favorites' : 'Save to favorites on this device';
+  }
+  function syncFavorite() {
+    if (currentEvent && currentEvent.url === selected) markSaved(currentEvent);
+  }
+  window.addEventListener('storage', syncFavorite);
+  window.addEventListener('favoriteschange', syncFavorite);
+  $('detail-body').addEventListener('click', ev => {
+    const button = ev.target.closest('[data-save]');
+    if (!button || !selected || currentEvent?.url !== selected) return;
+    const note = $('detail-body').querySelector('.q-save-note');
+    const save = button.getAttribute('aria-pressed') !== 'true';
+    try {
+      setFavorite(currentEvent, save);
+      note.textContent = save ? 'Saved to favorites in this browser.' : 'Removed from favorites.';
+    } catch { note.textContent = 'Could not update favorites. Check browser storage.'; }
+  });
   $('detail-close').addEventListener('click',()=>sheet(false));$('sheet-backdrop').addEventListener('click',()=>sheet(false));
   $('filters-open').addEventListener('click',()=>drawer(true));$('filters-close').addEventListener('click',()=>drawer(false));$('drawer-backdrop').addEventListener('click',()=>drawer(false));
   document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)return;if($('detail').classList.contains('open'))sheet(false);else if($('filter-drawer').classList.contains('open'))drawer(false);});

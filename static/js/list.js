@@ -1,5 +1,5 @@
 import { api, isMock } from './mock.js?v=2';
-import { session } from './account.js?v=5';
+import { favorites, setFavorite } from './favorites.js';
 import {
   shortId,
   sourceLabel,
@@ -8,7 +8,7 @@ import {
   initQueue,
   setSourceNames,
   skeletonRows,
-} from './queue.js?v=8';
+} from './queue.js?v=9';
 import {
   kinds,
   kindLabels,
@@ -175,8 +175,8 @@ function updateURL() {
 function change() {
   document.querySelector('.q-table-wrap').scrollTop = 0;
   page = 1;
-  syncControls();
   updateURL();
+  syncControls();
   load();
 }
 document.querySelectorAll('#kind-filters input').forEach((input) =>
@@ -439,7 +439,7 @@ function render() {
   $('previous').disabled = loading || page === 1;
   $('next').disabled = loading || page >= pages;
   $('export').disabled = loading || !loaded.length;
-  $('export').title = session() ? 'Download all matches' : 'Sign in to download all matches';
+  $('export').title = 'Download all matches as CSV';
 }
 const query = (n, size) =>
   '/api/hackathons?' + new URLSearchParams({ ...Object.fromEntries(params()), page: n, per_page: size });
@@ -525,10 +525,6 @@ async function load({ manual = false } = {}) {
   hint();
 }
 $('export').addEventListener('click', async () => {
-  if (!session()) {
-    location.href = '/signin?next=' + encodeURIComponent(location.pathname + location.search);
-    return;
-  }
   const id = seq;
   $('export').disabled = true;
   try {
@@ -708,6 +704,7 @@ function syncDashboard() {
   if (state.min_score) chip('Score ≥ ' + state.min_score, () => (state.min_score = ''));
   if (state.min_prize) chip('≥ $' + number(+state.min_prize), () => (state.min_prize = ''));
   if (state.format) chip(formatName(state.format), () => (state.format = ''));
+  if (state.phase && state.days !== 'all') chip(periods[state.days], () => (state.days = 'all'));
   if (state.phase) chip($('phase').selectedOptions[0].text, () => (state.phase = ''));
   if (state.source) chip($('source').selectedOptions[0].text, () => (state.source = ''));
 }
@@ -930,6 +927,57 @@ $('open-saved').onclick = $('save-current').onclick = () => {
   $('saved').showModal();
   $('view-name').focus();
 };
+function renderFavorites() {
+  const box = $('favorite-items');
+  box.replaceChildren();
+  $('favorite-status').textContent = '';
+  let items;
+  try {
+    items = favorites();
+  } catch {
+    box.textContent = 'Favorites are unavailable. Check browser storage.';
+    return;
+  }
+  if (!items.length) {
+    box.textContent = 'Open an event and choose Save to add it here.';
+    return;
+  }
+  for (const event of items) {
+    const row = document.createElement('div');
+    const link = document.createElement('a');
+    link.href = safeURL(event.url);
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = event.title;
+    const meta = document.createElement('small');
+    meta.textContent = [dateRange(event), event.location || formatName(event.format)]
+      .filter(Boolean)
+      .join(' · ');
+    link.append(meta);
+    const remove = document.createElement('button');
+    remove.textContent = 'Remove';
+    remove.setAttribute('aria-label', 'Remove ' + event.title);
+    remove.onclick = () => {
+      try {
+        setFavorite(event, false);
+      } catch {
+        $('favorite-status').textContent = 'Could not remove favorite. Check browser storage.';
+      }
+    };
+    row.append(link, remove);
+    box.append(row);
+  }
+}
+$('open-favorites').onclick = () => {
+  nav(false);
+  renderFavorites();
+  $('favorites').showModal();
+};
+$('favorites-close').onclick = () => $('favorites').close();
+for (const name of ['storage', 'favoriteschange'])
+  window.addEventListener(name, () => {
+    if ($('favorites').open) renderFavorites();
+  });
 $('saved-close').onclick = () => $('saved').close();
 for (const dialog of document.querySelectorAll('dialog'))
   dialog.onclick = (e) => {
@@ -993,7 +1041,7 @@ let section = 'events';
 const periodKey = () => state.phase || state.days;
 function refreshPickers() {
   sectionButton.textContent =
-    section === 'events' && initialHeading !== 'Hackathon database' ? initialHeading : sections[section];
+    section === 'events' && location.pathname.startsWith('/hackathons/') ? initialHeading : sections[section];
   $('range').textContent = periods[periodKey()];
   $('range').setAttribute('aria-label', 'Date range: ' + $('range').textContent);
   $('sort').innerHTML = icon('sort') + '<span>' + esc(sortNames[state.sort]) + '</span>';
